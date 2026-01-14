@@ -1,0 +1,12 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/adm.master" AutoEventWireup="true" CodeFile="TestNewGridRowAdd.aspx.cs" Inherits="bcu_TestNewGridRowAdd" %>
+
+<%@ Register Src="~/App_Data/PatientNewPagex.ascx" TagPrefix="uc1" TagName="PatientNewPagex" %>
+
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+    <uc1:PatientNewPagex runat="server" ID="PatientNewPagex" />
+
+</asp:Content>
+

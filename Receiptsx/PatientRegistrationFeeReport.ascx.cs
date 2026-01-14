@@ -1,0 +1,206 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public partial class Reports_PatientRegistrationFeeReport : System.Web.UI.UserControl
+{
+    BCMSDataClassesDataContext db = new BCMSDataClassesDataContext();
+    protected void Page_Load(object sender, EventArgs e)
+    {
+          
+
+            try
+            {
+                if (!IsPostBack)
+                {
+                    HttpCookie CookieValue = Request.Cookies["UserInfo"];
+                    if (CookieValue != null)
+                    {
+                        StartDateTextBox.Text = DateTime.Now.AddDays(-30).ToString("yyyy-MM-dd");
+                        EndDateTextBox.Text = DateTime.Now.ToString("yyyy-MM-dd");
+
+                        getData();
+                    }
+                    else
+                    {
+                        Response.Write("<script language='javascript'>window.alert('Please login with valid credentials to proceed otherwise contact the administrator..');window.location='/Login';</script>");
+                    }
+                }
+            }
+            catch (Exception s)
+            {
+                string Message = "Unable to load page.";
+                Response.Write("<script language='javascript'>window.alert('" + Message + "');</script>");
+            }
+    }
+    protected void Submit(object sender, EventArgs e)
+    {
+        try
+        {
+            
+                if (!string.IsNullOrEmpty(StartDateTextBox.Text) && !string.IsNullOrEmpty(EndDateTextBox.Text))
+                {
+                    DateTime Startdate = Convert.ToDateTime(StartDateTextBox.Text);
+                    DateTime EndDate = Convert.ToDateTime(EndDateTextBox.Text);
+
+                    var p = (from i in db.PatientBillStatementDetails
+                             join pt in db.Patients on i.PatientId equals pt.PatientId
+                             join a in db.PatientCategories on i.Patient.PatientCategoryId equals a.PatientCatId 
+                            // join dr in db.Staffs on m.StaffId equals dr.StaffID
+                             where i.BillingTypeId == 104 && i.PatientId == pt.PatientId
+                                && (pt.PatientSchemeId == null || pt.PatientSchemeId == 0)
+                                && i.Amount > 0 && i.PaymentStatus == "Paid"
+                                && (Convert.ToDateTime(i.BillDate) >= Startdate
+                                && Convert.ToDateTime(i.BillDate) <= EndDate)
+                             select new
+                             {
+                                 Name = getPatientName(pt.PatientId),
+                                 //PatientScheme = pt.SchemePriceCategory.SchemeName,
+                                 // PatientTypes = getPatientType(pt.PatientId),
+                                 //Doctor = dr.FirstName + " " + dr.LastName,
+                                 PatCategory = a.Description,
+                                 Description = i.Description,
+                                 Amount = i.Amount,
+                                 i.BillDate,
+                                 BillType = i.BillingType.BillingTypeDesc,
+                                 i.PatientBillStateDetailsId,
+                                 i.CreatedDate
+                             }).Distinct();
+                    if (p.Count() > 0)
+                    {
+                        PatientPatmentGridView.DataSource = p;
+                        PatientPatmentGridView.DataBind();
+
+                        decimal sum = 0;
+                        for (int i = 0; i < PatientPatmentGridView.Rows.Count; ++i)
+                        {
+                            if (!string.IsNullOrEmpty(PatientPatmentGridView.Rows[i].Cells[4].Text))
+                                sum += Convert.ToDecimal(PatientPatmentGridView.Rows[i].Cells[4].Text);
+                        }
+                        PatientPatmentGridView.Columns[4].FooterText = string.Format("{0:c}", sum);
+
+                        PatientPatmentGridView.DataBind();
+                        PrintReport.Visible = true;
+                    }
+                    else
+                    {
+                        string Message = "No payment record found!";
+                        Response.Write("<script language='javascript'>window.alert('" + Message + "');</script>");
+                        PrintReport.Visible = false;
+                    }
+                }
+            
+
+        }
+        catch (Exception s)
+        {
+           
+        }
+    }
+
+    protected void getData()
+    {
+        try
+        {
+            HttpCookie CookieValue = Request.Cookies["UserInfo"];
+            DateTime Startdate = Convert.ToDateTime(StartDateTextBox.Text);
+            DateTime EndDate = Convert.ToDateTime(EndDateTextBox.Text);
+
+            var p = (from i in db.PatientBillStatementDetails
+                     join pt in db.Patients on i.PatientId equals pt.PatientId
+                     join m in db.PatientComplains on i.PatientId equals m.PatientId
+                     join a in db.PatientCategories on i.Patient.PatientCategoryId equals a.PatientCatId       
+                     //join dr in db.Staffs on m.StaffId equals dr.StaffID
+                     where i.BillingTypeId == 104 && i.PatientId == pt.PatientId
+                         && (pt.PatientSchemeId == null || pt.PatientSchemeId == 0)
+                                && i.Amount > 0 && i.PaymentStatus == "Paid"
+                                && (Convert.ToDateTime(i.BillDate) >= Startdate
+                                && Convert.ToDateTime(i.BillDate) <= EndDate)
+                        
+                     select new
+                     {
+                         Name = getPatientName(pt.PatientId),
+                         //PatientScheme = pt.SchemePriceCategory.SchemeName,
+                         // PatientTypes = getPatientType(pt.PatientId),
+                        // Doctor = dr.FirstName + " " + dr.LastName,
+                         PatCategory = a.Description,
+                         Description = i.Description,
+                         Amount = i.Amount,
+                         i.BillDate,
+                         BillType = i.BillingType.BillingTypeDesc,
+                         i.PatientBillStateDetailsId,
+                         i.CreatedDate
+                     }).Distinct();
+            if (p.Count() > 0)
+            {
+                PatientPatmentGridView.DataSource = p;
+                PatientPatmentGridView.DataBind();
+
+                decimal sum = 0;
+                for (int i = 0; i < PatientPatmentGridView.Rows.Count; ++i)
+                {
+                    if (!string.IsNullOrEmpty(PatientPatmentGridView.Rows[i].Cells[4].Text))
+                        sum += Convert.ToDecimal(PatientPatmentGridView.Rows[i].Cells[4].Text);
+                }
+                PatientPatmentGridView.Columns[4].FooterText = string.Format("{0:c}", sum);
+
+                PatientPatmentGridView.DataBind();
+                PrintReport.Visible = true;
+            }
+            else
+            {
+                string Message = "No payment record found!";
+                Response.Write("<script language='javascript'>window.alert('" + Message + "');</script>");
+            }
+        }
+        catch (Exception s)
+        {
+            
+        }
+    }
+
+    protected string getPatientName(int id)
+    {
+        string sname = string.Empty;
+
+        var p = (from i in db.Patients
+                 where i.PatientId == id
+                 select i).SingleOrDefault();
+        if (!string.IsNullOrEmpty(p.MidleName))
+        {
+            sname = p.FirstName + " " + p.MidleName + " " + p.LastName;
+        }
+        else if (!string.IsNullOrEmpty(p.Title))
+        {
+            sname = p.Title + " " + p.FirstName + " " + p.MidleName + " " + p.LastName;
+        }
+        else
+        {
+            sname = p.FirstName + " " + p.LastName;
+        }
+        return sname.ToUpper();
+    }
+
+    protected string getPatientType(int id)
+    {
+        string sname = string.Empty;
+
+        var p = (from i in db.PatientTypes
+                 join m in db.Patients on i.PatientTypeID equals m.PatientTypeId
+                 where m.PatientId == id
+                 select i).SingleOrDefault();
+        if (!string.IsNullOrEmpty(p.TypeDescription))
+        {
+            sname = p.TypeDescription;
+        }
+        else
+        {
+            sname = "UNDEFINED";
+        }
+        return sname.ToUpper();
+    }
+
+}

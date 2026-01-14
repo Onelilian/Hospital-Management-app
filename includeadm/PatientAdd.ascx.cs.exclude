@@ -1,0 +1,1031 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public partial class includeadm_PatientReg : System.Web.UI.UserControl
+{
+    BCMSDataClassesDataContext db = new BCMSDataClassesDataContext();
+    private string EmployeeNumber, sname, RoleDesc, RoleId, id, Patid, photourl, ext, Val;
+    protected void Page_Load(object sender, EventArgs e)
+    { 
+        try
+        {           
+                HttpCookie CookieValue = Request.Cookies["UserInfo"];
+                if (CookieValue != null)
+                {
+                if (!IsPostBack)
+                {
+                    EmployeeNumber = CookieValue.Values["EmployeeNumber"];
+                    sname = CookieValue.Values["sname"];
+                    RoleDesc = CookieValue.Values["Rolename"];
+                    RoleId = CookieValue.Values["RoleId"];
+                
+                    //populate getdata
+                    getdata();
+
+                    if (this.Page.Request["id"] != null)
+                    {
+                        id = this.Page.Request["id"];
+                        var o = (from a in db.Patients
+                                 where a.PatientId.ToString() == id
+                                 select a).SingleOrDefault();
+                        if (o != null)
+                        {
+                            txtFName.Text = o.FirstName;
+                            txtOtherNames.Text = o.MidleName;
+                            txtLName.Text = o.LastName;
+                            txtPhone.Text = o.Mobile;
+                            ddlReligion.SelectedValue = o.Religion;
+                            ddlques.SelectedValue = o.StaffOrStudent;
+                        }
+                       
+                        if (ddlques.SelectedValue == "Staff")
+                        {
+                            staf.Visible = true;
+                            std.Visible = false;
+                            std2.Visible = false;
+                            Next.Visible = false;
+                            Next2.Visible = false;
+                        }
+                        else if (ddlques.SelectedValue == "Student")
+                        {
+                            std.Visible = true;
+                            staf.Visible = false;
+                            std2.Visible = true;
+                            Next.Visible = true;
+                            Next2.Visible = true;
+                        }
+                        if (o != null)
+                        {
+                            txtStaffN.Text = o.StaffNumber;
+                            txtMatric.Text = o.MatricNo;
+                            txtNKAdd.Text = o.NextofKinAddress;
+                            txtCurrent.Text = Convert.ToString(o.SCurrentLevel);
+                            txtStart.Text = Convert.ToString(o.SStartLevel);
+                            txtNextOfKin.Text = o.NextOfKin;
+                            txtNextOfKinNo.Text = o.NextOfKinMobile;
+                            txtOccupation.Text = o.Occupation;
+                            ddlGender.SelectedValue = o.Gender;
+                            ddlGenotype.Text = o.GenoType;
+                            if(!string.IsNullOrEmpty(o.Photo))
+                            {
+                                StudentPix.ImageUrl = o.Photo;
+                                StudentPix.Visible = true;
+                                CheckBox1.Visible = false;
+                            }
+                            else
+                            {
+                                StudentPix.Visible = false;
+                                CheckBox1.Visible = true;
+                            }
+                            
+                            img.Visible = false;
+                            txtDate.Text = o.DOB;
+                            ddlBloodG.SelectedValue = o.BloodGroup;
+                            txtAddress.Text = o.Address;
+                            ddlTitle.SelectedValue = o.Title;
+                            txtRefCardNo.Text = o.ReferenceCardNumber;
+                            MaritalstatusRadioButtonList.SelectedValue = o.MaritalStatus;
+                            txtDate2.Text = o.DOB;
+                            txtDate2.Visible = true;
+                            txtDate.Visible = false;
+                        }
+
+                        if (o.StaffOrStudent == "Student")
+                        {
+                            try
+                            {
+                                ddlCollege.SelectedValue = o.CollegeCode;
+                                ddlDepartment.SelectedValue = o.DepartmentCode;
+                                studCollege.Visible = true;
+                            }
+                            catch (Exception)
+                            {
+                                //
+                            }
+                        }
+
+                        SubmitButton.Text = "Edit";
+                        btnImage.Visible = false;
+                        CheckBox1.Visible = false;
+                        Readonly();
+                        SubmitButton.CausesValidation = false;
+                        CancelButton.CausesValidation = false;
+                    }
+                }               
+            }
+            else
+            {
+                Response.Write("<script language='javascript'>window.alert('Please login with valid credentials to proceed otherwise contact the administrator..');window.location='../Login.aspx.aspx';</script>");
+            }
+        }
+        catch (Exception s)
+        {
+            //MessageLabel.Text = s.Message;
+        }
+    }
+    protected void getdata()
+    {
+        try
+        {
+            txtDate.BackColor = Color.White;
+            var coll = (from u in db.Colleges
+                        select new
+                        {
+                            u.CollegeId,
+                            u.CollegeName,
+                            u.CollegeCode
+                        }).ToList();
+            if (coll.Count() > 0)
+            {
+                ddlCollege.DataSource = coll;
+                ddlCollege.DataTextField = "CollegeName";
+                ddlCollege.DataValueField = "CollegeCode";
+                ddlCollege.DataBind();
+                //ddlCollege.Items.Insert(0, "Select College");
+            }
+
+            var dp = (from u in db.Departments
+                      select new
+                      {
+                          u.DeptId,
+                          u.DepartmentName,
+                          u.DepartmentCode
+                      }).ToList();
+            if (dp.Count() > 0)
+            {
+                ddlDepartment.DataSource = dp;
+                ddlDepartment.DataTextField = "DepartmentName";
+                ddlDepartment.DataValueField = "DepartmentCode";
+                ddlDepartment.DataBind();
+                //ddlDepartment.Items.Insert(0, "Select Department");
+            }
+
+            //Generate GridviewRows
+            SetInitialRow(); 
+        }
+        catch (Exception)
+        {
+            MessageLabel.Text = "Unable to contact database server at this moment, please try again later.";
+            MessageLabel.Focus();
+        }
+    }
+    protected void SubmitButton_Click(object sender, EventArgs e)
+    {
+        
+            if (SubmitButton.Text == "Submit")
+            {
+                try
+                {
+                HttpCookie CookieValue = Request.Cookies["UserInfo"];
+                if (CookieValue != null)
+                {
+                    EmployeeNumber = CookieValue.Values["EmployeeNumber"];
+                    sname = CookieValue.Values["sname"];
+                    RoleDesc = CookieValue.Values["Rolename"];
+                    RoleId = CookieValue.Values["RoleId"];
+
+                    Patient s = new Patient();
+                    s.FirstName = txtFName.Text;
+                    s.MidleName = txtOtherNames.Text;
+                    s.LastName = txtLName.Text;
+                    s.MaritalStatus = MaritalstatusRadioButtonList.SelectedValue;
+                    s.DOB = txtDate.Text;
+                    s.ReferenceCardNumber = txtRefCardNo.Text;
+                    if (txtStaffN.Text != null)
+                        s.StaffNumber = txtStaffN.Text;
+                    else
+                        s.StaffNumber = null;
+                    if (txtMatric.Text != null)
+                        s.MatricNo = txtMatric.Text;
+                    else
+                        s.MatricNo = null;
+                    if (txtNKAdd.Text != null)
+                        s.NextofKinAddress = txtNKAdd.Text;
+                    else
+                        s.NextofKinAddress = null;
+
+                    if (ddlques.SelectedValue == "Others")
+                    {
+                    }
+                    else
+                    {
+                        if (txtCurrent.Text != null)
+                            s.SCurrentLevel = Convert.ToInt32(txtCurrent.Text);
+                        else
+                            s.SCurrentLevel = 0;
+
+                        if (txtStart.Text != null)
+                            s.SStartLevel = Convert.ToInt32(txtStart.Text);
+                        else
+                            s.SStartLevel = 0;
+                    }
+                    s.Mobile = txtPhone.Text;
+                    if (txtNextOfKin.Text != null)
+                        s.NextOfKin = txtNextOfKin.Text;
+                    else
+                        s.NextOfKin = null;
+                    if (txtNextOfKinNo.Text != null)
+                        s.NextOfKinMobile = txtNextOfKinNo.Text;
+                    else
+                        s.NextOfKinMobile = null;
+                    s.Religion = ddlReligion.SelectedValue;
+                    s.Occupation = txtOccupation.Text;
+                    s.Gender = ddlGender.SelectedValue;
+                    s.GenoType = ddlGenotype.Text;
+                    s.BloodGroup = ddlBloodG.SelectedValue;
+                    s.Address = txtAddress.Text;
+                    s.Title = ddlTitle.SelectedValue;
+                    s.CreatedBy = EmployeeNumber;
+                    s.CreatedDate = DateTime.Now.ToString("yyyy-MM-dd");
+                    s.StaffOrStudent = ddlques.SelectedValue;
+                    if (s.StaffOrStudent == "Student")
+                    {
+                        s.CollegeCode = ddlCollege.SelectedValue;
+                        s.DepartmentCode = ddlDepartment.SelectedValue;
+                    }
+
+                    if (this.Image5.PostedFile != null)
+                    {
+                        try
+                        {
+                            ext = System.IO.Path.GetExtension(this.Image5.PostedFile.FileName);
+                            //Get The File Extension  
+                            string filetype = Path.GetExtension(Image5.PostedFile.FileName);
+                            if (filetype.ToLower() == ".png" || filetype.ToLower() == ".jpg" || filetype.ToLower() == ".jpeg" || filetype.ToLower() == ".gif")
+                            {
+                                //Get The File Size In Bite  
+                                double filesize = Image5.PostedFile.ContentLength;
+                                if (filesize <= (16384))
+                                {
+                                    // Adding File Into Scecific Folder Depend On his Extension  
+                                    switch (filetype)
+                                    {
+                                        case ".png":
+                                        case ".gif":
+                                        case ".jpg":
+                                        case ".jpeg":                                           
+
+                                            ext = ".jpg"; 
+                                            break;
+                                    }
+                                    photourl = this.Request.ApplicationPath + "UserImage/" + txtRefCardNo.Text + ext;
+
+                                    object strFileName = Image5.PostedFile.FileName;
+                                    this.Image5.PostedFile.SaveAs(Server.MapPath(photourl));
+                                    // server platfrom
+                                    s.Photo =  photourl;
+                                }
+                                else
+                                {
+                                    string message = "File size cannot exceed 16KB. Check your file size.";
+                                    Response.Write("<script language='javascript'>window.alert('" + message + "');</script>");
+                                    Page.SetFocus(Image5);
+                                }
+                            }
+
+                            
+                        }
+                        catch(Exception)
+                        {
+                            //
+                        }
+                    }
+                   
+                    var q = (from w in db.Patients
+                             where w.ReferenceCardNumber == txtRefCardNo.Text
+                             select w).SingleOrDefault();
+                    if (q != null)
+                    {
+                        MessageLabel.Text = "Patient with the same reference number already exist!";
+                        string mssg = MessageLabel.Text;
+                        Response.Write("<script language='javascript'>window.alert('" + mssg + "');</script>");
+                    }
+                    else
+                    {
+                        if (ddlTitle.SelectedItem.Text != "-- Select Title --")
+                        {
+                            db.Patients.InsertOnSubmit(s);
+                            db.SubmitChanges();
+
+                            //go and update audit trail 
+                            UserAuditClass u = new UserAuditClass();
+                            string fieldname, oldvalue, newvalue;
+                            fieldname = oldvalue = newvalue = "";
+                            //name & concatinate all the fields here
+                            fieldname = "PatientId, ReferenceCardNo, AssignedNumber, MaritalStatus, LastName, FirstName, MiddleName, Gender, CollegeCode, DeptCode, StaffOrStudent, PatientCategoryId, BloodGroup, Genotype, Occupation, Mobile, Address, Religion, NextOfKin, NextOfKinMobile, AdmissionDate, DischargeDate, DiagnosDescr, Title, Relationship, DOB, StaffNum, MatNo, SStartLevel, SCurrentLevel, NextOfKinAddr, Photo";
+                            newvalue = s.PatientId.ToString() + ", " + s.ReferenceCardNumber + ", " + s.AssignedNumber.ToString() + ", " + s.MaritalStatus + ", " + s.LastName + ", " + s.FirstName + ", " + s.MidleName + ", " + s.Gender + ", " + s.CollegeCode + ", " + s.DepartmentCode + ", " + s.StaffOrStudent + ", " + s.PatientCategoryId.ToString() + ", " + s.BloodGroup + ", " + s.GenoType + ", " + s.Occupation + ", " + s.Mobile + ", " + s.Address + ", " + s.Religion + ", " + s.NextOfKin + ", " + s.NextOfKinMobile + ", " + s.AdmissionDate + ", " + s.DischargeDate + ", " + s.DiagnosDescr + ", " + s.Title + ", " + s.Relationship + ", " + s.DOB + ", " + s.StaffNumber + ", " + s.MatricNo + ", " + s.SStartLevel.ToString() + ", " + s.SCurrentLevel.ToString() + ", " + s.NextofKinAddress;
+                            u.insertAtrail("Patient", "Insertion", EmployeeNumber, fieldname, " ", newvalue);
+                            //audit trail ends here
+
+                            if (s.PatientId > 0)
+                            {
+                                Patid = s.PatientId.ToString();
+                                MessageLabel.Text = ddlTitle.SelectedItem.Text + " " + txtFName.Text + " " + txtLName.Text + " " + " record is saved.";
+                                string url = "PatientVistRecordAdd.aspx?Patid=" + Patid;
+                                //string message = "";
+                                Response.Write("<script language='javascript'>window.alert('" + MessageLabel.Text + "');window.location='" + url + "';</script>");
+                            }
+                            //}
+                            //else
+                            //{
+                            //    string Message = "Please verify that the valid department and college is selected.";
+                            //    Response.Write("<script language='javascript'>window.alert('" + Message + "');</script>");
+                            //}
+                        }
+                        else
+                        {
+                            MessageLabel.Text = "Please select title";
+                            MessageLabel.Focus();
+                        }
+                    }
+                }
+                 }
+        catch(Exception ex)
+        {
+            MessageLabel.Text = ex.Message;
+            MessageLabel.Focus();
+        }
+
+            }
+            else if (SubmitButton.Text == "Edit")
+            {
+                SubmitButton.Text = "Save";
+                NoReadonly();
+                txtDate.Visible = true;
+                txtDate2.Visible = false;
+                SubmitButton.CausesValidation = true;
+                CancelButton.CausesValidation = true;
+            }
+            else if (SubmitButton.Text == "Save")
+            {
+                if (this.Page.Request["id"] != null)
+                {
+                    try
+                    {
+                    HttpCookie CookieValue = Request.Cookies["UserInfo"];
+                    if (CookieValue != null)
+                    {
+                        EmployeeNumber = CookieValue.Values["EmployeeNumber"];
+                        sname = CookieValue.Values["sname"];
+                        RoleDesc = CookieValue.Values["Rolename"];
+                        RoleId = CookieValue.Values["RoleId"];
+
+                        id = (string)this.Page.Request["id"];
+                        var s = (from a in db.Patients
+                                 where a.PatientId.ToString() == id
+                                 select a).SingleOrDefault();
+                        var au = (from a in db.Patients
+                                  where a.PatientId.ToString() == id
+                                  select a).SingleOrDefault();
+
+                        string PatientId = au.PatientId.ToString();
+                        string ReferenceCardNo = au.ReferenceCardNumber;
+                        string AssignedNumber = au.AssignedNumber.ToString();
+                        string MaritalStatus = au.MaritalStatus;
+                        string LastName = au.LastName;
+                        string FirstName = au.FirstName;
+                        string MiddleName = au.MidleName;
+                        string Gender = au.Gender;
+                        string CollegeCode = au.CollegeCode;
+                        string DeptCode = au.DepartmentCode;
+                        string StaffOrStudent = au.StaffOrStudent;
+                        string PatientCategoryId = au.PatientCategoryId.ToString();
+                        string BloodGroup = au.BloodGroup;
+                        string Genotype = au.GenoType;
+                        string Occupation = au.Occupation;
+                        string Mobile = au.Mobile;
+                        string Address = au.Address;
+                        string Religion = au.Religion;
+                        string NextOfKin = au.NextOfKin;
+                        string NextOfKinMobile = au.NextOfKinMobile;
+                        string AdmissionDate = au.AdmissionDate;
+                        string DischargeDate = au.DischargeDate;
+                        string DiagnosDescr = au.DiagnosDescr;
+                        string Title = au.Title;
+                        string Relationship = au.Relationship;
+                        string DOB = au.DOB;
+                        string StaffNum = au.StaffNumber;
+                        string MatNo = au.MatricNo;
+                        string SStartLevel = au.SStartLevel.ToString();
+                        string SCurrentLevel = au.SCurrentLevel.ToString();
+                        string NextOfKinAddr = au.NextofKinAddress;
+                        string Photo = au.Photo;
+
+                        s.FirstName = txtFName.Text;
+                        s.MaritalStatus = MaritalstatusRadioButtonList.SelectedValue;
+                        s.MidleName = txtOtherNames.Text;
+                        s.LastName = txtLName.Text;
+                        s.Mobile = txtPhone.Text;
+                        s.DOB = txtDate.Text;
+
+                        if (txtNextOfKin.Text != null)
+                            s.NextOfKin = txtNextOfKin.Text;
+                        else
+                            s.NextOfKin = null;
+                        if (txtNextOfKinNo.Text != null)
+                            s.NextOfKinMobile = txtNextOfKinNo.Text;
+                        else
+                            s.NextOfKinMobile = null;
+                        s.Religion = ddlReligion.SelectedValue;
+                        s.Occupation = txtOccupation.Text;
+                        if (this.Image5.PostedFile != null)
+                        {
+                            ext = System.IO.Path.GetExtension(this.Image5.PostedFile.FileName);
+
+                            photourl = this.Request.ApplicationPath + "UserImage/" + txtRefCardNo.Text + ext;
+
+                            if (CheckBox1.Checked == true)
+                            {
+                                object strFileName = Image5.PostedFile.FileName;
+                                //strFileName = Path.GetFullPath(strFileName);
+                                this.Image5.PostedFile.SaveAs(Server.MapPath(photourl));
+                                s.Photo = "~" + photourl;
+                            }
+                        }
+                       
+                        if (txtCurrent.Text != null)
+                            s.SCurrentLevel = Convert.ToInt32(txtCurrent.Text);
+                        else
+                            s.SCurrentLevel = 0;
+
+                        if (txtStart.Text != null)
+                            s.SStartLevel = Convert.ToInt32(txtStart.Text);
+                        else
+                            s.SStartLevel = 0;
+                        if (txtStaffN.Text != null)
+                            s.StaffNumber = txtStaffN.Text;
+                        else
+                            s.StaffNumber = null;
+
+                        if (txtMatric.Text != null)
+                            s.MatricNo = txtMatric.Text;
+                        else
+                            s.MatricNo = null;
+                        if (txtNKAdd.Text != null)
+                            s.NextofKinAddress = txtNKAdd.Text;
+                        else
+                            s.NextofKinAddress = null;
+                        s.Gender = ddlGender.SelectedValue;
+                        s.GenoType = ddlGenotype.Text;
+
+
+                        s.BloodGroup = ddlBloodG.SelectedValue;
+                        s.Address = txtAddress.Text;
+                        s.Title = ddlTitle.SelectedValue;
+
+                        s.ModifiedBy = EmployeeNumber;
+                        s.ModiefiedDate = DateTime.Now.ToString("yyyy-MM-dd");
+                        s.StaffOrStudent = ddlques.SelectedValue;
+                        if (s.StaffOrStudent == "Student")
+                        {
+                            s.CollegeCode = ddlCollege.SelectedValue;
+                            s.DepartmentCode = ddlDepartment.SelectedValue;
+                        }
+
+                        if (ddlTitle.SelectedItem.Text != "-- Select Title --")
+                        {
+                            db.SubmitChanges();
+
+                            //go and update audit trail 
+                            UserAuditClass u = new UserAuditClass();
+                            string fieldname, oldvalue, newvalue;
+                            fieldname = oldvalue = newvalue = "";
+                            //name & concatinate all the fields here
+                            fieldname = "PatientId, ReferenceCardNo, AssignedNumber, MaritalStatus, LastName, FirstName, MiddleName, Gender, CollegeCode, DeptCode, StaffOrStudent, PatientCategoryId, BloodGroup, Genotype, Occupation, Mobile, Address, Religion, NextOfKin, NextOfKinMobile, AdmissionDate, DischargeDate, DiagnosDescr, Title, Relationship, DOB, StaffNum, MatNo, SStartLevel, SCurrentLevel, NextOfKinAddr, Photo";
+                            newvalue = s.PatientId.ToString() + ", " + s.ReferenceCardNumber + ", " + s.AssignedNumber.ToString() + ", " + s.MaritalStatus + ", " + s.LastName + ", " + s.FirstName + ", " + s.MidleName + ", " + s.Gender + ", " + s.CollegeCode + ", " + s.DepartmentCode + ", " + s.StaffOrStudent + ", " + s.PatientCategoryId.ToString() + ", " + s.BloodGroup + ", " + s.GenoType + ", " + s.Occupation + ", " + s.Mobile + ", " + s.Address + ", " + s.Religion + ", " + s.NextOfKin + ", " + s.NextOfKinMobile + ", " + s.AdmissionDate + ", " + s.DischargeDate + ", " + s.DiagnosDescr + ", " + s.Title + ", " + s.Relationship + ", " + s.DOB + ", " + s.StaffNumber + ", " + s.MatricNo + ", " + s.SStartLevel.ToString() + ", " + s.SCurrentLevel.ToString() + ", " + s.NextofKinAddress;
+                            oldvalue = PatientId + ", " + ReferenceCardNo + ", " + AssignedNumber + ", " + MaritalStatus + ", " + LastName + ", " + FirstName + ", " + MiddleName + ", " + Gender + ", " + CollegeCode + ", " + DeptCode + ", " + StaffOrStudent + ", " + PatientCategoryId + ", " + BloodGroup + ", " + Genotype + ", " + Occupation + ", " + Mobile + ", " + Address + ", " + Religion + ", " + NextOfKin + ", " + NextOfKinMobile + ", " + AdmissionDate + ", " + DischargeDate + ", " + DiagnosDescr + ", " + Title + ", " + Relationship + ", " + DOB + ", " + StaffNum + ", " + MatNo + ", " + SStartLevel + ", " + SCurrentLevel + ", " + NextOfKinAddr + ", " + Photo;
+                            u.insertAtrail("Patient", "Update", EmployeeNumber, fieldname, oldvalue, newvalue);
+                            //audit trail ends here
+
+                            MessageLabel.Text = ddlTitle.SelectedItem.Text + " " + txtFName.Text + " " + txtLName.Text + " record is updated.";
+                            string Message = MessageLabel.Text;
+                            Response.Write("<script language='javascript'>window.alert('" + Message + "');window.location='PatientView.aspx';</script>");
+                        }
+                        else
+                        {
+                            MessageLabel.Text = "Please select title";
+                            MessageLabel.Focus();
+                        }
+                    }
+                     }
+        catch(Exception ex)
+        {
+            MessageLabel.Text = ex.Message;
+            MessageLabel.Focus();
+        }
+
+                }
+            }
+       
+    }
+    protected void Readonly()
+    {
+        ddlGender.Enabled = false;
+        ddlques.Enabled = false;
+        CheckBox1.Enabled = false;
+        MaritalstatusRadioButtonList.Enabled = false;
+
+        txtStaffN.ReadOnly = true;
+        txtStaffN.BackColor = Color.White;
+
+        ddlReligion.Enabled = false;
+        ddlReligion.CssClass = "form-control";
+        ddlReligion.BackColor = Color.White;
+
+        ddlGenotype.Enabled = false;
+        ddlGenotype.CssClass = "form-control";
+        ddlGenotype.BackColor = Color.White;
+
+        ddlBloodG.Enabled = false;
+        ddlBloodG.CssClass = "form-control";
+        ddlBloodG.BackColor = Color.White;
+
+        ddlTitle.Enabled = false;
+        ddlTitle.CssClass = "form-control";
+        ddlTitle.BackColor = Color.White;
+
+        txtRefCardNo.ReadOnly = true;
+        txtRefCardNo.CssClass = "form-control";
+        txtRefCardNo.BackColor = Color.White;
+
+        txtAddress.ReadOnly = true;
+        txtAddress.CssClass = "form-control";
+        txtAddress.BackColor = Color.White;
+
+        txtFName.ReadOnly = true;
+        txtFName.CssClass = "form-control";
+        txtFName.BackColor = Color.White;
+
+        txtLName.ReadOnly = true;
+        txtLName.CssClass = "form-control";
+        txtLName.BackColor = Color.White;
+
+        txtOtherNames.ReadOnly = true;
+        txtOtherNames.CssClass = "form-control";
+        txtOtherNames.BackColor = Color.White;
+
+        txtPhone.ReadOnly = true;
+        txtPhone.CssClass = "form-control";
+        txtPhone.BackColor = Color.White;
+
+        txtNextOfKin.ReadOnly = true;
+        txtNextOfKin.CssClass = "form-control";
+        txtNextOfKin.BackColor = Color.White;
+
+        txtNextOfKinNo.ReadOnly = true;
+        txtNextOfKinNo.CssClass = "form-control";
+        txtNextOfKinNo.BackColor = Color.White;
+
+        txtNKAdd.ReadOnly = true;
+        txtNKAdd.CssClass = "form-control";
+        txtNKAdd.BackColor = Color.White;
+
+        txtCurrent.Enabled = false;
+        txtCurrent.CssClass = "form-control";
+        txtCurrent.BackColor = Color.White;
+
+        txtStart.Enabled = false;
+        txtStart.CssClass = "form-control";
+        txtStart.BackColor = Color.White;
+
+        txtDate2.Enabled = false;
+        txtDate2.CssClass = "form-control";
+        txtDate2.BackColor = Color.White;
+
+        ddlCollege.Enabled = false;
+        ddlCollege.CssClass = "form-control";
+        ddlCollege.BackColor = Color.White;
+
+        ddlDepartment.Enabled = false;
+        ddlDepartment.CssClass = "form-control";
+        ddlDepartment.BackColor = Color.White;
+
+        txtMatric.ReadOnly = true;
+        txtMatric.CssClass = "form-control";
+        txtMatric.BackColor = Color.White;
+
+        txtOccupation.ReadOnly = true;
+        txtOccupation.CssClass = "form-control";
+        txtOccupation.BackColor = Color.White;
+    }
+    protected void NoReadonly()
+    {
+        ddlReligion.Enabled = true;
+        CheckBox1.Enabled = true;
+        ddlques.Enabled = true;
+        txtStaffN.ReadOnly = false;
+        ddlGender.Enabled = true;      
+        ddlGenotype.Enabled = true;
+        ddlBloodG.Enabled = true;
+        ddlTitle.Enabled = true;
+        txtRefCardNo.ReadOnly = false;
+        txtAddress.ReadOnly = false;
+        txtFName.ReadOnly = false;
+        txtOtherNames.ReadOnly = false;
+        txtLName.ReadOnly = false;
+        txtPhone.ReadOnly = false;
+        txtNextOfKin.ReadOnly = false;
+        txtNextOfKinNo.ReadOnly = false;
+        txtOccupation.ReadOnly = false;
+        txtNKAdd.ReadOnly = false;
+        txtCurrent.Enabled = true;
+        txtStart.Enabled = true;
+        txtDate.Enabled = true;
+        ddlCollege.Enabled = true;
+        ddlDepartment.Enabled = true;
+        txtMatric.ReadOnly = false;
+        MaritalstatusRadioButtonList.Enabled = true;
+    }
+    protected void CheckBox1_CheckedChanged(object sender, EventArgs e)
+    {
+        img.Visible = true;
+        CheckBox1.Visible = true; 
+    }
+
+    protected void ddlques_SelectedIndexChanged(object sender, EventArgs e)
+    {
+      
+            if (ddlques.SelectedValue == "Student")
+            {   
+                std.Visible = true;
+                staf.Visible = false;
+                std2.Visible = true;
+                Next.Visible = true;
+                Next2.Visible = true;
+                studCollege.Visible = true;
+            }
+            else if(ddlques.SelectedValue == "Others")
+            {               
+                std.Visible = false;
+                staf.Visible = false;
+                std2.Visible = false;
+                Next.Visible = false;
+                Next2.Visible = false;
+                studCollege.Visible = false;
+            }          
+        
+        else if(ddlques.SelectedValue == "Staff")
+        {
+            staf.Visible = true;
+            std.Visible = false;
+            std2.Visible = false;
+            Next.Visible = false;
+            Next2.Visible = false;
+            studCollege.Visible = false;
+        }
+        else
+        {
+
+        }
+    }
+
+    protected void CancelButton_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            Response.Redirect("PatientView.aspx");
+        }
+        catch(Exception s)
+        {
+            string Message = "Unable to reach page at the moment, please try again later.";
+            Response.Write("<script language='javascript'>window.alert('" + Message + "');window.location='AddPatient.aspx';</script>");
+        }
+    }
+    protected void btnImage_Click(object sender, EventArgs e)
+    {
+        if (btnImage.Checked == true)
+        {
+            if (this.Image5.PostedFile != null)
+            {
+                try
+                {
+                    ext = System.IO.Path.GetExtension(this.Image5.PostedFile.FileName);
+                    //Get The File Extension  
+                    string filetype = Path.GetExtension(Image5.PostedFile.FileName);
+                    if (filetype.ToLower() == ".png" || filetype.ToLower() == ".jpg" || filetype.ToLower() == ".jpeg" || filetype.ToLower() == ".gif")
+                    {
+                        //Get The File Size In Bite  
+                        double filesize = Image5.PostedFile.ContentLength;
+                        if (filesize <= (16384))
+                        {
+                            // Adding File Into Scecific Folder Depend On his Extension  
+                            switch (filetype)
+                            {
+                                case ".png":
+                                case ".gif":
+                                case ".jpg":
+                                case ".jpeg":
+
+                                    ext = ".jpg";
+                                    break;
+                            }
+                            photourl = this.Request.ApplicationPath + "UserImage/" + txtRefCardNo.Text + ext;
+
+                            object strFileName = Image5.PostedFile.FileName;
+                            this.Image5.PostedFile.SaveAs(Server.MapPath(photourl));
+                            // server platfrom
+                            string Photo = photourl;
+                            StudentPix.Visible = true;
+                            StudentPix.ImageUrl = Photo;
+                            female.Visible = true;
+                        }
+                        else
+                        {
+                            string message;
+
+                            if (filesize >= 1048576)
+                            {
+                                double size = (filesize / (1024 * 1034));
+                                decimal ssize = Convert.ToDecimal(size);
+                                message = "Your File Size is: " + decimal.Round(ssize, 2) + "MB." + " File size cannot exceed 16KB.";
+                                Response.Write("<script language='javascript'>window.alert('" + message + "');</script>");
+                                Page.SetFocus(Image5);
+                            }
+                            else
+                            {
+                                double size = (filesize / (1024));
+                                decimal ssize = Convert.ToDecimal(size);
+                                message = "Your File Size is: " + decimal.Round(ssize, 2) + "KB." + " File size cannot exceed 16KB.";
+                                Response.Write("<script language='javascript'>window.alert('" + message + "');</script>");
+                                Page.SetFocus(Image5);
+                            }
+                        }
+                    }
+
+
+                }
+                catch (Exception)
+                {
+                    //
+                }
+            }
+
+        }
+        else
+        {
+            female.Visible = false;
+        }
+    }
+
+
+    private void SetInitialRow()
+    {
+        DataTable dt = new DataTable();
+        DataRow dr = null;
+ 
+
+        dt.Columns.Add(new DataColumn("RowNumber", typeof(string)));
+        dt.Columns.Add(new DataColumn("BillDate", typeof(string))); 
+        dt.Columns.Add(new DataColumn("BillNo", typeof(string)));
+        dt.Columns.Add(new DataColumn("BillingTypeId", typeof(string)));
+        dt.Columns.Add(new DataColumn("ItemName", typeof(string)));
+        dt.Columns.Add(new DataColumn("ItemCode", typeof(string)));
+        dt.Columns.Add(new DataColumn("Quantity", typeof(string)));
+        dt.Columns.Add(new DataColumn("Amount", typeof(string)));
+        dt.Columns.Add(new DataColumn("Discount", typeof(string)));
+        dt.Columns.Add(new DataColumn("NetAmount", typeof(string)));
+        dt.Columns.Add(new DataColumn("BillPayId", typeof(string)));
+        dt.Columns.Add(new DataColumn("ExpDate", typeof(string)));
+        dr = dt.NewRow();
+        dr["RowNumber"] = 1;
+        dr["BillDate"] = string.Empty;
+        dr["BillNo"] = string.Empty; 
+        dr["BillingTypeId"] = string.Empty;                
+        dr["ItemName"] = string.Empty;
+        dr["ItemCode"] = string.Empty;
+        dr["Quantity"] = string.Empty;
+        dr["Amount"] = string.Empty;
+        dr["Discount"] = string.Empty;
+        dr["NetAmount"] = string.Empty;
+        dr["BillPayId"] = string.Empty; 
+        dr["ExpDate"] = string.Empty;
+        dt.Rows.Add(dr);
+        //dr = dt.NewRow();
+        //Store the DataTable in ViewState
+        ViewState["CurrentTable"] = dt;
+        GridView1.DataSource = dt;
+        GridView1.DataBind();
+
+
+        
+            DropDownList ddlBillType = (DropDownList)GridView1.Rows[0].Cells[3].FindControl("ddlBillType");            
+            DropDownList ddlPayment = (DropDownList)GridView1.Rows[0].Cells[10].FindControl("ddlPayment");
+         
+            var dp = (from u in db.BillingTypes
+                      select new
+                      {
+                          u.BillingTypeDesc,
+                          u.BillingTypeId
+                      }).ToList();
+            if (dp.Count() > 0)
+            {
+                ddlBillType.DataSource = dp;
+                ddlBillType.DataTextField = "BillingTypeDesc";
+                ddlBillType.DataValueField = "BillingTypeId";
+                ddlBillType.DataBind();
+               // ddlBillType.Items.Insert(0, "Select Bill Type");
+            }
+            var da = (from u in db.BillingPayments
+                      select new
+                      {
+                          u.Description,
+                          u.BillPayId
+                      }).ToList();
+            if (da.Count() > 0)
+            {
+                ddlPayment.DataSource = da;
+                ddlPayment.DataTextField = "Description";
+                ddlPayment.DataValueField = "BillPayId";
+                ddlPayment.DataBind();
+               // ddlPayment.Items.Insert(0, "Select Payment");
+            }
+           
+    
+
+    }
+
+    private void AddNewRowToGrid()
+    {
+        if (ViewState["CurrentTable"] != null)
+        {
+            DataTable dtCurrentTable = (DataTable)ViewState["CurrentTable"];
+            DataRow drCurrentRow = null;
+            if (dtCurrentTable.Rows.Count > 0)
+            {
+                for (int i = 0; i <= dtCurrentTable.Rows.Count -1; i++)
+                {
+                    //extract the TextBox values
+                    TextBox txtBillDate = (TextBox)GridView1.Rows[i].Cells[1].FindControl("txtBillDate");
+                    TextBox txtBillNo = (TextBox)GridView1.Rows[i].Cells[2].FindControl("txtBillNo");
+                    DropDownList ddlBillType = (DropDownList)GridView1.Rows[i].Cells[3].FindControl("ddlBillType");
+                    TextBox txtItemName = (TextBox)GridView1.Rows[i].Cells[4].FindControl("txtItemName");
+                    TextBox txtItemCode = (TextBox)GridView1.Rows[i].Cells[5].FindControl("txtItemCode");
+                    TextBox txtQuantity = (TextBox)GridView1.Rows[i].Cells[6].FindControl("txtQuantity");
+                    TextBox txtAmount = (TextBox)GridView1.Rows[i].Cells[7].FindControl("txtAmount");
+                    TextBox txtDiscount = (TextBox)GridView1.Rows[i].Cells[8].FindControl("txtDiscount");
+                    TextBox txtNetAmount = (TextBox)GridView1.Rows[i].Cells[9].FindControl("txtNetAmount");
+                    DropDownList ddlPayment = (DropDownList)GridView1.Rows[i].Cells[10].FindControl("ddlPayment");
+                    TextBox txtExpDate = (TextBox)GridView1.Rows[i].Cells[11].FindControl("txtExpDate");
+
+
+                    var dp = (from u in db.BillingTypes
+                              select new
+                              {
+                                  u.BillingTypeDesc,
+                                  u.BillingTypeId
+                              }).ToList();
+                    if (dp.Count() > 0)
+                    {
+                        ddlBillType.DataSource = dp;
+                        ddlBillType.DataTextField = "BillingTypeDesc";
+                        ddlBillType.DataValueField = "BillingTypeId";
+                        ddlBillType.DataBind();
+                        // ddlBillType.Items.Insert(0, "Select Bill Type");
+                    }
+                    var da = (from u in db.BillingPayments
+                              select new
+                              {
+                                  u.Description,
+                                  u.BillPayId
+                              }).ToList();
+                    if (da.Count() > 0)
+                    {
+                        ddlPayment.DataSource = da;
+                        ddlPayment.DataTextField = "Description";
+                        ddlPayment.DataValueField = "BillPayId";
+                        ddlPayment.DataBind();
+                        // ddlPayment.Items.Insert(0, "Select Payment");
+                    }
+
+                    drCurrentRow = dtCurrentTable.NewRow();
+                    drCurrentRow["RowNumber"] = dtCurrentTable.Rows.Count + 1;
+                    dtCurrentTable.Rows[i]["BillDate"] = txtBillDate.Text;
+                    dtCurrentTable.Rows[i]["BillNo"] = txtBillNo.Text;
+                   dtCurrentTable.Rows[i]["BillingTypeId"] = ddlBillType.SelectedValue;
+                    dtCurrentTable.Rows[i]["ItemName"] = txtItemName.Text;
+                    dtCurrentTable.Rows[i]["ItemCode"] = txtItemCode.Text;
+                    dtCurrentTable.Rows[i]["Quantity"] = txtQuantity.Text;
+                    dtCurrentTable.Rows[i]["Amount"] = txtAmount.Text;
+                    dtCurrentTable.Rows[i]["Discount"] = txtDiscount.Text;
+                    dtCurrentTable.Rows[i]["NetAmount"] = txtNetAmount.Text;
+                    dtCurrentTable.Rows[i]["BillPayId"] = ddlPayment.SelectedValue;
+                    dtCurrentTable.Rows[i]["ExpDate"] = txtExpDate.Text;
+
+
+
+                }
+
+                dtCurrentTable.Rows.Add(drCurrentRow);
+                ViewState["CurrentTable"] = dtCurrentTable;
+                GridView1.DataSource = dtCurrentTable;
+                GridView1.DataBind();
+
+            }
+        }
+        else
+        {
+            Response.Write("ViewState is null");
+        }
+        //Set Previous Data on Postbacks
+        SetPreviousData();
+    }
+
+    private void SetPreviousData()
+    {
+        int rowIndex = 0;
+        if (ViewState["CurrentTable"] != null)
+        {
+            DataTable dt = (DataTable)ViewState["CurrentTable"];
+            if (dt.Rows.Count > 0)
+            {
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    TextBox txtBillDate = (TextBox)GridView1.Rows[i].Cells[1].FindControl("txtBillDate");
+                    TextBox txtBillNo = (TextBox)GridView1.Rows[i].Cells[2].FindControl("txtBillNo");
+                    DropDownList ddlBillType = (DropDownList)GridView1.Rows[i].Cells[3].FindControl("ddlBillType");
+                    TextBox txtItemName = (TextBox)GridView1.Rows[i].Cells[4].FindControl("txtItemName");
+                    TextBox txtItemCode = (TextBox)GridView1.Rows[i].Cells[5].FindControl("txtItemCode");
+                    TextBox txtQuantity = (TextBox)GridView1.Rows[i].Cells[6].FindControl("txtQuantity");
+                    TextBox txtAmount = (TextBox)GridView1.Rows[i].Cells[7].FindControl("txtAmount");
+                    TextBox txtDiscount = (TextBox)GridView1.Rows[i].Cells[8].FindControl("txtDiscount");
+                    TextBox txtNetAmount = (TextBox)GridView1.Rows[i].Cells[9].FindControl("txtNetAmount");
+                    DropDownList ddlPayment = (DropDownList)GridView1.Rows[i].Cells[10].FindControl("ddlPayment");
+                    TextBox txtExpDate = (TextBox)GridView1.Rows[i].Cells[11].FindControl("txtExpDate");
+
+                    if (i < dt.Rows.Count - 1)
+                    {
+                    txtBillDate.Text = dt.Rows[i]["BillDate"].ToString();
+                    txtBillNo.Text = dt.Rows[i]["BillNo"].ToString();
+                    txtItemName.Text = dt.Rows[i]["ItemName"].ToString();
+                    txtItemCode.Text = dt.Rows[i]["ItemCode"].ToString();
+                    txtQuantity.Text = dt.Rows[i]["Quantity"].ToString();
+                    txtAmount.Text = dt.Rows[i]["Amount"].ToString();
+                    txtDiscount.Text = dt.Rows[i]["Discount"].ToString();
+                    txtNetAmount.Text = dt.Rows[i]["NetAmount"].ToString();
+                    txtExpDate.Text = dt.Rows[i]["ExpDate"].ToString();
+
+                    
+                    
+                       // ddlBillType.ClearSelection();
+                        //ddlBillType.Items.FindByValue(dt.Rows[i]["BillingTypeId"].ToString()).Selected = true;
+
+                        //ddlPayment.ClearSelection();
+                        //ddlPayment.Items.FindByValue(dt.Rows[i]["BillPayId"].ToString()).Selected = true;
+
+                    var dp = (from u in db.BillingTypes
+                              select new
+                              {
+                                  u.BillingTypeDesc,
+                                  u.BillingTypeId
+                              }).ToList();
+                    if (dp.Count() > 0)
+                    {
+                        ddlBillType.DataSource = dp;
+                        ddlBillType.DataTextField = "BillingTypeDesc";
+                        ddlBillType.DataValueField = "BillingTypeId";
+                        ddlBillType.DataBind();
+                        // ddlBillType.Items.Insert(0, "Select Bill Type");
+
+                        ddlBillType.Items.FindByValue(dt.Rows[i]["BillingTypeId"].ToString()).Selected = true;
+                    }
+                    var da = (from u in db.BillingPayments
+                              select new
+                              {
+                                  u.Description,
+                                  u.BillPayId
+                              }).ToList();
+                    if (da.Count() > 0)
+                    {
+                        ddlPayment.DataSource = da;
+                        ddlPayment.DataTextField = "Description";
+                        ddlPayment.DataValueField = "BillPayId";
+                        ddlPayment.DataBind();
+                        // ddlPayment.Items.Insert(0, "Select Payment");
+
+                        ddlPayment.Items.FindByValue(dt.Rows[i]["BillPayId"].ToString()).Selected = true;
+                    }
+           
+
+                    }
+                                       
+                    rowIndex++;
+                }
+            }
+        }
+    }
+
+    protected void ButtonAdd_Click(object sender, EventArgs e)
+    {
+        AddNewRowToGrid();
+    }
+
+}

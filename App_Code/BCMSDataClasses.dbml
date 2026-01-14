@@ -1,0 +1,1854 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="HHDB" Class="BCMSDataClassesDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=CHI\LOCALHOST;Initial Catalog=HHDB;Integrated Security=True" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="HHDBConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.WorkHour" Member="WorkHours">
+    <Type Name="WorkHour">
+      <Column Name="WorkHourId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="StaffId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ResumptionTime" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ClosingTime" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="WorkHourDescription" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="WorkHourDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Staff_WorkHour" Member="Staff" ThisKey="StaffId" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.admission_form" Member="admission_forms">
+    <Type Name="admission_form">
+      <Column Name="AdmissionID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DateAdmitted" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="PatientID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DoctorID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CommentsAdded" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="WardRoomID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AdmissionStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Patient_admission_form" Member="Patient" ThisKey="PatientID" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="wardroom_admission_form" Member="wardroom" ThisKey="WardRoomID" OtherKey="WardRoomID" Type="wardroom" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.AnteNatalTbl" Member="AnteNatalTbls">
+    <Type Name="AnteNatalTbl">
+      <Column Name="AnteNatalID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="StaffID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PreviousHistory" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="FamilyHistory" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="PreviousPregnancies" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="NoAlive" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NoDead" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DateOfLabour" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="DurationOfPregnancy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PregnancyLabourPuerpeum" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="BirthWeight" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Created" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="LMPDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="Patient_AnteNatalTbl" Member="Patient" ThisKey="PatientID" OtherKey="PatientId" Type="Patient" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Staff_AnteNatalTbl" Member="Staff" ThisKey="StaffID" OtherKey="StaffID" Type="Staff" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.audithostrylog" Member="audithostrylogs">
+    <Type Name="audithostrylog">
+      <Column Name="audithistorylogId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="audittrailId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TableName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="AttributeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="OperationType" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field1" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field2" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field3" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field4" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field5" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field6" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field7" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field8" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field9" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field10" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field11" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field12" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field13" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field14" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field15" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field16" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field17" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field18" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field19" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Field20" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Association Name="audittrail_audithostrylog" Member="audittrail" ThisKey="audittrailId" OtherKey="audittrailid" Type="audittrail" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.audittrail" Member="audittrails">
+    <Type Name="audittrail">
+      <Column Name="audittrailid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="tablename" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="operation" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="occurreddate" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="timeoccurred" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="performedbyname" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="performedbyid" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="fieldname" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="oldvalue" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="newvalue" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Association Name="audittrail_audithostrylog" Member="audithostrylogs" ThisKey="audittrailid" OtherKey="audittrailId" Type="audithostrylog" />
+    </Type>
+  </Table>
+  <Table Name="dbo.BillingPayment" Member="BillingPayments">
+    <Type Name="BillingPayment">
+      <Column Name="BillPayId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientBillStateDetailsId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModeOfPayment" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AmountPaid" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Balance" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TotalAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="BillingUniqueId" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Association Name="BillingPayment_tblPatientDepositUsed" Member="tblPatientDepositUseds" ThisKey="BillPayId" OtherKey="BillPayId" Type="tblPatientDepositUsed" />
+      <Association Name="Patient_BillingPayment" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="PatientVisitRecord_BillingPayment" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.BillingType" Member="BillingTypes">
+    <Type Name="BillingType">
+      <Column Name="BillingTypeId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="BillingTypeDesc" Type="System.String" DbType="NVarChar(70)" CanBeNull="true" />
+      <Association Name="BillingType_PatientBillStatementDetail" Member="PatientBillStatementDetails" ThisKey="BillingTypeId" OtherKey="BillingTypeId" Type="PatientBillStatementDetail" />
+      <Association Name="BillingType_PatientBillStatementDetail1" Member="PatientBillStatementDetails1" ThisKey="BillingTypeId" OtherKey="BillingTypeId" Type="PatientBillStatementDetail" />
+    </Type>
+  </Table>
+  <Table Name="dbo.BookAppointment" Member="BookAppointments">
+    <Type Name="BookAppointment">
+      <Column Name="BookAppointmentId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="StaffId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AppointmentDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AppointmentTime" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="RescheduleAppointment" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="RescheduleAppointmentDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Patient_BookAppointment" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="Staff_BookAppointment" Member="Staff" ThisKey="StaffId" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.child_health_card" Member="child_health_cards">
+    <Type Name="child_health_card">
+      <Column Name="ChildHealthCardid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Patientid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Vacinationid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="VacinationDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="NewVacinationDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="VaccinationAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PhcFacility" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LGA" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="State" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="StaffID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ChildDeliveryTbl" Member="ChildDeliveryTbls">
+    <Type Name="ChildDeliveryTbl">
+      <Column Name="ChildDeliveryID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DurationFirstStage" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DurationSecondStage" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Laceration" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Epistomy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Sucture" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Note" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DurationThirdStage" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="MethodOfDelivery" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ExaminationOfPlacement" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BloodLoss" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DrugUseID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="InfantGender" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ChildWt" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LengthChild" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SHC" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="HC" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CRL" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="APGARMin" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Resuscitation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Deformity" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Comment" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="DoctorID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="StaffID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DateDelivered" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="TimeDelivered" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="doctor_ChildDeliveryTbl" Member="doctor" ThisKey="DoctorID" OtherKey="Doctorid" Type="doctor" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Drug_ChildDeliveryTbl" Member="Drug" ThisKey="DrugUseID" OtherKey="DrugId" Type="Drug" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Patient_ChildDeliveryTbl" Member="Patient" ThisKey="PatientID" OtherKey="PatientId" Type="Patient" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Staff_ChildDeliveryTbl" Member="Staff" ThisKey="StaffID" OtherKey="StaffID" Type="Staff" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.College" Member="Colleges">
+    <Type Name="College">
+      <Column Name="CollegeCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CollegeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CollegeId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.consent_form" Member="consent_forms">
+    <Type Name="consent_form">
+      <Column Name="Consentid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ConsentType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Patientid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Doctorid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="RelativeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Relationship" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ConsentNote" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SignatureImage" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ConsentApproval" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="doctor_consent_form" Member="doctor" ThisKey="Doctorid" OtherKey="Doctorid" Type="doctor" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Patient_consent_form" Member="Patient" ThisKey="Patientid" OtherKey="PatientId" Type="Patient" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Department" Member="Departments">
+    <Type Name="Department">
+      <Column Name="DepartmentCode" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="DepartmentName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DeptId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.discharge_form" Member="discharge_forms">
+    <Type Name="discharge_form">
+      <Column Name="Dischargeid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DoctorID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DateDischarged" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="NumbersOfDayAdmitted" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Comment" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="TypeOfDischarge" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="WardRoomID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="doctor_discharge_form" Member="doctor" ThisKey="DoctorID" OtherKey="Doctorid" Type="doctor" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Patient_discharge_form" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="wardroom_discharge_form" Member="wardroom" ThisKey="WardRoomID" OtherKey="WardRoomID" Type="wardroom" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.doctor" Member="doctors">
+    <Type Name="doctor">
+      <Column Name="Doctorid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FirstName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LastName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PhoneNUmber" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Association Name="doctor_ChildDeliveryTbl" Member="ChildDeliveryTbls" ThisKey="Doctorid" OtherKey="DoctorID" Type="ChildDeliveryTbl" />
+      <Association Name="doctor_consent_form" Member="consent_forms" ThisKey="Doctorid" OtherKey="Doctorid" Type="consent_form" />
+      <Association Name="doctor_discharge_form" Member="discharge_forms" ThisKey="Doctorid" OtherKey="DoctorID" Type="discharge_form" />
+      <Association Name="doctor_inpatientcollection" Member="inpatientcollections" ThisKey="Doctorid" OtherKey="DoctorID" Type="inpatientcollection" />
+      <Association Name="doctor_paitent_folder" Member="paitent_folders" ThisKey="Doctorid" OtherKey="DoctorID" Type="paitent_folder" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Drug" Member="Drugs">
+    <Type Name="Drug">
+      <Column Name="DrugId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DrugDescription" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="DrugCategoryID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="HospPrice" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="UnitType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Drug_ChildDeliveryTbl" Member="ChildDeliveryTbls" ThisKey="DrugId" OtherKey="DrugUseID" Type="ChildDeliveryTbl" />
+      <Association Name="Drug_Prescription" Member="Prescriptions" ThisKey="DrugId" OtherKey="DrugId" Type="Prescription" />
+      <Association Name="Drug_Requisition" Member="Requisitions" ThisKey="DrugId" OtherKey="DrugId" Type="Requisition" />
+      <Association Name="DrugCategorytbl_Drug" Member="DrugCategorytbl" ThisKey="DrugCategoryID" OtherKey="DrugCategoryID" Type="DrugCategorytbl" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DrugCategorytbl" Member="DrugCategorytbls">
+    <Type Name="DrugCategorytbl">
+      <Column Name="DrugCategoryID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DrugDescription" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="DrugCategorytbl_Drug" Member="Drugs" ThisKey="DrugCategoryID" OtherKey="DrugCategoryID" Type="Drug" />
+    </Type>
+  </Table>
+  <Table Name="dbo.EmergencyContact" Member="EmergencyContacts">
+    <Type Name="EmergencyContact">
+      <Column Name="ContactId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ContactMobile" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ContactName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.FamilyConsultationLimit" Member="FamilyConsultationLimits">
+    <Type Name="FamilyConsultationLimit">
+      <Column Name="FamilyConsultationLimitID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FamilyRelations_PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="VisitDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="NumberofConsultation" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ExpiryDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.FamilyRelations" Member="FamilyRelations">
+    <Type Name="FamilyRelation">
+      <Column Name="FamilyRelationsID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FamilyHead_PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FamilyRelations_PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.FluidIntakeChart" Member="FluidIntakeCharts">
+    <Type Name="FluidIntakeChart">
+      <Column Name="FluidId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FluidTypeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FluidTime" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="NurseId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="VolumeInTake" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="VolumeInOutput" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="FluidType_FluidIntakeChart" Member="FluidType" ThisKey="FluidTypeId" OtherKey="FluidTypeId" Type="FluidType" IsForeignKey="true" />
+      <Association Name="Patient_FluidIntakeChart" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="PatientVisitRecord_FluidIntakeChart" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" />
+      <Association Name="Staff_FluidIntakeChart" Member="Staff" ThisKey="NurseId" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.FluidType" Member="FluidTypes">
+    <Type Name="FluidType">
+      <Column Name="FluidTypeId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Association Name="FluidType_FluidIntakeChart" Member="FluidIntakeCharts" ThisKey="FluidTypeId" OtherKey="FluidTypeId" Type="FluidIntakeChart" />
+    </Type>
+  </Table>
+  <Table Name="dbo.HMO" Member="HMOs">
+    <Type Name="HMO">
+      <Column Name="HMOID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="HMOName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="HMORegNumber" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.inpatientcollection" Member="inpatientcollections">
+    <Type Name="inpatientcollection">
+      <Column Name="InpatientCollectionID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="StaffID" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="DoctorID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ItemID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Quantityused" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="Quantitycollected" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="Itemtype" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DocRemarks" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="NurRemarks" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="doctor_inpatientcollection" Member="doctor" ThisKey="DoctorID" OtherKey="Doctorid" Type="doctor" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Item_inpatientcollection" Member="Item" ThisKey="ItemID" OtherKey="ItemNameId" Type="Item" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Patient_inpatientcollection" Member="Patient" ThisKey="PatientID" OtherKey="PatientId" Type="Patient" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Item" Member="Items">
+    <Type Name="Item">
+      <Column Name="ItemNameId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ItemName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ItemType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Item_inpatientcollection" Member="inpatientcollections" ThisKey="ItemNameId" OtherKey="ItemID" Type="inpatientcollection" />
+      <Association Name="Item_itemsCollection" Member="itemsCollections" ThisKey="ItemNameId" OtherKey="ItemID" Type="itemsCollection" />
+      <Association Name="Item_StockItem" Member="StockItems" ThisKey="ItemNameId" OtherKey="ItemNameId" Type="StockItem" />
+      <Association Name="Item_StockOnHand" Member="StockOnHands" ThisKey="ItemNameId" OtherKey="ItemId" Type="StockOnHand" />
+    </Type>
+  </Table>
+  <Table Name="dbo.itemsCollection" Member="itemsCollections">
+    <Type Name="itemsCollection">
+      <Column Name="ItemCollectionID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ItemID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ItemName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Itemdesc" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="Item_itemsCollection" Member="Item" ThisKey="ItemID" OtherKey="ItemNameId" Type="Item" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LabBillingForm" Member="LabBillingForms">
+    <Type Name="LabBillingForm">
+      <Column Name="LabBillingFormId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LabTestRequestId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="InvestigationDesc" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Total" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="PaymentStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Patient_LabBillingForm" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="Patient_LabBillingForm1" Member="Patient1" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="PatientVisitRecord_LabBillingForm" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LaboratoryCategory" Member="LaboratoryCategories">
+    <Type Name="LaboratoryCategory">
+      <Column Name="LaboratoryCategoryId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LaboratoryCategoryDesc" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="LaboratoryCategory_LaboratoryName" Member="LaboratoryNames" ThisKey="LaboratoryCategoryId" OtherKey="LaboratoryCategoryId" Type="LaboratoryName" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LaboratoryName" Member="LaboratoryNames">
+    <Type Name="LaboratoryName">
+      <Column Name="LaboratoryNameId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LaboratoryName" Member="LaboratoryName1" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="LaboratoryCategoryId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TestFee" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="LaboratoryName_paitent_folder" Member="paitent_folders" ThisKey="LaboratoryNameId" OtherKey="LaboratoryID" Type="paitent_folder" />
+      <Association Name="LaboratoryCategory_LaboratoryName" Member="LaboratoryCategory" ThisKey="LaboratoryCategoryId" OtherKey="LaboratoryCategoryId" Type="LaboratoryCategory" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LaboratoryNameSubDetail" Member="LaboratoryNameSubDetails">
+    <Type Name="LaboratoryNameSubDetail">
+      <Column Name="LaboratoryNameSubDetailID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LaboratoryNameId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LaboratoryCategoryId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LaboratoryNameSubDetail" Member="LaboratoryNameSubDetail1" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="MaleRefValue" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FemaleRefValue" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ChildRefValue" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BabyRefValue" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="LaboratoryNameSubDetail_LabTestRequestDetail" Member="LabTestRequestDetails" ThisKey="LaboratoryNameSubDetailID" OtherKey="LaboratoryNameSubDetailID" Type="LabTestRequestDetail" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LaboratorySpecimen" Member="LaboratorySpecimens">
+    <Type Name="LaboratorySpecimen">
+      <Column Name="LabSpecimenId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LaboratorySpecimenDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="LaboratorySpecimen_LabTestRequest" Member="LabTestRequests" ThisKey="LabSpecimenId" OtherKey="LabSpecimenId" Type="LabTestRequest" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LabourForm" Member="LabourForms">
+    <Type Name="LabourForm">
+      <Column Name="LabourFormID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LabourDesc" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Patientid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="StaffID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DateOfLabour" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="TimeOfLabour" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Pulse" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Respiration" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BloodPressure" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FHR" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="VE" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Examination" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LabourFormTbl" Member="LabourFormTbls">
+    <Type Name="LabourFormTbl">
+      <Column Name="LabourFormID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LabourDesc" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="PatientNumber" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="StaffNumber" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
+      <Column Name="DateOfLabour" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="TimeOfLabour" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Pulse" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Respiration" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BloodPressure" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FHR" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="VE" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Examination" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LabTestRequest" Member="LabTestRequests">
+    <Type Name="LabTestRequest">
+      <Column Name="LabTestRequestId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LaboratoryNameId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LabSpecimenId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LaboratoryCategoryId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LabTechnicianRemark" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="RequestDate" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="RequestedDoctorId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LabCenterName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="LabTechnicianName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ResultOutDate" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Doc" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SpecimenDescr" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Column Name="UploadUrl1" Type="System.String" DbType="NVarChar(700)" CanBeNull="true" />
+      <Column Name="UploadUrl2" Type="System.String" DbType="NVarChar(700)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SalTyphiDORes" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SalTyphiDHRes" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SalParatyphiAORes" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SalParatyphiAHRes" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SalParatyphiBORes" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SalParatyphiBHRes" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SalParatyphiCORes" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SalParatyphiCHRes" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Culture" Type="System.String" DbType="NVarChar(1500)" CanBeNull="true" />
+      <Association Name="LabTestRequest_LabTestRequestDetail" Member="LabTestRequestDetails" ThisKey="LabTestRequestId" OtherKey="LabTestRequestId" Type="LabTestRequestDetail" />
+      <Association Name="LaboratorySpecimen_LabTestRequest" Member="LaboratorySpecimen" ThisKey="LabSpecimenId" OtherKey="LabSpecimenId" Type="LaboratorySpecimen" IsForeignKey="true" />
+      <Association Name="Patient_LabTestRequest" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="PatientVisitRecord_LabTestRequest" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" />
+      <Association Name="Staff_LabTestRequest" Member="Staff" ThisKey="RequestedDoctorId" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LabTestRequestDetail" Member="LabTestRequestDetails">
+    <Type Name="LabTestRequestDetail">
+      <Column Name="LabTestRequestDetailId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LaboratoryNameId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LabTestRequestId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LaboratoryNameSubDetailID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TestResult" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="ResultValue" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RefValue" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="LabTestRequest_LabTestRequestDetail" Member="LabTestRequest" ThisKey="LabTestRequestId" OtherKey="LabTestRequestId" Type="LabTestRequest" IsForeignKey="true" />
+      <Association Name="LaboratoryNameSubDetail_LabTestRequestDetail" Member="LaboratoryNameSubDetail" ThisKey="LaboratoryNameSubDetailID" OtherKey="LaboratoryNameSubDetailID" Type="LaboratoryNameSubDetail" IsForeignKey="true" />
+      <Association Name="Patient_LabTestRequestDetail" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MedicalCertificate" Member="MedicalCertificates">
+    <Type Name="MedicalCertificate">
+      <Column Name="MedicalCertificateId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ReferenceTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FitnessRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="MedicalOfficer" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CertificateDate" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Association Name="Patient_MedicalCertificate" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="PatientVisitRecord_MedicalCertificate" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NetworkInfo" Member="NetworkInfos">
+    <Type Name="NetworkInfo">
+      <Column Name="NC_PK" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="NC_SMTPName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NC_UserName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NC_NetworkPassword" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NC_PortNumber" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NC_CUST_FK" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NurseClosingReport" Member="NurseClosingReports">
+    <Type Name="NurseClosingReport">
+      <Column Name="NurseClosingReportId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="NurseDailyReport" Type="System.String" DbType="Text" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="NurseStaffId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NurseShift" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ReportDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NurseTreatment" Member="NurseTreatments">
+    <Type Name="NurseTreatment">
+      <Column Name="NurseTreatId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="NurseRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NurseId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TreatmentDate" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="TreatmentTime" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="TreatmentGiven" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Patient_NurseTreatment" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="PatientVisitRecord_NurseTreatment" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" />
+      <Association Name="Staff_NurseTreatment" Member="Staff" ThisKey="NurseId" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.paitent_folder" Member="paitent_folders">
+    <Type Name="paitent_folder">
+      <Column Name="PatientFolderID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PaitentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DoctorID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LaboratoryID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DrugID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Comments" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="DateCommented" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="doctor_paitent_folder" Member="doctor" ThisKey="DoctorID" OtherKey="Doctorid" Type="doctor" IsForeignKey="true" />
+      <Association Name="LaboratoryName_paitent_folder" Member="LaboratoryName" ThisKey="LaboratoryID" OtherKey="LaboratoryNameId" Type="LaboratoryName" IsForeignKey="true" />
+      <Association Name="Patient_paitent_folder" Member="Patient" ThisKey="PaitentID" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Patient" Member="Patients">
+    <Type Name="Patient">
+      <Column Name="ReferenceCardNumber" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Gender" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
+      <Column Name="AdmissionDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FirstName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="MidleName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LastName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AssignedNumber" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MaritalStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PatientTypeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientCategoryId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BloodGroup" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="GenoType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Occupation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Mobile" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="EmailAddress" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Religion" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NextOfKin" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="NextOfKinMobile" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Relationship" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModiefiedDate" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DOB" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="StaffNumber" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="NextofKinAddress" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Photo" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="PINCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="UHIDNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="IPDNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Specialization" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Specialist" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ReferenceDoctor" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="TokenNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RelativeName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="RelativeID" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AddressState" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FoodAllergy" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="DrugAllergy" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Allergy" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="EmailPanelIdTPAIdHMO" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="IDProof" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Weight" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Height" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TPANo_CardNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ClaimId" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BarCode" Type="System.String" DbType="NVarChar(700)" CanBeNull="true" />
+      <Column Name="Nationality" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Years" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Months" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Days" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientSchemeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="INOUTPatient" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Patient_admission_form" Member="admission_forms" ThisKey="PatientId" OtherKey="PatientID" Type="admission_form" />
+      <Association Name="Patient_AnteNatalTbl" Member="AnteNatalTbls" ThisKey="PatientId" OtherKey="PatientID" Type="AnteNatalTbl" />
+      <Association Name="Patient_BillingPayment" Member="BillingPayments" ThisKey="PatientId" OtherKey="PatientId" Type="BillingPayment" />
+      <Association Name="Patient_BookAppointment" Member="BookAppointments" ThisKey="PatientId" OtherKey="PatientId" Type="BookAppointment" />
+      <Association Name="Patient_ChildDeliveryTbl" Member="ChildDeliveryTbls" ThisKey="PatientId" OtherKey="PatientID" Type="ChildDeliveryTbl" />
+      <Association Name="Patient_consent_form" Member="consent_forms" ThisKey="PatientId" OtherKey="Patientid" Type="consent_form" />
+      <Association Name="Patient_discharge_form" Member="discharge_forms" ThisKey="PatientId" OtherKey="PatientId" Type="discharge_form" />
+      <Association Name="Patient_FluidIntakeChart" Member="FluidIntakeCharts" ThisKey="PatientId" OtherKey="PatientId" Type="FluidIntakeChart" />
+      <Association Name="Patient_inpatientcollection" Member="inpatientcollections" ThisKey="PatientId" OtherKey="PatientID" Type="inpatientcollection" />
+      <Association Name="Patient_LabBillingForm" Member="LabBillingForms" ThisKey="PatientId" OtherKey="PatientId" Type="LabBillingForm" />
+      <Association Name="Patient_LabBillingForm1" Member="LabBillingForms1" ThisKey="PatientId" OtherKey="PatientId" Type="LabBillingForm" />
+      <Association Name="Patient_LabTestRequest" Member="LabTestRequests" ThisKey="PatientId" OtherKey="PatientId" Type="LabTestRequest" />
+      <Association Name="Patient_LabTestRequestDetail" Member="LabTestRequestDetails" ThisKey="PatientId" OtherKey="PatientId" Type="LabTestRequestDetail" />
+      <Association Name="Patient_MedicalCertificate" Member="MedicalCertificates" ThisKey="PatientId" OtherKey="PatientId" Type="MedicalCertificate" />
+      <Association Name="Patient_NurseTreatment" Member="NurseTreatments" ThisKey="PatientId" OtherKey="PatientId" Type="NurseTreatment" />
+      <Association Name="Patient_paitent_folder" Member="paitent_folders" ThisKey="PatientId" OtherKey="PaitentID" Type="paitent_folder" />
+      <Association Name="Patient_PatientBillingInfo" Member="PatientBillingInfos" ThisKey="PatientId" OtherKey="PatientId" Type="PatientBillingInfo" />
+      <Association Name="Patient_PatientBillStatementDetail" Member="PatientBillStatementDetails" ThisKey="PatientId" OtherKey="PatientId" Type="PatientBillStatementDetail" />
+      <Association Name="Patient_PatientClearance" Member="PatientClearances" ThisKey="PatientId" OtherKey="PatientId" Type="PatientClearance" />
+      <Association Name="Patient_PatientComplain" Member="PatientComplains" ThisKey="PatientId" OtherKey="PatientId" Type="PatientComplain" />
+      <Association Name="Patient_PatientDeposit" Member="PatientDeposits" ThisKey="PatientId" OtherKey="PatientID" Type="PatientDeposit" />
+      <Association Name="Patient_PatientInWait" Member="PatientInWaits" ThisKey="PatientId" OtherKey="PatientID" Type="PatientInWait" />
+      <Association Name="Patient_PatientParent" Member="PatientParents" ThisKey="PatientId" OtherKey="Patientid" Type="PatientParent" />
+      <Association Name="Patient_PatientPastHistory" Member="PatientPastHistories" ThisKey="PatientId" OtherKey="PatientId" Type="PatientPastHistory" />
+      <Association Name="Patient_PatientServiceCharge" Member="PatientServiceCharges" ThisKey="PatientId" OtherKey="PatientID" Type="PatientServiceCharge" />
+      <Association Name="Patient_PatientTPAHMO" Member="PatientTPAHMOs" ThisKey="PatientId" OtherKey="PatientId" Type="PatientTPAHMO" />
+      <Association Name="Patient_PatientVaccination" Member="PatientVaccinations" ThisKey="PatientId" OtherKey="PatientId" Type="PatientVaccination" />
+      <Association Name="Patient_PatientVisitRecord" Member="PatientVisitRecords" ThisKey="PatientId" OtherKey="PatientId" Type="PatientVisitRecord" />
+      <Association Name="Patient_Prescription" Member="Prescriptions" ThisKey="PatientId" OtherKey="PatientId" Type="Prescription" />
+      <Association Name="Patient_SettingTbl" Member="SettingTbls" ThisKey="PatientId" OtherKey="PatientID" Type="SettingTbl" />
+      <Association Name="Patient_tblOperationInPutOutPut" Member="tblOperationInPutOutPuts" ThisKey="PatientId" OtherKey="PatientId" Type="tblOperationInPutOutPut" />
+      <Association Name="Patient_tblOperationNote" Member="tblOperationNotes" ThisKey="PatientId" OtherKey="PatientId" Type="tblOperationNote" />
+      <Association Name="Patient_tblPatientDepositBalance" Member="tblPatientDepositBalances" ThisKey="PatientId" OtherKey="PatientID" Type="tblPatientDepositBalance" />
+      <Association Name="Patient_tblPatientDepositUsed" Member="tblPatientDepositUseds" ThisKey="PatientId" OtherKey="PatientID" Type="tblPatientDepositUsed" />
+      <Association Name="Patient_Treatment" Member="Treatments" ThisKey="PatientId" OtherKey="PatientId" Type="Treatment" />
+      <Association Name="Patient_VSObservationChart" Member="VSObservationCharts" ThisKey="PatientId" OtherKey="PatientId" Type="VSObservationChart" />
+      <Association Name="SchemePriceCategory_Patient" Member="SchemePriceCategory" ThisKey="PatientSchemeId" OtherKey="SchemePriceCategoryId" Type="SchemePriceCategory" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientAdmission" Member="PatientAdmissions">
+    <Type Name="PatientAdmission">
+      <Column Name="AdmissionId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AdmittedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AdimissionDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="AdmissionRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DoctorID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="WardRoomID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AdmissionStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DischargeDate" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DischargedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DischargeRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Association Name="PatientAdmission_tblAdmissionTreatment" Member="tblAdmissionTreatments" ThisKey="AdmissionId" OtherKey="AdmissionId" Type="tblAdmissionTreatment" />
+      <Association Name="PatientVisitRecord_PatientAdmission" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" />
+      <Association Name="Staff_PatientAdmission" Member="Staff" ThisKey="CreatedBy" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientBillingInfo" Member="PatientBillingInfos">
+    <Type Name="PatientBillingInfo">
+      <Column Name="BillId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DOD" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DOA" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PharmacyRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="DoctorRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Patient_PatientBillingInfo" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientBillStatementDetails" Member="PatientBillStatementDetails">
+    <Type Name="PatientBillStatementDetail">
+      <Column Name="PatientBillStateDetailsId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BillingTypeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="BillNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Discount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NetAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ExpiryDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ItemCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PaymentMode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BillDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PaymentStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ConsultationFeeTopup" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="BillPayId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="BillingType_PatientBillStatementDetail" Member="BillingType" ThisKey="BillingTypeId" OtherKey="BillingTypeId" Type="BillingType" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="BillingType_PatientBillStatementDetail1" Member="BillingType1" ThisKey="BillingTypeId" OtherKey="BillingTypeId" Type="BillingType" IsForeignKey="true" />
+      <Association Name="Patient_PatientBillStatementDetail" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="PatientVisitRecord_PatientBillStatementDetail" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientCategory" Member="PatientCategories">
+    <Type Name="PatientCategory">
+      <Column Name="PatientCatId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Code" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Association Name="PatientCategory_PatientVaccination" Member="PatientVaccinations" ThisKey="PatientCatId" OtherKey="PatientCategoryId" Type="PatientVaccination" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientClearance" Member="PatientClearances">
+    <Type Name="PatientClearance">
+      <Column Name="PatientClearanceId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ClearanceReason1" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ClearanceReason2" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DateCleared" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ClearedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Patient_PatientClearance" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="Staff_PatientClearance" Member="Staff" ThisKey="ClearedBy" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientComplain" Member="PatientComplains">
+    <Type Name="PatientComplain">
+      <Column Name="ComplainId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="StaffId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TreatmentId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ComplainsDesc" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="ComplainsDescSecond" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="ComplainDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="DiagnosisNote" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="TreatmentPlan" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="PhysicalExamination" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Association Name="PatientComplain_Treatment" Member="Treatments" ThisKey="ComplainId" OtherKey="ComplainId" Type="Treatment" />
+      <Association Name="Patient_PatientComplain" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="PatientVisitRecord_PatientComplain" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" />
+      <Association Name="Staff_PatientComplain" Member="Staff" ThisKey="StaffId" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientDeposit" Member="PatientDeposits">
+    <Type Name="PatientDeposit">
+      <Column Name="PatientDepositID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DepositDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="AmountDeposited" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Balance" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CheckInCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="Patient_PatientDeposit" Member="Patient" ThisKey="PatientID" OtherKey="PatientId" Type="Patient" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientInWait" Member="PatientInWaits">
+    <Type Name="PatientInWait">
+      <Column Name="PatientInWaitID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RoomNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="WardRoomID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DoctorName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Mobile" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DateAdmitted" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FileCategory" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Association Name="Patient_PatientInWait" Member="Patient" ThisKey="PatientID" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="PatientVisitRecord_PatientInWait" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="wardroom_PatientInWait" Member="wardroom" ThisKey="WardRoomID" OtherKey="WardRoomID" Type="wardroom" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientParent" Member="PatientParents">
+    <Type Name="PatientParent">
+      <Column Name="ParentId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Mobile2" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Mobile1" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ParentsName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ParentPinNum" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Patientid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Patient_PatientParent" Member="Patient" ThisKey="Patientid" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientPastHistory" Member="PatientPastHistories">
+    <Type Name="PatientPastHistory">
+      <Column Name="PatientPastMedicationId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="KnownAlergy" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="OperationSurgery" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="Asthma" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="Epilepsy" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="Alcohol" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="COPD" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="HBP" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="PastHospitalAdmission" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="Others" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Patient_PatientPastHistory" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientServiceCharge" Member="PatientServiceCharges">
+    <Type Name="PatientServiceCharge">
+      <Column Name="PatientServiceChargeID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientVisitRecordID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ServiceChargeListID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ServiceDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PaymentStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Patient_PatientServiceCharge" Member="Patient" ThisKey="PatientID" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="PatientVisitRecord_PatientServiceCharge" Member="PatientVisitRecord" ThisKey="PatientVisitRecordID" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" />
+      <Association Name="ServiceChargeList_PatientServiceCharge" Member="ServiceChargeList" ThisKey="ServiceChargeListID" OtherKey="ServiceChargeListId" Type="ServiceChargeList" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientTPAHMO" Member="PatientTPAHMOs">
+    <Type Name="PatientTPAHMO">
+      <Column Name="PatientHMOId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TPAHMONo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="HMOID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Patient_PatientTPAHMO" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientType" Member="PatientTypes">
+    <Type Name="PatientType">
+      <Column Name="PatientTypeID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TypeDescription" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientVaccination" Member="PatientVaccinations">
+    <Type Name="PatientVaccination">
+      <Column Name="PatientVaccineId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="VaccinationNameId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="VaccinePrice" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="DoseNumber" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PaymentStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="VaccineDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="VaccineTime" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="VaccineAdministeredBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NurseRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="PatientCategoryId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientSchemeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PhcFacility" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="State" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="LGA" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Patient_PatientVaccination" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="PatientCategory_PatientVaccination" Member="PatientCategory" ThisKey="PatientCategoryId" OtherKey="PatientCatId" Type="PatientCategory" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="PatientVisitRecord_PatientVaccination" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Staff_PatientVaccination" Member="Staff" ThisKey="VaccineAdministeredBy" OtherKey="StaffID" Type="Staff" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientVisitationReason" Member="PatientVisitationReasons">
+    <Type Name="PatientVisitationReason">
+      <Column Name="VisitationReasonId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ConsultationType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ReasonDescription" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientVisitRecord" Member="PatientVisitRecords">
+    <Type Name="PatientVisitRecord">
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="VisitDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PatientWeight" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="PatientHeight" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="VisitTme" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PatientBP" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PatientTemperature" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PulseRate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RespiratoryRate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="StaffRemark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ClearanceStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FrontDeskRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="ConsultationID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ConsultationPayStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ConsultationVisitType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ConsultationDeadline" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="DoctorStaffID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="HMOTreatmentCode" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BillingIdUsed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TopupIdUsed" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="PatientVisitRecord_BillingPayment" Member="BillingPayments" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="BillingPayment" />
+      <Association Name="PatientVisitRecord_FluidIntakeChart" Member="FluidIntakeCharts" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="FluidIntakeChart" />
+      <Association Name="PatientVisitRecord_LabBillingForm" Member="LabBillingForms" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="LabBillingForm" />
+      <Association Name="PatientVisitRecord_LabTestRequest" Member="LabTestRequests" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="LabTestRequest" />
+      <Association Name="PatientVisitRecord_MedicalCertificate" Member="MedicalCertificates" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="MedicalCertificate" />
+      <Association Name="PatientVisitRecord_NurseTreatment" Member="NurseTreatments" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="NurseTreatment" />
+      <Association Name="PatientVisitRecord_PatientAdmission" Member="PatientAdmissions" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientAdmission" />
+      <Association Name="PatientVisitRecord_PatientBillStatementDetail" Member="PatientBillStatementDetails" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientBillStatementDetail" />
+      <Association Name="PatientVisitRecord_PatientComplain" Member="PatientComplains" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientComplain" />
+      <Association Name="PatientVisitRecord_PatientInWait" Member="PatientInWaits" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientInWait" />
+      <Association Name="PatientVisitRecord_PatientServiceCharge" Member="PatientServiceCharges" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordID" Type="PatientServiceCharge" />
+      <Association Name="PatientVisitRecord_PatientVaccination" Member="PatientVaccinations" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVaccination" />
+      <Association Name="PatientVisitRecord_Treatment" Member="Treatments" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="Treatment" />
+      <Association Name="PatientVisitRecord_VSObservationChart" Member="VSObservationCharts" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="VSObservationChart" />
+      <Association Name="Patient_PatientVisitRecord" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PatientVisitRecordFollowup" Member="PatientVisitRecordFollowups">
+    <Type Name="PatientVisitRecordFollowup">
+      <Column Name="PatientVisitRecordFollowupId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Main_PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FollowupDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ConsultationTypeId" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="WithinSchedule" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="VisitTme" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PatientBP" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PatientTemperature" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PulseRate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RespiratoryRate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ConsultationID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ConsultationPayStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ConsultationVisitType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DoctorStaffID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="HMOTreatmentCode" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Prescription" Member="Prescriptions">
+    <Type Name="Prescription">
+      <Column Name="PrescriptionId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PrescriptionDate" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DrugPrescriptionId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DrugId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NoOfPrescription" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Drugs" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Total" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="DoctorRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="PrescribedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PharmacistRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="WFStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PharmacistId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Collecteddate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PaymentStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Drug_Prescription" Member="Drug" ThisKey="DrugId" OtherKey="DrugId" Type="Drug" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Patient_Prescription" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="Staff_Prescription" Member="Staff" ThisKey="PrescribedBy" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Requisition" Member="Requisitions">
+    <Type Name="Requisition">
+      <Column Name="RequisitionId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DrugRequistionId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NumOfDrugs" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RequisitionDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="FromWho" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ToWho" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DrugId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="QuantityRequired" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UnitsSupplied" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="CostPerUnitSupplied" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ValueSupplied" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="RequestedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RequestedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="RequestedByRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="ApprovedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ApprovedByRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="ApprovedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Drug_Requisition" Member="Drug" ThisKey="DrugId" OtherKey="DrugId" Type="Drug" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Staff_Requisition" Member="Staff" ThisKey="ApprovedBy" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ResetPass" Member="ResetPasses">
+    <Type Name="ResetPass">
+      <Column Name="PasswordChangeID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="StaffID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PassChangeStaffID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PassChangeReason" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="ResetCode" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="HRcomment" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="ChangeDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Association Name="Staff_ResetPass" Member="Staff" ThisKey="PassChangeStaffID" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Role" Member="Roles">
+    <Type Name="Role">
+      <Column Name="Roleid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RoleName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Role_Staff" Member="Staffs" ThisKey="Roleid" OtherKey="RoleId" Type="Staff" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SchemePriceCategory" Member="SchemePriceCategories">
+    <Type Name="SchemePriceCategory">
+      <Column Name="SchemeName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="SchemePricePercent" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="SchemePriceCategoryId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="SchemePriceCategory_Patient" Member="Patients" ThisKey="SchemePriceCategoryId" OtherKey="PatientSchemeId" Type="Patient" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ServiceChargeList" Member="ServiceChargeLists">
+    <Type Name="ServiceChargeList">
+      <Column Name="ServiceChargeListId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ServiceChargeDesc" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ServiceChargeAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="BillingTypeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="ServiceChargeList_PatientServiceCharge" Member="PatientServiceCharges" ThisKey="ServiceChargeListId" OtherKey="ServiceChargeListID" Type="PatientServiceCharge" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SettingTbl" Member="SettingTbls">
+    <Type Name="SettingTbl">
+      <Column Name="SettingID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AmountDeposited" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="LeastAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NotCovered" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="GrantAccess" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Patient_SettingTbl" Member="Patient" ThisKey="PatientID" OtherKey="PatientId" Type="Patient" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Sheet1$" Member="Sheet1_s">
+    <Type Name="Sheet1_">
+      <Column Name="[ROCEPHINE INJ# 1G]" Member="ROCEPHINE_INJ__1G" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="[1]" Member="_1" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="F3" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="[8000]" Member="_8000" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="F5" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F6" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F7" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F8" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F9" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F10" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F11" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F12" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F13" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F14" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F15" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F16" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F17" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F18" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F19" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="F20" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Staff" Member="Staffs">
+    <Type Name="Staff">
+      <Column Name="StaffID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FirstName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LastName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Gender" Type="System.String" DbType="NVarChar(6)" CanBeNull="true" />
+      <Column Name="DOB" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="StaffNumber" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
+      <Column Name="StaffCatID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Mobile" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
+      <Column Name="ModiefiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
+      <Column Name="Password" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="RoleId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="Position" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Staff_WorkHour" Member="WorkHours" ThisKey="StaffID" OtherKey="StaffId" Type="WorkHour" />
+      <Association Name="Staff_AnteNatalTbl" Member="AnteNatalTbls" ThisKey="StaffID" OtherKey="StaffID" Type="AnteNatalTbl" />
+      <Association Name="Staff_BookAppointment" Member="BookAppointments" ThisKey="StaffID" OtherKey="StaffId" Type="BookAppointment" />
+      <Association Name="Staff_ChildDeliveryTbl" Member="ChildDeliveryTbls" ThisKey="StaffID" OtherKey="StaffID" Type="ChildDeliveryTbl" />
+      <Association Name="Staff_FluidIntakeChart" Member="FluidIntakeCharts" ThisKey="StaffID" OtherKey="NurseId" Type="FluidIntakeChart" />
+      <Association Name="Staff_LabTestRequest" Member="LabTestRequests" ThisKey="StaffID" OtherKey="RequestedDoctorId" Type="LabTestRequest" />
+      <Association Name="Staff_NurseTreatment" Member="NurseTreatments" ThisKey="StaffID" OtherKey="NurseId" Type="NurseTreatment" />
+      <Association Name="Staff_PatientAdmission" Member="PatientAdmissions" ThisKey="StaffID" OtherKey="CreatedBy" Type="PatientAdmission" />
+      <Association Name="Staff_PatientClearance" Member="PatientClearances" ThisKey="StaffID" OtherKey="ClearedBy" Type="PatientClearance" />
+      <Association Name="Staff_PatientComplain" Member="PatientComplains" ThisKey="StaffID" OtherKey="StaffId" Type="PatientComplain" />
+      <Association Name="Staff_PatientVaccination" Member="PatientVaccinations" ThisKey="StaffID" OtherKey="VaccineAdministeredBy" Type="PatientVaccination" />
+      <Association Name="Staff_Prescription" Member="Prescriptions" ThisKey="StaffID" OtherKey="PrescribedBy" Type="Prescription" />
+      <Association Name="Staff_Requisition" Member="Requisitions" ThisKey="StaffID" OtherKey="ApprovedBy" Type="Requisition" />
+      <Association Name="Staff_ResetPass" Member="ResetPasses" ThisKey="StaffID" OtherKey="PassChangeStaffID" Type="ResetPass" />
+      <Association Name="Staff_StockItem" Member="StockItems" ThisKey="StaffID" OtherKey="CreatedBy" Type="StockItem" />
+      <Association Name="Staff_StockOnHand" Member="StockOnHands" ThisKey="StaffID" OtherKey="StaffUpdatedLast" Type="StockOnHand" />
+      <Association Name="Staff_tblPatientDepositBalance" Member="tblPatientDepositBalances" ThisKey="StaffID" OtherKey="StaffID" Type="tblPatientDepositBalance" />
+      <Association Name="Staff_Treatment" Member="Treatments" ThisKey="StaffID" OtherKey="TreatedBy" Type="Treatment" />
+      <Association Name="Staff_VSObservationChart" Member="VSObservationCharts" ThisKey="StaffID" OtherKey="ObserveBy" Type="VSObservationChart" />
+      <Association Name="Role_Staff" Member="Role" ThisKey="RoleId" OtherKey="Roleid" Type="Role" IsForeignKey="true" />
+      <Association Name="StaffCategory_Staff" Member="StaffCategory" ThisKey="StaffCatID" OtherKey="StaffCategoryID" Type="StaffCategory" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.StaffAttendance" Member="StaffAttendances">
+    <Type Name="StaffAttendance">
+      <Column Name="StaffAttendanceId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ICNO" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
+      <Column Name="StaffID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AttendanceDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="AttendanceDay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TimeIn" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="TimeOut" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="VerifiedTime1" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="EarlyOut" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="TimeOff" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="EarlySignoutReason" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="OverTimeHours" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="NormalTime" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="Allowance" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="AttendanceStatus" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="VerifiedType" Type="System.String" DbType="Char(10)" CanBeNull="true" />
+      <Column Name="Verified" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="VerifiedBy1" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="VerifiedBy2" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="VerifiedTime2" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PassAfterNoonCheck" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="PassAfterNoonCheckPerson" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
+      <Column Name="DailyAutoComment" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LocationId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Processed" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="CountedHourLate" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PaneltyFee" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ReviewedStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ReviewedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CurrentLocationPoint" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="DistancetoOffice" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="MorningPhotoURL" Type="System.String" DbType="NVarChar(700)" CanBeNull="true" />
+      <Column Name="AfterNoonPhotoURL" Type="System.String" DbType="NVarChar(700)" CanBeNull="true" />
+      <Column Name="EveningPhotoURL" Type="System.String" DbType="NVarChar(700)" CanBeNull="true" />
+      <Column Name="DurationtoOffice" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TimeSettingID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Comment" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.StaffCategory" Member="StaffCategories">
+    <Type Name="StaffCategory">
+      <Column Name="StaffCategoryID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="StaffCatDescr" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="StaffCategory_Staff" Member="Staffs" ThisKey="StaffCategoryID" OtherKey="StaffCatID" Type="Staff" />
+    </Type>
+  </Table>
+  <Table Name="dbo.StaffPawd" Member="StaffPawds">
+    <Type Name="StaffPawd">
+      <Column Name="PID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="StaffNumber" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PPlainText" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PEncoded" Type="System.String" DbType="NVarChar(700)" CanBeNull="true" />
+      <Column Name="Testing" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.StockItem" Member="StockItems">
+    <Type Name="StockItem">
+      <Column Name="StockItemId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ItemNameId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Size" Type="System.String" DbType="NChar(10)" CanBeNull="true" />
+      <Column Name="PackSize" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MinSckock" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MAxStock" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="InDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CompanySupplierId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="HospPrice" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="InvoiceNumber" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="UnitCostfromSupplier" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="BalanceStockQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="StockManagerRemark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="UnitofMeasurement" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Item_StockItem" Member="Item" ThisKey="ItemNameId" OtherKey="ItemNameId" Type="Item" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Staff_StockItem" Member="Staff" ThisKey="CreatedBy" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+      <Association Name="Supplier_StockItem" Member="Supplier" ThisKey="CompanySupplierId" OtherKey="SupplierId" Type="Supplier" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.StockOnHand" Member="StockOnHands">
+    <Type Name="StockOnHand">
+      <Column Name="StockOnHandId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ItemId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="QtyOnHand" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LastModifieDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ReOrderLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="StaffUpdatedLast" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Item_StockOnHand" Member="Item" ThisKey="ItemId" OtherKey="ItemNameId" Type="Item" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Staff_StockOnHand" Member="Staff" ThisKey="StaffUpdatedLast" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Supplier" Member="Suppliers">
+    <Type Name="Supplier">
+      <Column Name="SupplierId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SupplierName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SupplierAddress" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SupplierMobile" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RegDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Supplier_StockItem" Member="StockItems" ThisKey="SupplierId" OtherKey="CompanySupplierId" Type="StockItem" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblAdmissionTreatment" Member="tblAdmissionTreatments">
+    <Type Name="tblAdmissionTreatment">
+      <Column Name="AdmissionTreatmentId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AdmissionId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TreatmentDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="TreatmentDescription" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="WardRoundObservation" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="PatientAdmission_tblAdmissionTreatment" Member="PatientAdmission" ThisKey="AdmissionId" OtherKey="AdmissionId" Type="PatientAdmission" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblAntenatal" Member="tblAntenatals">
+    <Type Name="tblAntenatal">
+      <Column Name="AntenatalId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="VisitationId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Examiner" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Bleeding" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Discharge" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="UrinarySymptoms" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="AnkleSwelling" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="OtherSymptoms" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="Details" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="GeneralCondition" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Oedema" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Anaemia" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RespiratorySystem" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CardioVascular" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Abdomen" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Spleen" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Liver" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="VaginaExamination" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="OtherAbnormalities" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Height" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Weight" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BP" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Urine" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BreastNipples" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Hb" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Genotype" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Kahn" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="GroupRh" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ChestXRay" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Comments" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="SpecialInstRegardingPuerp" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="Assessment" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="HBGenotype" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ChestRayAction" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="RhesusAction" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="KahnAction" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="AntiMalSpecTherapy" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ForeCastAboutDelivery" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="AntenatalStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblAntenatalFollowUpVisit" Member="tblAntenatalFollowUpVisits">
+    <Type Name="tblAntenatalFollowUpVisit">
+      <Column Name="FollowUpVisitId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AntenatalId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitationId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="VisitDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="HeightOfFundus" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="PresentationPosition" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="RelationToBrimPart" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FoetalHeart" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Urine" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BP" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Weight" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="HB" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Oedema" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="ReturnDesc" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblAntenatalLabour" Member="tblAntenatalLabours">
+    <Type Name="tblAntenatalLabour">
+      <Column Name="AntenatalLabourId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AntenatalId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitationId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Pulse" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Temp" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="BP" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LabourDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="TimeOfLabourOnset" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="TimeMembraneRupture" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Urinalysis" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="AlbumirinActSugar" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Presenttion" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Position" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Engagement" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Notes" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="InitialVaginaExamination" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblAntenatalLabourDelivery" Member="tblAntenatalLabourDeliveries">
+    <Type Name="tblAntenatalLabourDelivery">
+      <Column Name="LabourDeliveryId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AntenatalId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LabourId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitationId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DoctorId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DurationOf1stStage" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="DurationOf2ndStage" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Laceration" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Episitomy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Suture" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Note" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="MtdOfDeliveryPlacent" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="PlacentExam" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BloodLoss" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="DrugUse" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Infant" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="BirthWeight" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Gender" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="Length" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="SHC" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="HC" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CRL" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ApgarMin" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="FiveMin" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Resuscitation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Deformity" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DeformityExplained" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="DateDelivered" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="TimeDelivered" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblAntenatalLabourDetail" Member="tblAntenatalLabourDetails">
+    <Type Name="tblAntenatalLabourDetail">
+      <Column Name="AntenatalLabourDetailId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AntenatalId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientVisitationId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AntenatalLabourId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="LabourDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="LabourTime" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="LabourFH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LabourT" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LabourP" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LabourBP" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LabourUrine" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LabourFregOfCont" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="LabourNote" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblApplication" Member="tblApplications">
+    <Type Name="tblApplication">
+      <Column Name="ApplicationId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ApplicationName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="OrganizationName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="Telephone" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="EmailAddress" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Motto" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Initials" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="WebsiteURL" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblConsultation" Member="tblConsultations">
+    <Type Name="tblConsultation">
+      <Column Name="ConsultationID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="ConsultationFee" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblLabTestOtherResult" Member="tblLabTestOtherResults">
+    <Type Name="tblLabTestOtherResult">
+      <Column Name="LabTestOtherResultId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="LabTestRequestId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="LaboratoryNameId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SubTestName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="SubTestValue" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblOperationInPutOutPut" Member="tblOperationInPutOutPuts">
+    <Type Name="tblOperationInPutOutPut">
+      <Column Name="OperationInputOutputId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProcedureID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="InPutDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="InPutTime" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="InPutFluid" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="InPutQty" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OutPutDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="OutPutTime" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="OutPutUrine" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="OutPutQty" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CNumber" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Patient_tblOperationInPutOutPut" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="tblProcedure_tblOperationInPutOutPut" Member="tblProcedure" ThisKey="ProcedureID" OtherKey="ProcedureID" Type="tblProcedure" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblOperationNote" Member="tblOperationNotes">
+    <Type Name="tblOperationNote">
+      <Column Name="OperationNotesId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="NotesAndPrescriptions" Type="System.String" DbType="Text" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProcedureID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OperationDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="OperationRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="NoteType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Patient_tblOperationNote" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="tblProcedure_tblOperationNote" Member="tblProcedure" ThisKey="ProcedureID" OtherKey="ProcedureID" Type="tblProcedure" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblOperationPatientVital" Member="tblOperationPatientVitals">
+    <Type Name="tblOperationPatientVital">
+      <Column Name="OperationPatientVitalId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProcedureID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="VisitDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="VisitTme" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="PatientBP" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PatientTemperature" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PulseRate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="RespiratoryRate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DoctorStaffID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="HMOTreatmentCode" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblPatientDepositBalance" Member="tblPatientDepositBalances">
+    <Type Name="tblPatientDepositBalance">
+      <Column Name="PatientDepositBalanceID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="StaffID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OpeningAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TotalDeposit" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ClosingBalance" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="BalanceStatus" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="LastUpdated" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="tblPatientDepositBalance_tblPatientDepositUsed" Member="tblPatientDepositUseds" ThisKey="PatientDepositBalanceID" OtherKey="PatientDepositBalanceID" Type="tblPatientDepositUsed" />
+      <Association Name="Staff_tblPatientDepositBalance" Member="Staff" ThisKey="StaffID" OtherKey="StaffID" Type="Staff" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="Patient_tblPatientDepositBalance" Member="Patient" ThisKey="PatientID" OtherKey="PatientId" Type="Patient" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblPatientDepositUsed" Member="tblPatientDepositUseds">
+    <Type Name="tblPatientDepositUsed">
+      <Column Name="PatientDepositUsedID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientDepositBalanceID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DepositUsedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="AmountUsed" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="BillPayId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Balance" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CheckInCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="BillingPayment_tblPatientDepositUsed" Member="BillingPayment" ThisKey="BillPayId" OtherKey="BillPayId" Type="BillingPayment" IsForeignKey="true" />
+      <Association Name="Patient_tblPatientDepositUsed" Member="Patient" ThisKey="PatientID" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="tblPatientDepositBalance_tblPatientDepositUsed" Member="tblPatientDepositBalance" ThisKey="PatientDepositBalanceID" OtherKey="PatientDepositBalanceID" Type="tblPatientDepositBalance" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblPatientProcedure" Member="tblPatientProcedures">
+    <Type Name="tblPatientProcedure">
+      <Column Name="PatientProcedureID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProcedureID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ProcedureDescription" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+      <Column Name="ProcedureStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ProceedureDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ProceedureDoctorId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreateeBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="Total" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="PaymentStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblProcedure" Member="tblProcedures">
+    <Type Name="tblProcedure">
+      <Column Name="ProcedureID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProcedureName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ProcedureAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreateeBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="tblProcedure_tblOperationInPutOutPut" Member="tblOperationInPutOutPuts" ThisKey="ProcedureID" OtherKey="ProcedureID" Type="tblOperationInPutOutPut" />
+      <Association Name="tblProcedure_tblOperationNote" Member="tblOperationNotes" ThisKey="ProcedureID" OtherKey="ProcedureID" Type="tblOperationNote" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblSettings" Member="tblSettings">
+    <Type Name="tblSetting">
+      <Column Name="SettingID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PaymentPattern" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="MultipleConsultant" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="FamilyConsultationFee" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="InitialDeposit" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ConsultationFeeValidity" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DrugMaxAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NotCovered" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="GrantAccess" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblTimeSetting" Member="tblTimeSettings">
+    <Type Name="tblTimeSetting">
+      <Column Name="TimeSettingId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Time" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="GracePeriod" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TimeShift" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ClosingTime" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblTreatmentSheet" Member="tblTreatmentSheets">
+    <Type Name="tblTreatmentSheet">
+      <Column Name="TreatmentSheetId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PatientVisitationRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TreatmentDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="TreatmentTime" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Dosage" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="TreatmentRoute" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="TreatmentType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="TreatmentName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Treatment" Member="Treatments">
+    <Type Name="Treatment">
+      <Column Name="TreatmentId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ComplainId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TreatmentDescr" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="TreatmentDescrSecond" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Patient_Treatment" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="PatientComplain_Treatment" Member="PatientComplain" ThisKey="ComplainId" OtherKey="ComplainId" Type="PatientComplain" IsForeignKey="true" />
+      <Association Name="PatientVisitRecord_Treatment" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" />
+      <Association Name="Staff_Treatment" Member="Staff" ThisKey="TreatedBy" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.vaccination" Member="vaccinations">
+    <Type Name="vaccination">
+      <Column Name="Vaccinationid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="VaccinationName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="VaccinationDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="VaccinationDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Vaccinations" Member="Vaccination1s">
+    <Type Name="Vaccination1">
+      <Column Name="VaccinationId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="VaccinationName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="VaccinePrice" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="VaccinationProducer" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.VSObservationChart" Member="VSObservationCharts">
+    <Type Name="VSObservationChart">
+      <Column Name="ObservationChartId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PatientVisitRecordId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PatientId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ObserveDesr" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="ObserveBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BP" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ObserveDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ObserveTime" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="T" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="R" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="P" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Patient_VSObservationChart" Member="Patient" ThisKey="PatientId" OtherKey="PatientId" Type="Patient" IsForeignKey="true" />
+      <Association Name="PatientVisitRecord_VSObservationChart" Member="PatientVisitRecord" ThisKey="PatientVisitRecordId" OtherKey="PatientVisitRecordId" Type="PatientVisitRecord" IsForeignKey="true" />
+      <Association Name="Staff_VSObservationChart" Member="Staff" ThisKey="ObserveBy" OtherKey="StaffID" Type="Staff" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Ward" Member="Wards">
+    <Type Name="Ward">
+      <Column Name="WardId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="WardName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="MeasurementType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="WardCharge" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.wardcategory" Member="wardcategories">
+    <Type Name="wardcategory">
+      <Column Name="WardCategoryid" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="WardCategoryDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="WardAmount" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="wardcategory_wardroom" Member="wardrooms" ThisKey="WardCategoryid" OtherKey="WardCategoryID" Type="wardroom" />
+    </Type>
+  </Table>
+  <Table Name="dbo.wardroom" Member="wardrooms">
+    <Type Name="wardroom">
+      <Column Name="WardRoomID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RoomNumber" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="WardCategoryID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="wardroom_admission_form" Member="admission_forms" ThisKey="WardRoomID" OtherKey="WardRoomID" Type="admission_form" />
+      <Association Name="wardroom_discharge_form" Member="discharge_forms" ThisKey="WardRoomID" OtherKey="WardRoomID" Type="discharge_form" />
+      <Association Name="wardroom_PatientInWait" Member="PatientInWaits" ThisKey="WardRoomID" OtherKey="WardRoomID" Type="PatientInWait" />
+      <Association Name="wardcategory_wardroom" Member="wardcategory" ThisKey="WardCategoryID" OtherKey="WardCategoryid" Type="wardcategory" IsForeignKey="true" DeleteRule="CASCADE" />
+    </Type>
+  </Table>
+</Database>

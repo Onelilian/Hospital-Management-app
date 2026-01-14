@@ -1,0 +1,1349 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 24, 178" name="BCMSDataClasses">
+  <DataContextMoniker Name="/BCMSDataClassesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="6398153e-f30b-497e-b390-0f8e93b87f0d" absoluteBounds="12.25, 54.625, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/WorkHour" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4778f2e2-0ae2-41e2-bd19-a5c0893ff721" absoluteBounds="12.265, 55.085, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c26581d7-67bb-4619-8793-839552232c56" absoluteBounds="12.25, 72.625, 2, 3.1170068359375023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/admission_form" />
+      <nestedChildShapes>
+        <elementListCompartment Id="33b44a4b-7fe2-4e04-8545-dd0223315cdd" absoluteBounds="12.265, 73.085, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f11eace1-f21b-429b-9ab9-3a65ddec964f" absoluteBounds="12.25, 63.125, 2, 4.078513997395838">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/AnteNatalTbl" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bcbd51b5-6c22-4766-a459-24a7b7a11530" absoluteBounds="12.265, 63.585, 1.9700000000000002, 3.518513997395833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9719e618-3c20-452d-8ef8-011389b8c8bf" absoluteBounds="3.5, 1.125, 2, 5.8092268880208326">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/audithostrylog" />
+      <nestedChildShapes>
+        <elementListCompartment Id="001119aa-09fb-4ee3-bf5d-f390e6285036" absoluteBounds="3.515, 1.585, 1.9700000000000002, 5.249226888020833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="cca52c15-8f43-43b0-84e1-0ec4f04535a7" absoluteBounds="0.75, 2.625, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/audittrail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="aa1795e4-f8bd-4753-b513-46d940a38db7" absoluteBounds="0.765, 3.085, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b2958bfd-d4ae-4a5d-a4e5-5d7e84aead3e" absoluteBounds="15, 122.25, 2, 3.5016097005208451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/BillingPayment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="33f80660-35ce-4126-9ad5-f4fcdfcf99a5" absoluteBounds="15.015, 122.71, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="16a89f24-7b2b-449f-b545-587c35d49f65" absoluteBounds="9.25, 114.375, 2, 1.1939925130208451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/BillingType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7a97d6b5-7277-4d5d-9cdd-bbc3791a145d" absoluteBounds="9.265, 114.835, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f555edd9-06d1-402a-9af7-3aad669d508f" absoluteBounds="9.25, 72.875, 2, 2.5401025390625023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/BookAppointment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c974961b-d594-4955-bde0-b809bca020a5" absoluteBounds="9.265, 73.335, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="cbc6b8f1-06aa-4d5c-b538-6e7154f1f974" absoluteBounds="6.75, 0.75, 2, 3.5016097005208326">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/child_health_card" />
+      <nestedChildShapes>
+        <elementListCompartment Id="439a2d94-f866-4fcc-914d-f87895effa09" absoluteBounds="6.765, 1.21, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d3190caa-17cd-4351-b88a-8920e447d29e" absoluteBounds="15.25, 65.125, 2, 6.0015283203125023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/ChildDeliveryTbl" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c70439b3-d2e1-4d00-a42c-97943b59c7f5" absoluteBounds="15.265, 65.585, 1.9700000000000002, 5.4415283203125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c41cf6d9-866d-4f9f-a8f2-ffebbd08ef5f" absoluteBounds="6.75, 5.75, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/College" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e3460dd9-80d2-4f0f-a90d-f43ad5f72aab" absoluteBounds="6.765, 6.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="28ed95b3-62d6-4e97-87f1-dc83153cd2b7" absoluteBounds="9.25, 64.375, 2, 3.5016097005208451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/consent_form" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f319fbc4-9898-42ef-9fa5-34b1e0649ec7" absoluteBounds="9.265, 64.835, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8893b893-8406-4178-a189-724dd7828350" absoluteBounds="0.75, 7.75, 2, 1.3862939453124996">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Department" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3ab44fa8-6433-49fc-8c7d-afea72ef6800" absoluteBounds="0.765, 8.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6370ddd5-6c5f-4f3b-8ba4-8a734b30f268" absoluteBounds="12.25, 68.625, 2, 3.1170068359375023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/discharge_form" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a13d0752-e04a-49fc-9b14-caab69667d0e" absoluteBounds="12.265, 69.085, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f11439ac-d757-47fe-956d-05e7b43cfd76" absoluteBounds="6.5, 76.25, 2, 1.7708968098958451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/doctor" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f2f2032c-0124-4d32-ba2a-73212be81cda" absoluteBounds="6.515, 76.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="afb128a5-dfa6-4f52-93b9-36f4627bab78" absoluteBounds="12.5, 50.875, 2, 2.7324039713541595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Drug" />
+      <nestedChildShapes>
+        <elementListCompartment Id="34ed865d-8ffa-46b1-9aab-19815be3a1af" absoluteBounds="12.515, 51.335, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="75ff124e-ef28-41a6-9eb7-bd5390eb25ff" absoluteBounds="9.75, 51.25, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/DrugCategorytbl" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c332ace4-d525-46f9-a61f-d95ed7d4be2d" absoluteBounds="9.765, 51.71, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="137bd3be-e6e0-421c-963d-7c334a8ef616" absoluteBounds="3.75, 8.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/EmergencyContact" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3c2945b7-450c-46fb-a560-6b7b4fdfd0a2" absoluteBounds="3.765, 9.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="aaab2ab4-0697-4cea-897c-0d0fd719a584" absoluteBounds="6.75, 8.75, 2, 1.7708968098958344">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/FamilyConsultationLimit" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d4d31038-bf18-4168-a474-0c28a0a66db7" absoluteBounds="6.765, 9.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="36ca9f3b-b7ad-4ba2-a7b9-75c3c0ddc42b" absoluteBounds="9.75, 0.75, 2, 1.7708968098958329">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/FamilyRelation" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0a5fa932-ff6b-45f8-866a-d653b5b6766b" absoluteBounds="9.765, 1.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a24c846c-5bb1-4fd2-98f0-1aac1a790d28" absoluteBounds="12, 126.375, 2, 3.3093082682291737">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/FluidIntakeChart" />
+      <nestedChildShapes>
+        <elementListCompartment Id="21fec194-cb58-4c22-8eb2-ed6dd5c9003c" absoluteBounds="12.015, 126.835, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ac603cb4-2d36-41fd-ade0-8e707f5dca52" absoluteBounds="9.25, 135, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/FluidType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d4024849-0f9e-41da-9dad-c50bac6229b4" absoluteBounds="9.265, 135.46, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d6e7e3e3-a40f-4a6e-bfa1-8b26f97d3968" absoluteBounds="9.75, 3.75, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/HMO" />
+      <nestedChildShapes>
+        <elementListCompartment Id="abfb798b-e3aa-4b55-b2d9-5b527fdcb94c" absoluteBounds="9.765, 4.21, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4c931a35-d69f-4275-8e37-ab1519fdf857" absoluteBounds="15.25, 72.375, 2, 3.6939111328125023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/inpatientcollection" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3124a07e-faa9-429f-9434-33e12a74c7c2" absoluteBounds="15.265, 72.835, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0eddaed1-b4d0-4798-8c37-2a891ae1d9a6" absoluteBounds="12.5, 60.125, 2, 2.1554996744791595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Item" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e51d8118-09d0-40df-8b2d-f3a2f99f998c" absoluteBounds="12.515, 60.585, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2b49038f-b0bb-4f16-a185-4d727849f6e3" absoluteBounds="15.25, 61.75, 2, 2.347801106770838">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/itemsCollection" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d97a509f-5474-49fe-b8f0-0295ba79836d" absoluteBounds="15.265, 62.21, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d8eb18bb-4e53-4f10-aa0a-2480b99ebbe3" absoluteBounds="12, 118.5, 2, 3.1170068359375023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/LabBillingForm" />
+      <nestedChildShapes>
+        <elementListCompartment Id="614f66db-84a6-4fc7-9b18-22d636899561" absoluteBounds="12.015, 118.96, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ee271591-9cf1-48e9-9050-30f1540b4af0" absoluteBounds="3.75, 83.5, 2, 1.3862939453125023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/LaboratoryCategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d2347c66-7322-482b-8bbc-ec7373013aea" absoluteBounds="3.765, 83.96, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1d1357e8-75c9-43bd-9311-f70b0311beb0" absoluteBounds="6.5, 83, 2, 2.3478011067708451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/LaboratoryName" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c2ded56a-064a-4b3e-b70b-ce5ed4cd4b57" absoluteBounds="6.515, 83.46, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="fda8a568-ba57-49ad-bc37-4b40783f57de" absoluteBounds="18, 99.625, 2, 3.1170068359375023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/LaboratoryNameSubDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="449de4e6-2aef-4765-82e0-66e17a2f52d9" absoluteBounds="18.015, 100.085, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="60da5e5f-0a3b-44c8-a880-ff078c4f2acc" absoluteBounds="15.25, 114.25, 2, 1.3862939453125023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/LaboratorySpecimen" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6577afaf-d293-4b1b-b30e-df8a753d7a0e" absoluteBounds="15.265, 114.71, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="78b2f660-2c05-4e24-8cc1-211b126183ba" absoluteBounds="9.75, 6.75, 2, 4.0785139973958318">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/LabourForm" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9f3bb9a8-5ccf-4626-af35-0b6512d546a3" absoluteBounds="9.765, 7.21, 1.9700000000000002, 3.518513997395833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="24b0bba1-40fa-48d4-9378-b407a15edd6c" absoluteBounds="0.75, 11.75, 2, 4.0785139973958309">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/LabourFormTbl" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e446583a-451c-4a8d-b792-93b5cb914be2" absoluteBounds="0.765, 12.21, 1.9700000000000002, 3.518513997395833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="de69502e-5983-4e10-b1a8-e28704fad53d" absoluteBounds="18, 119.75, 2, 6.3861311848958451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/LabTestRequest" />
+      <nestedChildShapes>
+        <elementListCompartment Id="03daef63-3e43-42bf-84ae-2d1cd5f7e626" absoluteBounds="18.015, 120.21, 1.9700000000000002, 5.826131184895833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="58b3bea5-d5f9-4926-a99b-0530cf093389" absoluteBounds="20.75, 95.625, 2, 3.1170068359375023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/LabTestRequestDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5c0f25f3-6076-4fa2-8a62-c9764f4ec904" absoluteBounds="20.765, 96.085, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e46d34df-c653-4996-973e-1df89d1a7fed" absoluteBounds="9, 121.75, 2, 2.5401025390625023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/MedicalCertificate" />
+      <nestedChildShapes>
+        <elementListCompartment Id="20506009-a69b-42f4-a052-2a199a59d3d4" absoluteBounds="9.015, 122.21, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e07207ed-4c5d-4a41-a224-815fdc9e7d78" absoluteBounds="3.75, 11.75, 2, 1.9631982421874987">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/NetworkInfo" />
+      <nestedChildShapes>
+        <elementListCompartment Id="eae44da5-7297-4fe1-a261-ee25baddac5f" absoluteBounds="3.765, 12.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="550b5b61-e02e-4725-9627-017d7896be57" absoluteBounds="6.75, 11.75, 2, 2.5401025390624987">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/NurseClosingReport" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b5408435-d9b0-441f-b9f6-508ced3b816b" absoluteBounds="6.765, 12.21, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="3b3f38dc-e05f-4184-828c-73da480dde0c" absoluteBounds="9, 125.5, 2, 3.1170068359375023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/NurseTreatment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="49c12aca-276a-497a-a97a-fda5aaa40c95" absoluteBounds="9.015, 125.96, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f9e5a6cb-5b24-4376-b152-62f637e7ad68" absoluteBounds="9.25, 68.75, 2, 2.9247054036458451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/paitent_folder" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a43996c6-da32-42ea-9ae7-7a1d7f7b320f" absoluteBounds="9.265, 69.21, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" absoluteBounds="3.5, 68.25, 2, 11.96287272135416">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Patient" />
+      <nestedChildShapes>
+        <elementListCompartment Id="47fd019f-3778-44ea-9607-35aa8af6b103" absoluteBounds="3.515, 68.71, 1.9700000000000002, 11.402872721354166" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1af7fbd1-7955-422c-92f8-f561631a799f" absoluteBounds="9, 173, 2, 3.8862125651041879">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientAdmission" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2716da47-0b4f-481f-8563-d06a7041f191" absoluteBounds="9.015, 173.46, 1.9700000000000002, 3.3262125651041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c2cea5d1-a7e3-443d-8b3c-0c3690fad877" absoluteBounds="6.25, 79.375, 2, 2.7324039713541595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientBillingInfo" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3ed6ae79-a9fb-4e0d-9386-201b04181d3d" absoluteBounds="6.265, 79.835, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="477ad571-afa2-4145-a4be-8e3e8f98ce6e" absoluteBounds="12, 112.5, 2, 5.0400211588541595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientBillStatementDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1f153eb7-bc0f-48f9-9df7-0bc486ec36e5" absoluteBounds="12.015, 112.96, 1.9700000000000002, 4.4800211588541661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="391b8516-537e-4b10-b853-1336938d1f63" absoluteBounds="12.25, 108.875, 2, 2.1554996744791595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientCategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d9f7f19f-e867-4228-b77a-af98629d60ce" absoluteBounds="12.265, 109.335, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="98383af6-c736-424b-9af1-a8aea803ba16" absoluteBounds="6.25, 73.125, 2, 2.1554996744791595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientClearance" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e642190a-f8a6-4a53-9019-fe7417fe350f" absoluteBounds="6.265, 73.585, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="bb05db1a-4141-4514-9bee-5dcd1561e137" absoluteBounds="15, 127.125, 2, 3.6939111328125023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientComplain" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b6ba273b-cd1d-43e0-9cbf-a3650ba33536" absoluteBounds="15.015, 127.585, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e4921581-2fd1-4e57-91d3-44974af77821" absoluteBounds="6.25, 86.625, 2, 2.9247054036458451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientDeposit" />
+      <nestedChildShapes>
+        <elementListCompartment Id="39c59f09-f048-4db9-a862-a118916edc22" absoluteBounds="6.265, 87.085, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7a19800a-9458-4bac-960c-323d7174197b" absoluteBounds="12, 122.5, 2, 2.9247054036458451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientInWait" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c5c647aa-e70d-452b-98b4-462908d2d1d0" absoluteBounds="12.015, 122.96, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="575cd145-8eb8-4582-b58a-bfa080e8b0e7" absoluteBounds="6.25, 66.625, 2, 2.3478011067708451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientParent" />
+      <nestedChildShapes>
+        <elementListCompartment Id="42281f5c-aa31-495a-b16f-a541d28fe9b5" absoluteBounds="6.265, 67.085, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="93f35198-768c-4d7a-87f6-79e43f28593f" absoluteBounds="6.25, 146.5, 2, 3.6939111328125023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientPastHistory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="03034e9c-0b0d-438b-8ff6-2dd25d5b75d7" absoluteBounds="6.265, 146.96, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d579c2d3-3b0d-478b-aa76-9d3d6a3d3a4c" absoluteBounds="9, 117.5, 2, 3.1170068359375023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientServiceCharge" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1061399c-1b7f-4e70-b1a4-f1122425f686" absoluteBounds="9.015, 117.96, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b63a999f-a207-4313-8700-34e3649b1ebf" absoluteBounds="6.25, 69.75, 2, 2.3478011067708451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientTPAHMO" />
+      <nestedChildShapes>
+        <elementListCompartment Id="96344214-fe02-40d2-9245-732dc9de65fe" absoluteBounds="6.265, 70.21, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5b2c8771-d74b-493e-9171-8011e6695c86" absoluteBounds="9.75, 11.75, 2, 1.9631982421874987">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8e114fd9-21ab-4b06-88ad-dd24654139c6" absoluteBounds="9.765, 12.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="95dc380e-c285-41fd-8ac4-0b5d255d72ef" absoluteBounds="15, 117, 2, 3.8862125651041595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientVaccination" />
+      <nestedChildShapes>
+        <elementListCompartment Id="025ea876-56c6-408e-b606-d016cbbf208c" absoluteBounds="15.015, 117.46, 1.9700000000000002, 3.3262125651041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="572a8ece-bec0-4b85-b385-2cd469dd2ca6" absoluteBounds="12.75, 0.75, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientVisitationReason" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bad6f56e-0acd-48b3-9f70-3829b746749c" absoluteBounds="12.765, 1.21, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" absoluteBounds="6.25, 172, 2, 5.8092268880208167">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2301620d-0bd4-4bcb-bc9a-5adaf6796a46" absoluteBounds="6.265, 172.46, 1.9700000000000002, 5.249226888020833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d6588c4a-dc86-4967-9151-cca93bba3612" absoluteBounds="12.75, 3.75, 2, 4.4631168619791666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecordFollowup" />
+      <nestedChildShapes>
+        <elementListCompartment Id="de87f062-c8e7-47b0-bf92-c9fb8f39114f" absoluteBounds="12.765, 4.21, 1.9700000000000002, 3.903116861979167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="611e4de6-4e87-4d10-ad1b-f6123f736c11" absoluteBounds="12.25, 80.625, 2, 5.0400211588541595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Prescription" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b6f424a5-cce1-4b1e-9fa7-0e986cac7711" absoluteBounds="12.265, 81.085, 1.9700000000000002, 4.4800211588541661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="bc389f4a-79cd-4727-b46f-47d15374d382" absoluteBounds="18.25, 50.875, 2, 4.2708154296875023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Requisition" />
+      <nestedChildShapes>
+        <elementListCompartment Id="17f22856-fd25-41cf-be41-d787602e767a" absoluteBounds="18.265, 51.335, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c7046bef-833c-489c-ac60-ae5f23b5ee7a" absoluteBounds="12.25, 47.375, 2, 2.3478011067708309">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/ResetPass" />
+      <nestedChildShapes>
+        <elementListCompartment Id="59953338-bbd6-4e4b-ae1a-ed3cab0bda96" absoluteBounds="12.265, 47.835, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c9d7a722-63fc-4856-8029-6e117465ae9b" absoluteBounds="6.75, 55.5, 2, 1.1939925130208309">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Role" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9921b316-64af-413a-a06c-4dbb33ab8474" absoluteBounds="6.765, 55.96, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="58b43785-7300-4c3c-9625-030345c8adf7" absoluteBounds="0.75, 73.125, 2, 2.1554996744791595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/SchemePriceCategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8dc15ba9-39ac-4ccc-854b-4392f0b42f2a" absoluteBounds="0.765, 73.585, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9b9c1238-cabf-43fd-90a8-985c3d4e1019" absoluteBounds="6.25, 117.875, 2, 2.3478011067708451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/ServiceChargeList" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3564ae38-4ade-4be3-9695-a80856c186da" absoluteBounds="6.265, 118.335, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="3412b080-74c1-4991-b27e-9a5a44ceedac" absoluteBounds="6.25, 61, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/SettingTbl" />
+      <nestedChildShapes>
+        <elementListCompartment Id="73a55db0-21c7-4b98-88cc-b9bd4dbab810" absoluteBounds="6.265, 61.46, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="bdcfcdbd-3144-4c14-8b84-a1bfd89a7783" absoluteBounds="12.75, 9.75, 2, 4.6554182942708309">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Sheet1_" />
+      <nestedChildShapes>
+        <elementListCompartment Id="eca2e4e3-ac7d-4682-b88a-fbe2e33e360c" absoluteBounds="12.765, 10.21, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e9728ff8-8663-4427-9c00-f09b011032a3" absoluteBounds="9.5, 55, 2, 4.2708154296875023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Staff" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1c5d9e48-d3a8-45c9-afbd-f0aa6dbc904d" absoluteBounds="9.515, 55.46, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e47b42b8-d284-4357-897b-b24edb7268db" absoluteBounds="15.75, 0.75, 2, 8.69374837239583">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/StaffAttendance" />
+      <nestedChildShapes>
+        <elementListCompartment Id="40a86a2a-1619-4034-a3d5-723d24bbb3bc" absoluteBounds="15.765, 1.21, 1.9700000000000002, 8.1337483723958321" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ce0cdc8d-8f2e-4ee7-9d72-13f7642934d3" absoluteBounds="6.75, 57.5, 2, 1.3862939453125023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/StaffCategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8046a5cf-6ad0-4087-934f-92e92204c565" absoluteBounds="6.765, 57.96, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a1fb5c45-bd62-45d2-8bf3-d7389bad70f0" absoluteBounds="3.75, 15.75, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/StaffPawd" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cedd1ea9-29f0-4fc4-94a6-58c6bfed8b3f" absoluteBounds="3.765, 16.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b4235e29-62b9-4e00-b82e-cb3ba7c537e9" absoluteBounds="18.25, 56.375, 2, 4.4631168619791737">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/StockItem" />
+      <nestedChildShapes>
+        <elementListCompartment Id="832dd858-5678-4c75-9b7c-9dbc92f42c39" absoluteBounds="18.265, 56.835, 1.9700000000000002, 3.903116861979167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1a112451-16ec-46ce-9e7c-0568f7b9de86" absoluteBounds="15.25, 57.625, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/StockOnHand" />
+      <nestedChildShapes>
+        <elementListCompartment Id="15c0d90d-064f-4529-9e8b-99d61043255c" absoluteBounds="15.265, 58.085, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b9c188e7-2a34-4de9-821e-6939a9c92a7f" absoluteBounds="15.5, 53.375, 2, 2.5401025390625023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Supplier" />
+      <nestedChildShapes>
+        <elementListCompartment Id="acc5dc66-0c8c-4ad3-bc38-cd27e26255a4" absoluteBounds="15.515, 53.835, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="bdb408d6-1a13-438b-a970-295b9230cd13" absoluteBounds="11.75, 173.625, 2, 2.5401025390625023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblAdmissionTreatment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e5b24775-f80f-4eff-ba34-f2e69f2b05fa" absoluteBounds="11.765, 174.085, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a41570dc-8ff3-492a-b820-68df8620f59f" absoluteBounds="6.75, 15.75, 2, 9.27065266927083">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblAntenatal" />
+      <nestedChildShapes>
+        <elementListCompartment Id="836b72e5-2522-4e20-b9e4-4cf006fa75c0" absoluteBounds="6.765, 16.21, 1.9700000000000002, 8.7106526692708321" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="243a189d-6ebb-43ff-9f18-87707f90fee2" absoluteBounds="9.75, 15.75, 2, 4.6554182942708309">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblAntenatalFollowUpVisit" />
+      <nestedChildShapes>
+        <elementListCompartment Id="140bb8b2-df99-4668-921e-dae539c2b63f" absoluteBounds="9.765, 16.21, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4f2e0764-bd69-4e0e-ad47-b298b9d5907e" absoluteBounds="15.75, 10.75, 2, 4.8477197265624987">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblAntenatalLabour" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8c69e125-34e1-4410-a814-6bea379d3d42" absoluteBounds="15.765, 11.21, 1.9700000000000002, 4.2877197265625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c7b0a8f3-51ce-473d-832f-324c8b932a48" absoluteBounds="12.75, 16.75, 2, 7.3476383463541666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblAntenatalLabourDelivery" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f1f7524e-d92e-4108-8d44-43aff1bb2f1e" absoluteBounds="12.765, 17.21, 1.9700000000000002, 6.7876383463541661" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="991c68f1-8028-43e8-8380-a0433a1f8a26" absoluteBounds="15.75, 16.75, 2, 4.2708154296875023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblAntenatalLabourDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b2eb4b23-f394-45ce-a921-063e41cc4cdb" absoluteBounds="15.765, 17.21, 1.9700000000000002, 3.7108154296875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="03b457a3-a986-47f7-b0f0-4b0beeb5a420" absoluteBounds="18.75, 0.75, 2, 3.3093082682291666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblApplication" />
+      <nestedChildShapes>
+        <elementListCompartment Id="05dd51a8-3a97-471a-b24c-87cdd0bc791b" absoluteBounds="18.765, 1.21, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8f2608db-279d-45a7-804f-3ea8a2bb3a61" absoluteBounds="0.75, 18.75, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblConsultation" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f0d5c1ff-561b-4fa6-a095-0de587e9c315" absoluteBounds="0.765, 19.21, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0f7df6c0-f7e1-4d1b-b3ec-e22d85f8bb85" absoluteBounds="18.75, 5.75, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblLabTestOtherResult" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e482ae08-15d8-4608-96be-2a58e7a5a50d" absoluteBounds="18.765, 6.21, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="185e42f8-cc09-4a9a-8418-5ecf9e06a10b" absoluteBounds="9.25, 80.375, 2, 3.5016097005208451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblOperationInPutOutPut" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bfea1973-1467-4db2-b40e-144e57b4b3bd" absoluteBounds="9.265, 80.835, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ba6407e2-024e-4d07-a2f2-7aa8d1397e14" absoluteBounds="9.25, 76.75, 2, 2.9247054036458451">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblOperationNote" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5105b60d-4e89-4b3d-aef1-c17fa73a3184" absoluteBounds="9.265, 77.21, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c4d03705-0824-4b6b-b6b6-abc14cb518aa" absoluteBounds="18.75, 9.75, 2, 3.5016097005208309">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblOperationPatientVital" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4a50903f-d4bf-432d-9968-7b84c129daeb" absoluteBounds="18.765, 10.21, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d2a99d87-be22-414e-ae72-6e5e1a1fd864" absoluteBounds="12.25, 76.625, 2, 3.1170068359375023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblPatientDepositBalance" />
+      <nestedChildShapes>
+        <elementListCompartment Id="93f3b153-ac60-4ccd-8dc7-138297fff53b" absoluteBounds="12.265, 77.085, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5244ac06-2994-4244-a1ca-6abd78a42238" absoluteBounds="17.75, 95.375, 2, 3.1170068359375023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblPatientDepositUsed" />
+      <nestedChildShapes>
+        <elementListCompartment Id="02be7859-3eb6-466d-97d2-9be6bb7faf33" absoluteBounds="17.765, 95.835, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ac7f6316-ddcf-42cd-8556-41400b9244be" absoluteBounds="18.75, 14.75, 2, 3.6939111328125005">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblPatientProcedure" />
+      <nestedChildShapes>
+        <elementListCompartment Id="416a257d-dbfa-414a-b349-79c24902eff2" absoluteBounds="18.765, 15.21, 1.9700000000000002, 3.1339111328125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8152ce4b-b479-40e7-963b-0727df5e3186" absoluteBounds="6.5, 91.125, 2, 2.1554996744791595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblProcedure" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1d0b67a7-89d7-49d1-82ec-c1826a04cd58" absoluteBounds="6.515, 91.585, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a9de6ac2-e792-43c3-9598-9580d048d881" absoluteBounds="18.75, 19.75, 2, 3.3093082682291666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblSetting" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3f4be690-d33d-4bf4-9b23-41508dd3bc87" absoluteBounds="18.765, 20.21, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="447018cc-6eae-4b8c-853f-8baf969fcb49" absoluteBounds="21.75, 0.75, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblTimeSetting" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4422ef42-e2ac-418a-adc9-118eb525589e" absoluteBounds="21.765, 1.21, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f2545b29-d7f9-4a06-bc5e-c69c38f23eac" absoluteBounds="0.75, 21.75, 2, 3.3093082682291666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/tblTreatmentSheet" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ed206132-bf30-4520-9eff-ecaaf0e763ef" absoluteBounds="0.765, 22.21, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9a4c3562-c8a6-414b-b799-026e41746826" absoluteBounds="20.75, 123.5, 2, 3.1170068359375023">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Treatment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1c4488d5-4d70-4ad0-b312-fdff124358f2" absoluteBounds="20.765, 123.96, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7ff3f9de-acf7-4b5c-a479-08b9fba8d4f0" absoluteBounds="21.75, 3.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/vaccination" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ff1487c8-811d-40a4-831a-e5bd03f6b6d1" absoluteBounds="21.765, 4.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="aa6002d5-1254-4e2c-a864-ffc23872ede1" absoluteBounds="21.75, 6.75, 2, 1.9631982421874996">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Vaccination1" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1b603a61-4094-4883-8b2c-7f1fba51229f" absoluteBounds="21.765, 7.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d82b829f-7854-40ba-bf3d-b5249afba4bd" absoluteBounds="9, 130, 2, 3.8862125651041879">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/VSObservationChart" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0e32d7b7-f295-47d0-91f9-30a7d5612a90" absoluteBounds="9.015, 130.46, 1.9700000000000002, 3.3262125651041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="2bd22322-0c4c-49dd-9173-6cd8ee6d2d32" absoluteBounds="21.75, 9.75, 2, 2.3478011067708344">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/Ward" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ad32b98d-5701-4068-b3d4-57a26beb993c" absoluteBounds="21.765, 10.21, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="978d37f7-2583-46b0-b4f4-4b28b84bcf4b" absoluteBounds="6.75, 48.125, 2, 2.1554996744791595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/wardcategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="67d0352b-9081-42ff-be14-706aa32c6179" absoluteBounds="6.765, 48.585, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a68389fa-ac13-443c-9051-117be8a5e7c5" absoluteBounds="9.5, 48.125, 2, 2.1554996744791595">
+      <DataClassMoniker Name="/BCMSDataClassesDataContext/wardroom" />
+      <nestedChildShapes>
+        <elementListCompartment Id="10720baf-36f7-486f-9265-0e5e7992db72" absoluteBounds="9.515, 48.585, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 3.99120198567708); (3.5 : 3.99120198567708)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/audittrail/audittrail_audithostrylog" />
+      <nodes>
+        <classShapeMoniker Id="cca52c15-8f43-43b0-84e1-0ec4f04535a7" />
+        <classShapeMoniker Id="9719e618-3c20-452d-8ef8-011389b8c8bf" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 77.1354484049479); (8.66666666666667 : 77.1354484049479 : JumpStart); (8.83333333333333 : 77.1354484049479 : JumpEnd); (9 : 77.1354484049479); (9 : 76.3189111328125); (9.01041666666667 : 76.3189111328125 : JumpStart); (9.17708333333333 : 76.3189111328125 : JumpEnd); (11.2604154166667 : 76.3189111328125 : JumpStart); (11.6458333333333 : 76.3189111328125 : JumpEnd); (11.7291666666667 : 76.3189111328125 : JumpStart); (12.0208333333333 : 76.3189111328125 : JumpEnd); (14.5416666666667 : 76.3189111328125 : JumpStart); (14.9583333333333 : 76.3189111328125 : JumpEnd); (15 : 76.3189111328125); (15 : 71.5015283203125); (16.25 : 71.5015283203125); (16.25 : 71.1265283203125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/doctor/doctor_ChildDeliveryTbl" />
+      <nodes>
+        <classShapeMoniker Id="f11439ac-d757-47fe-956d-05e7b43cfd76" />
+        <classShapeMoniker Id="d3190caa-17cd-4351-b88a-8920e447d29e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.40625 : 76.25); (8.40625 : 65.46875); (8.54166666666667 : 65.46875 : JumpStart); (8.70833333333333 : 65.46875 : JumpEnd); (9.25 : 65.46875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/doctor/doctor_consent_form" />
+      <nodes>
+        <classShapeMoniker Id="f11439ac-d757-47fe-956d-05e7b43cfd76" />
+        <classShapeMoniker Id="28ed95b3-62d6-4e97-87f1-dc83153cd2b7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 76.2513612283153); (8.875 : 75.8763612283153); (8.875 : 72.1170068359375); (11.2604154166667 : 72.1170068359375 : JumpStart); (11.6458333333333 : 72.1170068359375 : JumpEnd); (11.8765374615385 : 72.1170068359375); (11.8785744349011 : 72.1149698625748 : JumpStart); (11.9964255650989 : 71.9971187323771 : JumpEnd); (12.0035744349011 : 71.9899698625748 : JumpStart); (12.1839255650989 : 71.8096187323771 : JumpEnd); (12.2515374615385 : 71.7420068359375)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/doctor/doctor_discharge_form" />
+      <nodes>
+        <classShapeMoniker Id="f11439ac-d757-47fe-956d-05e7b43cfd76" />
+        <classShapeMoniker Id="6370ddd5-6c5f-4f3b-8ba4-8a734b30f268" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(14.5 : 53.6058645098157); (14.875 : 53.9808645098157); (14.875 : 68.1257641601563); (14.9791641666667 : 68.1257641601563 : JumpStart); (15.1458308333333 : 68.1257641601563 : JumpEnd); (15.25 : 68.1257641601563)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Drug/Drug_ChildDeliveryTbl" />
+      <nodes>
+        <classShapeMoniker Id="afb128a5-dfa6-4f52-93b9-36f4627bab78" />
+        <classShapeMoniker Id="d3190caa-17cd-4351-b88a-8920e447d29e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.75 : 52.2315991210938); (11.9166666666667 : 52.2315991210938 : JumpStart); (12.2708333333333 : 52.2315991210938 : JumpEnd); (12.5 : 52.2315991210938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/DrugCategorytbl/DrugCategorytbl_Drug" />
+      <nodes>
+        <classShapeMoniker Id="75ff124e-ef28-41a6-9eb7-bd5390eb25ff" />
+        <classShapeMoniker Id="afb128a5-dfa6-4f52-93b9-36f4627bab78" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.15625 : 135); (11.15625 : 129.181907552083); (11.2916641666667 : 129.181907552083 : JumpStart); (11.9583333333333 : 129.181907552083 : JumpEnd); (12 : 129.181907552083)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/FluidType/FluidType_FluidIntakeChart" />
+      <nodes>
+        <classShapeMoniker Id="ac603cb4-2d36-41fd-ade0-8e707f5dca52" />
+        <classShapeMoniker Id="a24c846c-5bb1-4fd2-98f0-1aac1a790d28" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 76.4407055664063); (8.85416666666667 : 76.4407055664063 : JumpStart); (9.17708333333333 : 76.4407055664063 : JumpEnd); (11.2604154166667 : 76.4407055664063 : JumpStart); (11.6458333333333 : 76.4407055664063 : JumpEnd); (11.7291666666667 : 76.4407055664063 : JumpStart); (12.0208333333333 : 76.4407055664063 : JumpEnd); (14.5416666666667 : 76.4407055664063 : JumpStart); (14.9583333333333 : 76.4407055664063 : JumpEnd); (14.9791641666667 : 76.4407055664063 : JumpStart); (15.1770833333333 : 76.4407055664063 : JumpEnd); (16.25 : 76.4407055664063); (16.25 : 76.0689111328125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/doctor/doctor_inpatientcollection" />
+      <nodes>
+        <classShapeMoniker Id="f11439ac-d757-47fe-956d-05e7b43cfd76" />
+        <classShapeMoniker Id="4c931a35-d69f-4275-8e37-ab1519fdf857" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(14.40625 : 62.2804996744792); (14.40625 : 75.936708984375); (14.9166666666667 : 75.936708984375 : JumpStart); (15.1770833333333 : 75.936708984375 : JumpEnd); (15.25 : 75.936708984375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Item/Item_inpatientcollection" />
+      <nodes>
+        <classShapeMoniker Id="0eddaed1-b4d0-4798-8c37-2a891ae1d9a6" />
+        <classShapeMoniker Id="4c931a35-d69f-4275-8e37-ab1519fdf857" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(14.5 : 62.0152498372396); (14.7916666666667 : 62.0152498372396 : JumpStart); (14.9583333333333 : 62.0152498372396 : JumpEnd); (14.9791641666667 : 62.0152498372396 : JumpStart); (15.1458308333333 : 62.0152498372396 : JumpEnd); (15.25 : 62.0152498372396)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Item/Item_itemsCollection" />
+      <nodes>
+        <classShapeMoniker Id="0eddaed1-b4d0-4798-8c37-2a891ae1d9a6" />
+        <classShapeMoniker Id="2b49038f-b0bb-4f16-a185-4d727849f6e3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.75 : 84.1931469726563); (5.79166666666667 : 84.1931469726563 : JumpStart); (6.27083333333333 : 84.1931469726563 : JumpEnd); (6.5 : 84.1931469726563)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/LaboratoryCategory/LaboratoryCategory_LaboratoryName" />
+      <nodes>
+        <classShapeMoniker Id="ee271591-9cf1-48e9-9050-30f1540b4af0" />
+        <classShapeMoniker Id="1d1357e8-75c9-43bd-9311-f70b0311beb0" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(17.15625 : 115.636293945313); (17.15625 : 121.568106282552); (18 : 121.568106282552)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/LaboratorySpecimen/LaboratorySpecimen_LabTestRequest" />
+      <nodes>
+        <classShapeMoniker Id="60da5e5f-0a3b-44c8-a880-ff078c4f2acc" />
+        <classShapeMoniker Id="de69502e-5983-4e10-b1a8-e28704fad53d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(20 : 119.751537461538); (20.375 : 119.376537461538); (20.375 : 97.1835034179688); (20.4166666666667 : 97.1835034179688 : JumpStart); (20.7083333333333 : 97.1835034179688 : JumpEnd); (20.75 : 97.1835034179688)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/LabTestRequest/LabTestRequest_LabTestRequestDetail" />
+      <nodes>
+        <classShapeMoniker Id="de69502e-5983-4e10-b1a8-e28704fad53d" />
+        <classShapeMoniker Id="58b3bea5-d5f9-4926-a99b-0530cf093389" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(19.90625 : 99.625); (19.90625 : 98.6482568359375); (20.0416666666667 : 98.6482568359375 : JumpStart); (20.2083333333333 : 98.6482568359375 : JumpEnd); (20.2916666666667 : 98.6482568359375 : JumpStart); (20.7083333333333 : 98.6482568359375 : JumpEnd); (20.75 : 98.6482568359375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/LaboratoryNameSubDetail/LaboratoryNameSubDetail_LabTestRequestDetail" />
+      <nodes>
+        <classShapeMoniker Id="fda8a568-ba57-49ad-bc37-4b40783f57de" />
+        <classShapeMoniker Id="58b3bea5-d5f9-4926-a99b-0530cf093389" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.4375025 : 76.25); (8.4375025 : 69.3614005533854); (8.54166666666667 : 69.3614005533854 : JumpStart); (8.70833333333333 : 69.3614005533854 : JumpEnd); (9.25 : 69.3614005533854)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/doctor/doctor_paitent_folder" />
+      <nodes>
+        <classShapeMoniker Id="f11439ac-d757-47fe-956d-05e7b43cfd76" />
+        <classShapeMoniker Id="f9e5a6cb-5b24-4376-b152-62f637e7ad68" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 83.0630759230769); (8.81607443490112 : 82.7470014881758 : JumpStart); (8.93392556509888 : 82.629150357978 : JumpEnd); (8.9375 : 82.6255759230769); (8.9375 : 70.5493049785156); (9.25 : 70.5493049785156)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/LaboratoryName/LaboratoryName_paitent_folder" />
+      <nodes>
+        <classShapeMoniker Id="1d1357e8-75c9-43bd-9311-f70b0311beb0" />
+        <classShapeMoniker Id="f9e5a6cb-5b24-4376-b152-62f637e7ad68" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 75.6098046875); (5.54166666666667 : 75.6098046875 : JumpStart); (5.83333333333333 : 75.6098046875 : JumpEnd); (5.91666666666667 : 75.6098046875 : JumpStart); (6.20833333333333 : 75.6098046875 : JumpEnd); (8.32291666666667 : 75.6098046875 : JumpStart); (8.52083583333333 : 75.6098046875 : JumpEnd); (8.79166666666667 : 75.6098046875 : JumpStart); (9.02083333333333 : 75.6098046875 : JumpEnd); (11.2604154166667 : 75.6098046875 : JumpStart); (11.6458333333333 : 75.6098046875 : JumpEnd); (11.7291666666667 : 75.6098046875 : JumpStart); (12.0208333333333 : 75.6098046875 : JumpEnd); (12.25 : 75.6098046875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_admission_form" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="c26581d7-67bb-4619-8793-839552232c56" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.5 : 68.25); (4.5 : 63.71875); (5.21354516666667 : 63.71875 : JumpStart); (5.38021183333333 : 63.71875 : JumpEnd); (8.54166666666667 : 63.71875 : JumpStart); (8.70833333333333 : 63.71875 : JumpEnd); (10.3385410416667 : 63.71875 : JumpStart); (10.5052077083333 : 63.71875 : JumpEnd); (11.2604154166667 : 63.71875 : JumpStart); (11.5520845833333 : 63.71875 : JumpEnd); (11.7291666666667 : 63.71875 : JumpStart); (12.2083333333333 : 63.71875 : JumpEnd); (12.25 : 63.71875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_AnteNatalTbl" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="f11eace1-f21b-429b-9ab9-3a65ddec964f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 71.89865034375); (5.54166666666667 : 71.89865034375 : JumpStart); (5.70833333333333 : 71.89865034375 : JumpEnd); (6 : 71.89865034375); (6 : 76.1170068359375); (6.04166666666667 : 76.1170068359375 : JumpStart); (6.20833333333333 : 76.1170068359375 : JumpEnd); (8.32291666666667 : 76.1170068359375 : JumpStart); (8.52083583333333 : 76.1170068359375 : JumpEnd); (8.55102105904447 : 76.1170068359375 : JumpStart); (8.71768772571114 : 76.1170068359375 : JumpEnd); (8.85416666666667 : 76.1170068359375 : JumpStart); (9.17708333333333 : 76.1170068359375 : JumpEnd); (11.2604154166667 : 76.1170068359375 : JumpStart); (11.6458333333333 : 76.1170068359375 : JumpEnd); (11.7291666666667 : 76.1170068359375 : JumpStart); (12.0208333333333 : 76.1170068359375 : JumpEnd); (14.75 : 76.1170068359375); (14.75 : 121.875); (14.7916666666667 : 121.875 : JumpStart); (14.9583333333333 : 121.875 : JumpEnd); (16 : 121.875); (16 : 122.25)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_BillingPayment" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="b2958bfd-d4ae-4a5d-a4e5-5d7e84aead3e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 72.96875); (5.54166666666667 : 72.96875 : JumpStart); (5.83333333333333 : 72.96875 : JumpEnd); (5.91666666666667 : 72.96875 : JumpStart); (6.20833333333333 : 72.96875 : JumpEnd); (8.32291666666667 : 72.96875 : JumpStart); (8.52083583333333 : 72.96875 : JumpEnd); (8.79166666666667 : 72.96875 : JumpStart); (9.02083333333333 : 72.96875 : JumpEnd); (9.25 : 72.96875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_BookAppointment" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="f555edd9-06d1-402a-9af7-3aad669d508f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.031252 : 68.25); (5.031252 : 68); (5.21354516666667 : 68 : JumpStart); (5.38021183333333 : 68 : JumpEnd); (5.54166666666667 : 68 : JumpStart); (5.70833333333333 : 68 : JumpEnd); (6 : 68); (6 : 69.2228011067708); (8.32291666666667 : 69.2228011067708 : JumpStart); (8.48958333333333 : 69.2228011067708 : JumpEnd); (8.54166666666667 : 69.2228011067708 : JumpStart); (8.70833333333333 : 69.2228011067708 : JumpEnd); (9 : 69.2228011067708); (9 : 68.3753845800781); (11.2604154166667 : 68.3753845800781 : JumpStart); (11.6458333333333 : 68.3753845800781 : JumpEnd); (11.7291666666667 : 68.3753845800781 : JumpStart); (12.2083333333333 : 68.3753845800781 : JumpEnd); (13.1666666666667 : 68.3753845800781 : JumpStart); (13.3333333333333 : 68.3753845800781 : JumpEnd); (14.3229166666667 : 68.3753845800781 : JumpStart); (14.4895833333333 : 68.3753845800781 : JumpEnd); (14.9791641666667 : 68.3753845800781 : JumpStart); (15.1458308333333 : 68.3753845800781 : JumpEnd); (15.25 : 68.3753845800781)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_ChildDeliveryTbl" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="d3190caa-17cd-4351-b88a-8920e447d29e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.9687475 : 68.25); (3.9687475 : 66.0468775); (4.41666666666667 : 66.0468775 : JumpStart); (4.58333333333333 : 66.0468775 : JumpEnd); (5.21354516666667 : 66.0468775 : JumpStart); (5.38021183333333 : 66.0468775 : JumpEnd); (8.32291666666667 : 66.0468775 : JumpStart); (8.48958333333333 : 66.0468775 : JumpEnd); (8.54166666666667 : 66.0468775 : JumpStart); (8.70833333333333 : 66.0468775 : JumpEnd); (9.25 : 66.0468775)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_consent_form" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="28ed95b3-62d6-4e97-87f1-dc83153cd2b7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 78.1649392786458); (5.54166666666667 : 78.1649392786458 : JumpStart); (5.70833333333333 : 78.1649392786458 : JumpEnd); (5.75 : 78.1649392786458); (5.75 : 72.375); (5.91666666666667 : 72.375 : JumpStart); (6.20833333333333 : 72.375 : JumpEnd); (8.32291666666667 : 72.375 : JumpStart); (8.52083583333333 : 72.375 : JumpEnd); (8.54166666666667 : 72.375 : JumpStart); (8.70833333333333 : 72.375 : JumpEnd); (8.79166666666667 : 72.375 : JumpStart); (9.02083333333333 : 72.375 : JumpEnd); (11.2604154166667 : 72.375 : JumpStart); (11.6458333333333 : 72.375 : JumpEnd); (11.7291666666667 : 72.375 : JumpStart); (12.0208333333333 : 72.375 : JumpEnd); (12.6826775320513 : 72.375 : JumpStart); (12.8493441987179 : 72.375 : JumpEnd); (13.2820207307692 : 72.375); (13.2820207307692 : 71.7420068359375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_discharge_form" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="6370ddd5-6c5f-4f3b-8ba4-8a734b30f268" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.59375 : 80.2128727213542); (3.59375 : 128.89945469401); (5.85416666666667 : 128.89945469401 : JumpStart); (6.27083333333333 : 128.89945469401 : JumpEnd); (8.54166666666667 : 128.89945469401 : JumpStart); (8.86458333333333 : 128.89945469401 : JumpEnd); (11.2916641666667 : 128.89945469401 : JumpStart); (11.9583333333333 : 128.89945469401 : JumpEnd); (12 : 128.89945469401)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_FluidIntakeChart" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="a24c846c-5bb1-4fd2-98f0-1aac1a790d28" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 72.53125); (5.54166666666667 : 72.53125 : JumpStart); (5.83333333333333 : 72.53125 : JumpEnd); (5.91666666666667 : 72.53125 : JumpStart); (6.20833333333333 : 72.53125 : JumpEnd); (8.32291666666667 : 72.53125 : JumpStart); (8.52083583333333 : 72.53125 : JumpEnd); (8.54166666666667 : 72.53125 : JumpStart); (8.70833333333333 : 72.53125 : JumpEnd); (8.79166666666667 : 72.53125 : JumpStart); (9.02083333333333 : 72.53125 : JumpEnd); (11.2604154166667 : 72.53125 : JumpStart); (11.6786207948718 : 72.53125 : JumpEnd); (11.7291666666667 : 72.53125 : JumpStart); (12.0208333333333 : 72.53125 : JumpEnd); (12.6826775320513 : 72.53125 : JumpStart); (12.8493441987179 : 72.53125 : JumpEnd); (14.3229166666667 : 72.53125 : JumpStart); (14.4895833333333 : 72.53125 : JumpEnd); (14.9166666666667 : 72.53125 : JumpStart); (15.1770833333333 : 72.53125 : JumpEnd); (15.25 : 72.53125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_inpatientcollection" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="4c931a35-d69f-4275-8e37-ab1519fdf857" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.6250025 : 80.2128727213542); (3.6250025 : 121.148256835938); (5.85416666666667 : 121.148256835938 : JumpStart); (6.27083333333333 : 121.148256835938 : JumpEnd); (8.54166666666667 : 121.148256835938 : JumpStart); (8.70833333333333 : 121.148256835938 : JumpEnd); (11.2604154166667 : 121.148256835938 : JumpStart); (11.6458333333333 : 121.148256835938 : JumpEnd); (11.6666666666667 : 121.148256835938 : JumpStart); (11.9583333333333 : 121.148256835938 : JumpEnd); (12 : 121.148256835938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_LabBillingForm" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="d8eb18bb-4e53-4f10-aa0a-2480b99ebbe3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.5624975 : 80.2128727213542); (3.5624975 : 120.882629335938); (5.85416666666667 : 120.882629335938 : JumpStart); (6.27083333333333 : 120.882629335938 : JumpEnd); (8.54166666666667 : 120.882629335938 : JumpStart); (8.70833333333333 : 120.882629335938 : JumpEnd); (11.2604154166667 : 120.882629335938 : JumpStart); (11.6458333333333 : 120.882629335938 : JumpEnd); (11.6666666666667 : 120.882629335938 : JumpStart); (11.9583333333333 : 120.882629335938 : JumpEnd); (12 : 120.882629335938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_LabBillingForm1" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="d8eb18bb-4e53-4f10-aa0a-2480b99ebbe3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 70.5294732252604); (5.54166666666667 : 70.5294732252604 : JumpStart); (5.70833333333333 : 70.5294732252604 : JumpEnd); (6.125 : 70.5294732252604); (6.125 : 99.375); (9.01041666666667 : 99.375 : JumpStart); (9.17708333333333 : 99.375 : JumpEnd); (11.2604154166667 : 99.375 : JumpStart); (11.6458333333333 : 99.375 : JumpEnd); (11.7291666666667 : 99.375 : JumpStart); (11.8958333333333 : 99.375 : JumpEnd); (14.6666666666667 : 99.375 : JumpStart); (14.9583333333333 : 99.375 : JumpEnd); (14.9791641666667 : 99.375 : JumpStart); (15.1770833333333 : 99.375 : JumpEnd); (17.4166666666667 : 99.375 : JumpStart); (17.7083333333333 : 99.375 : JumpEnd); (17.75 : 99.375); (17.75 : 119.375); (18.3854146666667 : 119.375 : JumpStart); (18.5520813333333 : 119.375 : JumpEnd); (19 : 119.375); (19 : 119.75)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_LabTestRequest" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="de69502e-5983-4e10-b1a8-e28704fad53d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.65625125 : 80.2128727213542); (3.65625125 : 98.6170043359375); (5.79166666666667 : 98.6170043359375 : JumpStart); (6.27083333333333 : 98.6170043359375 : JumpEnd); (9.01041666666667 : 98.6170043359375 : JumpStart); (9.17708333333333 : 98.6170043359375 : JumpEnd); (11.2604154166667 : 98.6170043359375 : JumpStart); (11.6458333333333 : 98.6170043359375 : JumpEnd); (11.7291666666667 : 98.6170043359375 : JumpStart); (11.8958333333333 : 98.6170043359375 : JumpEnd); (14.6666666666667 : 98.6170043359375 : JumpStart); (14.9583333333333 : 98.6170043359375 : JumpEnd); (14.9791641666667 : 98.6170043359375 : JumpStart); (15.1770833333333 : 98.6170043359375 : JumpEnd); (17.5416666666667 : 98.6170043359375 : JumpStart); (17.7083333333333 : 98.6170043359375 : JumpEnd); (20.0416666666667 : 98.6170043359375 : JumpStart); (20.2083333333333 : 98.6170043359375 : JumpEnd); (20.2916666666667 : 98.6170043359375 : JumpStart); (20.7083333333333 : 98.6170043359375 : JumpEnd); (20.75 : 98.6170043359375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_LabTestRequestDetail" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="58b3bea5-d5f9-4926-a99b-0530cf093389" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.53124875 : 80.2128727213542); (3.53124875 : 123.020051269531); (5.85416666666667 : 123.020051269531 : JumpStart); (6.27083333333333 : 123.020051269531 : JumpEnd); (8.54166666666667 : 123.020051269531 : JumpStart); (8.70833333333333 : 123.020051269531 : JumpEnd); (9 : 123.020051269531)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_MedicalCertificate" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="e46d34df-c653-4996-973e-1df89d1a7fed" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.60937625 : 80.2128727213542); (3.60937625 : 127.058503417969); (5.85416666666667 : 127.058503417969 : JumpStart); (6.27083333333333 : 127.058503417969 : JumpEnd); (8.54166666666667 : 127.058503417969 : JumpStart); (8.80208333333333 : 127.058503417969 : JumpEnd); (9 : 127.058503417969)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_NurseTreatment" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="3b3f38dc-e05f-4184-828c-73da480dde0c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 69.5869502766927); (5.54166666666667 : 69.5869502766927 : JumpStart); (5.70833333333333 : 69.5869502766927 : JumpEnd); (8.32291666666667 : 69.5869502766927 : JumpStart); (8.52083583333333 : 69.5869502766927 : JumpEnd); (8.54166666666667 : 69.5869502766927 : JumpStart); (8.70833333333333 : 69.5869502766927 : JumpEnd); (9.25 : 69.5869502766927)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_paitent_folder" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="f9e5a6cb-5b24-4376-b152-62f637e7ad68" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 79.7939363606771); (5.79166666666667 : 79.7939363606771 : JumpStart); (5.95833333333333 : 79.7939363606771 : JumpEnd); (6.04166666666667 : 79.7939363606771 : JumpStart); (6.20833333333333 : 79.7939363606771 : JumpEnd); (6.25 : 79.7939363606771)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientBillingInfo" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="c2cea5d1-a7e3-443d-8b3c-0c3690fad877" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 114.97199625651); (11.2604154166667 : 114.97199625651 : JumpStart); (11.6458333333333 : 114.97199625651 : JumpEnd); (11.6666666666667 : 114.97199625651 : JumpStart); (11.8958333333333 : 114.97199625651 : JumpEnd); (12 : 114.97199625651)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/BillingType/BillingType_PatientBillStatementDetail" />
+      <nodes>
+        <classShapeMoniker Id="16a89f24-7b2b-449f-b545-587c35d49f65" />
+        <classShapeMoniker Id="477ad571-afa2-4145-a4be-8e3e8f98ce6e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 114.610998128255); (11.2604154166667 : 114.610998128255 : JumpStart); (11.6458333333333 : 114.610998128255 : JumpEnd); (11.6666666666667 : 114.610998128255 : JumpStart); (11.8958333333333 : 114.610998128255 : JumpEnd); (12 : 114.610998128255)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/BillingType/BillingType_PatientBillStatementDetail1" />
+      <nodes>
+        <classShapeMoniker Id="16a89f24-7b2b-449f-b545-587c35d49f65" />
+        <classShapeMoniker Id="477ad571-afa2-4145-a4be-8e3e8f98ce6e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.57812375 : 80.2128727213542); (3.57812375 : 113.40625); (5.85416666666667 : 113.40625 : JumpStart); (6.27083333333333 : 113.40625 : JumpEnd); (9.01041666666667 : 113.40625 : JumpStart); (9.17708333333333 : 113.40625 : JumpEnd); (11.2604154166667 : 113.40625 : JumpStart); (11.6458333333333 : 113.40625 : JumpEnd); (11.6666666666667 : 113.40625 : JumpStart); (11.8958333333333 : 113.40625 : JumpEnd); (12 : 113.40625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientBillStatementDetail" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="477ad571-afa2-4145-a4be-8e3e8f98ce6e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 74.2027498372396); (5.54166666666667 : 74.2027498372396 : JumpStart); (5.83333333333333 : 74.2027498372396 : JumpEnd); (5.91666666666667 : 74.2027498372396 : JumpStart); (6.20833333333333 : 74.2027498372396 : JumpEnd); (6.25 : 74.2027498372396)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientClearance" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="98383af6-c736-424b-9af1-a8aea803ba16" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 77.1097205572917); (5.54166666666667 : 77.1097205572917 : JumpStart); (5.83333333333333 : 77.1097205572917 : JumpEnd); (5.875 : 77.1097205572917); (5.875 : 76.0545068359375); (5.97916666666667 : 76.0545068359375 : JumpStart); (6.20833333333333 : 76.0545068359375 : JumpEnd); (8.32291666666667 : 76.0545068359375 : JumpStart); (8.52083583333333 : 76.0545068359375 : JumpEnd); (8.61352105904447 : 76.0545068359375 : JumpStart); (8.78018772571114 : 76.0545068359375 : JumpEnd); (8.85416666666667 : 76.0545068359375 : JumpStart); (9.17708333333333 : 76.0545068359375 : JumpEnd); (11.2604154166667 : 76.0545068359375 : JumpStart); (11.6458333333333 : 76.0545068359375 : JumpEnd); (11.7291666666667 : 76.0545068359375 : JumpStart); (12.0208333333333 : 76.0545068359375 : JumpEnd); (14.875 : 76.0545068359375); (14.875 : 126.75); (16 : 126.75); (16 : 127.125)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientComplain" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="bb05db1a-4141-4514-9bee-5dcd1561e137" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.609377625 : 80.2128727213542); (4.609377625 : 83.25); (5.79166666666667 : 83.25 : JumpStart); (5.95833333333333 : 83.25 : JumpEnd); (6 : 83.25); (6 : 88.0873527018229); (6.04166666666667 : 88.0873527018229 : JumpStart); (6.20833333333333 : 88.0873527018229 : JumpEnd); (6.25 : 88.0873527018229)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientDeposit" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="e4921581-2fd1-4e57-91d3-44974af77821" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 78.9794378196615); (5.875 : 78.9794378196615); (5.875 : 112.25); (5.97916666666667 : 112.25 : JumpStart); (6.27083333333333 : 112.25 : JumpEnd); (9.01041666666667 : 112.25 : JumpStart); (9.17708333333333 : 112.25 : JumpEnd); (11.2604154166667 : 112.25 : JumpStart); (11.6458333333333 : 112.25 : JumpEnd); (11.75 : 112.25); (11.75 : 122.125); (11.7916666666667 : 122.125 : JumpStart); (11.9583333333333 : 122.125 : JumpEnd); (12.3854146666667 : 122.125 : JumpStart); (12.5520813333333 : 122.125 : JumpEnd); (13 : 122.125); (13 : 122.5)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientInWait" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="7a19800a-9458-4bac-960c-323d7174197b" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 68.6114005533854); (5.54166666666667 : 68.6114005533854 : JumpStart); (5.70833333333333 : 68.6114005533854 : JumpEnd); (5.91666666666667 : 68.6114005533854 : JumpStart); (6.08333333333333 : 68.6114005533854 : JumpEnd); (6.25 : 68.6114005533854)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientParent" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="575cd145-8eb8-4582-b58a-bfa080e8b0e7" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.0859408125 : 80.2128727213542); (5.0859408125 : 83); (5.79166666666667 : 83 : JumpStart); (5.95833333333333 : 83 : JumpEnd); (6.0625 : 83); (6.0625 : 148.346955566406); (6.25 : 148.346955566406)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientPastHistory" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="93f35198-768c-4d7a-87f6-79e43f28593f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 75.8634082617187); (5.54166666666667 : 75.8634082617187 : JumpStart); (5.83333333333333 : 75.8634082617187 : JumpEnd); (5.91666666666667 : 75.8634082617187 : JumpStart); (6.20833333333333 : 75.8634082617187 : JumpEnd); (8.32291666666667 : 75.8634082617187 : JumpStart); (8.52083583333333 : 75.8634082617187 : JumpEnd); (8.85416666666667 : 75.8634082617187 : JumpStart); (9.02083333333333 : 75.8634082617187 : JumpEnd); (9.09375 : 75.8634082617187); (9.09375 : 117.5)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientServiceCharge" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="d579c2d3-3b0d-478b-aa76-9d3d6a3d3a4c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 71.2140617845052); (5.54166666666667 : 71.2140617845052 : JumpStart); (5.70833333333333 : 71.2140617845052 : JumpEnd); (6.04166666666667 : 71.2140617845052 : JumpStart); (6.20833333333333 : 71.2140617845052 : JumpEnd); (6.25 : 71.2140617845052)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientTPAHMO" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="b63a999f-a207-4313-8700-34e3649b1ebf" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 72.2364005533854); (5.54166666666667 : 72.2364005533854 : JumpStart); (5.70833333333333 : 72.2364005533854 : JumpEnd); (5.91666666666667 : 72.2364005533854 : JumpStart); (6.20833333333333 : 72.2364005533854 : JumpEnd); (8.32291666666667 : 72.2364005533854 : JumpStart); (8.52083583333333 : 72.2364005533854 : JumpEnd); (8.54166666666667 : 72.2364005533854 : JumpStart); (8.70833333333333 : 72.2364005533854 : JumpEnd); (8.79166666666667 : 72.2364005533854 : JumpStart); (9.02083333333333 : 72.2364005533854 : JumpEnd); (11.2604154166667 : 72.2364005533854 : JumpStart); (11.6458333333333 : 72.2364005533854 : JumpEnd); (11.7291666666667 : 72.2364005533854 : JumpStart); (12.1458333333333 : 72.2364005533854 : JumpEnd); (12.6826775320513 : 72.2364005533854 : JumpStart); (12.8493441987179 : 72.2364005533854 : JumpEnd); (13.1986873974359 : 72.2364005533854 : JumpStart); (13.3653540641026 : 72.2364005533854 : JumpEnd); (14.3229166666667 : 72.2364005533854 : JumpStart); (14.4895833333333 : 72.2364005533854 : JumpEnd); (14.9166666666667 : 72.2364005533854 : JumpStart); (15.0833333333333 : 72.2364005533854 : JumpEnd); (15.09375 : 72.2364005533854); (15.09375 : 117)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientVaccination" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="95dc380e-c285-41fd-8ac4-0b5d255d72ef" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(14.15625 : 111.030499674479); (14.15625 : 118.020010579427); (14.6666666666667 : 118.020010579427 : JumpStart); (14.9583333333333 : 118.020010579427 : JumpEnd); (15 : 118.020010579427)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientCategory/PatientCategory_PatientVaccination" />
+      <nodes>
+        <classShapeMoniker Id="391b8516-537e-4b10-b853-1336938d1f63" />
+        <classShapeMoniker Id="95dc380e-c285-41fd-8ac4-0b5d255d72ef" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 172.050768230769); (8.36326823076922 : 171.9375); (11.3854179166667 : 171.9375 : JumpStart); (11.5520845833333 : 171.9375 : JumpEnd); (13.8229166666667 : 171.9375 : JumpStart); (13.9895833333333 : 171.9375 : JumpEnd); (14.625 : 171.9375); (14.625 : 126.128147162059); (14.6285744349011 : 126.124572727158 : JumpStart); (14.7464255650989 : 126.00672159696 : JumpEnd); (14.8160744349011 : 125.937072727158 : JumpStart); (14.9339255650989 : 125.81922159696 : JumpEnd); (15.0015374615385 : 125.751609700521)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_BillingPayment" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="b2958bfd-d4ae-4a5d-a4e5-5d7e84aead3e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 172.500771230769); (11.3854179166667 : 172.500771230769 : JumpStart); (11.5520845833333 : 172.500771230769 : JumpEnd); (13.90625 : 172.500771230769); (13.90625 : 129.684308268229)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_FluidIntakeChart" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="a24c846c-5bb1-4fd2-98f0-1aac1a790d28" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.24384615384615 : 172); (8.58759615384616 : 171.65625); (11.3854179166667 : 171.65625 : JumpStart); (11.5520845833333 : 171.65625 : JumpEnd); (11.625 : 171.65625); (11.625 : 121.993544297476); (11.6910744349011 : 121.927469862575 : JumpStart); (11.8089255650989 : 121.809618732377 : JumpEnd); (11.8160744349011 : 121.802469862575 : JumpStart); (11.9339255650989 : 121.684618732377 : JumpEnd); (12.0015374615385 : 121.617006835938)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_LabBillingForm" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="d8eb18bb-4e53-4f10-aa0a-2480b99ebbe3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 177.378969726563); (19 : 177.378969726563); (19 : 126.136131184896)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_LabTestRequest" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="de69502e-5983-4e10-b1a8-e28704fad53d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.20692307692308 : 172); (8.71875 : 171.488173076923); (8.71875 : 123.686328904297); (9 : 123.686328904297)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_MedicalCertificate" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="e46d34df-c653-4996-973e-1df89d1a7fed" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.18846153846154 : 172); (8.78125 : 171.407211538462); (8.78125 : 127.869007126953); (9 : 127.869007126953)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_NurseTreatment" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="3b3f38dc-e05f-4184-828c-73da480dde0c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 174.943106282552); (9 : 174.943106282552)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_PatientAdmission" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="1af7fbd1-7955-422c-92f8-f561631a799f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 172.013845153846); (8.38884515384615 : 171.875); (11.3854179166667 : 171.875 : JumpStart); (11.5520845833333 : 171.875 : JumpEnd); (11.6666666666667 : 171.875 : JumpStart); (11.8333333333333 : 171.875 : JumpEnd); (11.875 : 171.875); (11.875 : 117.666558620393); (12.0015374615385 : 117.540021158854)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_PatientBillStatementDetail" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="477ad571-afa2-4145-a4be-8e3e8f98ce6e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 172.750388115385); (11.3854179166667 : 172.750388115385 : JumpStart); (11.5520845833333 : 172.750388115385 : JumpEnd); (16 : 172.750388115385); (16 : 130.818911132813)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_PatientComplain" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="bb05db1a-4141-4514-9bee-5dcd1561e137" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 172.032306692308); (8.28230669230769 : 172); (11.3854179166667 : 172 : JumpStart); (11.5520845833333 : 172 : JumpEnd); (11.75 : 172); (11.75 : 125.676242865184); (11.8160744349011 : 125.610168430283 : JumpStart); (11.9339255650989 : 125.492317300085 : JumpEnd); (12.0015374615385 : 125.424705403646)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_PatientInWait" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="7a19800a-9458-4bac-960c-323d7174197b" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.17 : 172); (8.625 : 171.545); (8.625 : 119.058503417969); (9 : 119.058503417969)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_PatientServiceCharge" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="d579c2d3-3b0d-478b-aa76-9d3d6a3d3a4c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 172.069229769231); (8.19422976923076 : 172.125); (11.3854179166667 : 172.125 : JumpStart); (11.5520845833333 : 172.125 : JumpEnd); (13.8229166666667 : 172.125 : JumpStart); (13.9895833333333 : 172.125 : JumpEnd); (14.6875 : 172.125); (14.6875 : 121.200250026643); (14.6910744349011 : 121.196675591741 : JumpStart); (14.8089255650989 : 121.078824461544 : JumpEnd); (14.8160744349011 : 121.071675591741 : JumpStart); (14.9339255650989 : 120.953824461544 : JumpEnd); (15.0015374615385 : 120.886212565104)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_PatientVaccination" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="95dc380e-c285-41fd-8ac4-0b5d255d72ef" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.1328144375 : 80.2128727213542); (4.1328144375 : 83.375); (5.9375 : 83.375); (5.9375 : 174.90461344401); (6.25 : 174.90461344401)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_PatientVisitRecord" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(12.5 : 53.6074039713542); (12.2464255650989 : 53.8609784062553 : JumpStart); (12.1285744349011 : 53.978829536453 : JumpEnd); (12.125 : 53.9824039713542); (11.875 : 53.9824039713542); (11.875 : 80.2484625384615); (12.2515374615385 : 80.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Drug/Drug_Prescription" />
+      <nodes>
+        <classShapeMoniker Id="afb128a5-dfa6-4f52-93b9-36f4627bab78" />
+        <classShapeMoniker Id="611e4de6-4e87-4d10-ad1b-f6123f736c11" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.32422240625 : 80.2128727213542); (5.32422240625 : 82.75); (5.79166666666667 : 82.75 : JumpStart); (5.95833333333333 : 82.75 : JumpEnd); (6.04166666666667 : 82.75 : JumpStart); (6.20833333333333 : 82.75 : JumpEnd); (8.75 : 82.75); (8.75 : 84.1266097005208); (8.79166666666667 : 84.1266097005208 : JumpStart); (8.95833333333333 : 84.1266097005208 : JumpEnd); (9.01041666666667 : 84.1266097005208 : JumpStart); (9.17708333333333 : 84.1266097005208 : JumpEnd); (10.1666666666667 : 84.1266097005208 : JumpStart); (10.3333333333333 : 84.1266097005208 : JumpEnd); (11.2604154166667 : 84.1266097005208 : JumpStart); (11.6458333333333 : 84.1266097005208 : JumpEnd); (11.875 : 84.1266097005208); (11.875 : 83.1450105794271); (12.25 : 83.1450105794271)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_Prescription" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="611e4de6-4e87-4d10-ad1b-f6123f736c11" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(14.5 : 52.09375); (18.25 : 52.09375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Drug/Drug_Requisition" />
+      <nodes>
+        <classShapeMoniker Id="afb128a5-dfa6-4f52-93b9-36f4627bab78" />
+        <classShapeMoniker Id="bc389f4a-79cd-4727-b46f-47d15374d382" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 74.2027498372396); (3.5 : 74.2027498372396)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/SchemePriceCategory/SchemePriceCategory_Patient" />
+      <nodes>
+        <classShapeMoniker Id="58b43785-7300-4c3c-9625-030345c8adf7" />
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 118.404251708984); (9 : 118.404251708984)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/ServiceChargeList/ServiceChargeList_PatientServiceCharge" />
+      <nodes>
+        <classShapeMoniker Id="9b9c1238-cabf-43fd-90a8-985c3d4e1019" />
+        <classShapeMoniker Id="d579c2d3-3b0d-478b-aa76-9d3d6a3d3a4c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.2968785 : 68.25); (5.2968785 : 61.9815991210938); (6.25 : 61.9815991210938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_SettingTbl" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="3412b080-74c1-4991-b27e-9a5a44ceedac" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.5 : 55.7940991210938); (11.7291666666667 : 55.7940991210938 : JumpStart); (11.9583333333333 : 55.7940991210938 : JumpEnd); (12.0416666666667 : 55.7940991210938 : JumpStart); (12.2083333333333 : 55.7940991210938 : JumpEnd); (12.25 : 55.7940991210938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_WorkHour" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="6398153e-f30b-497e-b390-0f8e93b87f0d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.40625 : 59.2708154296875); (11.40625 : 63.3906225); (11.7291666666667 : 63.3906225 : JumpStart); (12.2083333333333 : 63.3906225 : JumpEnd); (12.25 : 63.3906225)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_AnteNatalTbl" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="f11eace1-f21b-429b-9ab9-3a65ddec964f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.4676923076923 : 59.2708154296875); (11.7535744349011 : 59.5566975568963 : JumpStart); (11.9964255650989 : 59.7995486870941 : JumpEnd); (12.0625 : 59.8656231219952); (12.0625 : 72.4375); (12.0208333333333 : 72.4375 : JumpStart); (11.7291666666667 : 72.4375 : JumpEnd); (11.6890374615385 : 72.4375); (11.6214255650989 : 72.5051118964396 : JumpStart); (11.2848231849011 : 72.8417142766373 : JumpEnd); (11.25 : 72.8765374615385)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_BookAppointment" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="f555edd9-06d1-402a-9af7-3aad669d508f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.4375025 : 59.2708154296875); (11.4375025 : 68.2505743701172); (11.4791666666667 : 68.2505743701172 : JumpStart); (11.6458333333333 : 68.2505743701172 : JumpEnd); (11.7291666666667 : 68.2505743701172 : JumpStart); (12.2083333333333 : 68.2505743701172 : JumpEnd); (13.1666666666667 : 68.2505743701172 : JumpStart); (13.3333333333333 : 68.2505743701172 : JumpEnd); (14.3229166666667 : 68.2505743701172 : JumpStart); (14.4895833333333 : 68.2505743701172 : JumpEnd); (14.9791641666667 : 68.2505743701172 : JumpStart); (15.1458308333333 : 68.2505743701172 : JumpEnd); (15.25 : 68.2505743701172)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_ChildDeliveryTbl" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="d3190caa-17cd-4351-b88a-8920e447d29e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.3749975 : 59.2708154296875); (11.3749975 : 129.464360410156); (11.3854179166667 : 129.464360410156 : JumpStart); (11.9583333333333 : 129.464360410156 : JumpEnd); (12 : 129.464360410156)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_FluidIntakeChart" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="a24c846c-5bb1-4fd2-98f0-1aac1a790d28" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.5 : 57.1065991210938); (11.7291666666667 : 57.1065991210938 : JumpStart); (11.9583333333333 : 57.1065991210938 : JumpEnd); (12.0416666666667 : 57.1065991210938 : JumpStart); (12.2708333333333 : 57.1065991210938 : JumpEnd); (14.7916666666667 : 57.1065991210938 : JumpStart); (14.9583333333333 : 57.1065991210938 : JumpEnd); (17.3229166666667 : 57.1065991210938 : JumpStart); (17.4895833333333 : 57.1065991210938 : JumpEnd); (18 : 57.1065991210938); (18 : 95.125); (18.3229141666667 : 95.125 : JumpStart); (18.4895808333333 : 95.125 : JumpEnd); (18.7916666666667 : 95.125 : JumpStart); (18.9583333333333 : 95.125 : JumpEnd); (20.125 : 95.125); (20.125 : 99.125); (19.9895833333333 : 99.125 : JumpStart); (19.8229166666667 : 99.125 : JumpEnd); (17.7083333333333 : 99.125 : JumpStart); (17.5416666666667 : 99.125 : JumpEnd); (17.5 : 99.125); (17.5 : 119.125); (17.5416666666667 : 119.125 : JumpStart); (17.8333333333333 : 119.125 : JumpEnd); (18.468748 : 119.125); (18.468748 : 119.75)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_LabTestRequest" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="de69502e-5983-4e10-b1a8-e28704fad53d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.34374875 : 59.2708154296875); (11.34374875 : 127.058503417969); (11 : 127.058503417969)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_NurseTreatment" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="3b3f38dc-e05f-4184-828c-73da480dde0c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.46875125 : 59.2708154296875); (11.46875125 : 174.943106282552); (11 : 174.943106282552)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_PatientAdmission" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="1af7fbd1-7955-422c-92f8-f561631a799f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(9.5 : 59.2708154296875); (9.125 : 59.6458154296875); (8.625 : 59.6458154296875); (8.625 : 72.7515374615385); (8.49642806509888 : 72.8801093964396 : JumpStart); (8.34732443490112 : 73.0292130266373 : JumpEnd); (8.25 : 73.1265374615385)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_PatientClearance" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="98383af6-c736-424b-9af1-a8aea803ba16" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.42187625 : 59.2708154296875); (11.42187625 : 129.842154134115); (11.4791666666667 : 129.842154134115 : JumpStart); (11.9583333333333 : 129.842154134115 : JumpEnd); (13.8229166666667 : 129.842154134115 : JumpStart); (13.9895833333333 : 129.842154134115 : JumpEnd); (14.5416666666667 : 129.842154134115 : JumpStart); (14.7708333333333 : 129.842154134115 : JumpEnd); (15 : 129.842154134115)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_PatientComplain" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="bb05db1a-4141-4514-9bee-5dcd1561e137" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.5 : 57.3658020605469); (11.7291666666667 : 57.3658020605469 : JumpStart); (11.9583333333333 : 57.3658020605469 : JumpEnd); (12.0416666666667 : 57.3658020605469 : JumpStart); (12.2708333333333 : 57.3658020605469 : JumpEnd); (14.7916666666667 : 57.3658020605469 : JumpStart); (14.9583333333333 : 57.3658020605469 : JumpEnd); (15.0624975 : 57.3658020605469); (15.0624975 : 117)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_PatientVaccination" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="95dc380e-c285-41fd-8ac4-0b5d255d72ef" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.39062375 : 59.2708154296875); (11.39062375 : 84.8958154296875); (11.4791666666667 : 84.8958154296875 : JumpStart); (11.6458333333333 : 84.8958154296875 : JumpEnd); (11.7291666666667 : 84.8958154296875 : JumpStart); (11.8958333333333 : 84.8958154296875 : JumpEnd); (12.25 : 84.8958154296875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_Prescription" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="611e4de6-4e87-4d10-ad1b-f6123f736c11" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.5 : 56.8473961816406); (11.7291666666667 : 56.8473961816406 : JumpStart); (11.9583333333333 : 56.8473961816406 : JumpEnd); (12.0416666666667 : 56.8473961816406 : JumpStart); (12.2708333333333 : 56.8473961816406 : JumpEnd); (14.7916666666667 : 56.8473961816406 : JumpStart); (14.9583333333333 : 56.8473961816406 : JumpEnd); (17.3229166666667 : 56.8473961816406 : JumpStart); (17.4895833333333 : 56.8473961816406 : JumpEnd); (18 : 56.8473961816406); (18 : 56.125); (19.25 : 56.125); (19.25 : 55.1458154296875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_Requisition" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="bc389f4a-79cd-4727-b46f-47d15374d382" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(10.5 : 55); (10.5 : 53.4631982421875); (11.7291666666667 : 53.4631982421875 : JumpStart); (11.8958333333333 : 53.4631982421875 : JumpEnd); (12 : 53.4631982421875); (12 : 48.5489005533854); (12.25 : 48.5489005533854)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_ResetPass" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="c7046bef-833c-489c-ac60-ae5f23b5ee7a" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.75 : 56.0969962565104); (9.5 : 56.0969962565104)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Role/Role_Staff" />
+      <nodes>
+        <classShapeMoniker Id="c9d7a722-63fc-4856-8029-6e117465ae9b" />
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.75 : 58.1931469726563); (9.5 : 58.1931469726563)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/StaffCategory/StaffCategory_Staff" />
+      <nodes>
+        <classShapeMoniker Id="ce0cdc8d-8f2e-4ee7-9d72-13f7642934d3" />
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(14.5 : 60.4815584309896); (14.7916666666667 : 60.4815584309896 : JumpStart); (14.9583333333333 : 60.4815584309896 : JumpEnd); (14.9791641666667 : 60.4815584309896 : JumpStart); (15.1458308333333 : 60.4815584309896 : JumpEnd); (17.6666666666667 : 60.4815584309896 : JumpStart); (17.8333333333333 : 60.4815584309896 : JumpEnd); (17.9166666666667 : 60.4815584309896 : JumpStart); (18.0833333333333 : 60.4815584309896 : JumpEnd); (18.25 : 60.4815584309896)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Item/Item_StockItem" />
+      <nodes>
+        <classShapeMoniker Id="0eddaed1-b4d0-4798-8c37-2a891ae1d9a6" />
+        <classShapeMoniker Id="b4235e29-62b9-4e00-b82e-cb3ba7c537e9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.5 : 57.5266510302734); (11.7291666666667 : 57.5266510302734 : JumpStart); (11.9583333333333 : 57.5266510302734 : JumpEnd); (12.0416666666667 : 57.5266510302734 : JumpStart); (12.2708333333333 : 57.5266510302734 : JumpEnd); (14.7916666666667 : 57.5266510302734 : JumpStart); (14.9583333333333 : 57.5266510302734 : JumpEnd); (14.9791641666667 : 57.5266510302734 : JumpStart); (15.1458308333333 : 57.5266510302734 : JumpEnd); (17.3229166666667 : 57.5266510302734 : JumpStart); (17.4895833333333 : 57.5266510302734 : JumpEnd); (17.6666666666667 : 57.5266510302734 : JumpStart); (17.8333333333333 : 57.5266510302734 : JumpEnd); (17.9166666666667 : 57.5266510302734 : JumpStart); (18.0833333333333 : 57.5266510302734 : JumpEnd); (18.25 : 57.5266510302734)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_StockItem" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="b4235e29-62b9-4e00-b82e-cb3ba7c537e9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(13.5 : 60.125); (13.5 : 58.6065991210938); (14.7916666666667 : 58.6065991210938 : JumpStart); (14.9583333333333 : 58.6065991210938 : JumpEnd); (14.9791641666667 : 58.6065991210938 : JumpStart); (15.1458308333333 : 58.6065991210938 : JumpEnd); (15.25 : 58.6065991210938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Item/Item_StockOnHand" />
+      <nodes>
+        <classShapeMoniker Id="0eddaed1-b4d0-4798-8c37-2a891ae1d9a6" />
+        <classShapeMoniker Id="1a112451-16ec-46ce-9e7c-0568f7b9de86" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.5 : 58.0532995605469); (11.7291666666667 : 58.0532995605469 : JumpStart); (11.9583333333333 : 58.0532995605469 : JumpEnd); (12.0416666666667 : 58.0532995605469 : JumpStart); (12.2708333333333 : 58.0532995605469 : JumpEnd); (14.7916666666667 : 58.0532995605469 : JumpStart); (14.9583333333333 : 58.0532995605469 : JumpEnd); (14.9791641666667 : 58.0532995605469 : JumpStart); (15.1458308333333 : 58.0532995605469 : JumpEnd); (15.25 : 58.0532995605469)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_StockOnHand" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="1a112451-16ec-46ce-9e7c-0568f7b9de86" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(17.40625 : 55.9151025390625); (17.40625 : 60.0348758365885); (17.6666666666667 : 60.0348758365885 : JumpStart); (17.8333333333333 : 60.0348758365885 : JumpEnd); (17.9166666666667 : 60.0348758365885 : JumpStart); (18.0833333333333 : 60.0348758365885 : JumpEnd); (18.25 : 60.0348758365885)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Supplier/Supplier_StockItem" />
+      <nodes>
+        <classShapeMoniker Id="b9c188e7-2a34-4de9-821e-6939a9c92a7f" />
+        <classShapeMoniker Id="b4235e29-62b9-4e00-b82e-cb3ba7c537e9" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11 : 174.221553141276); (11.3854179166667 : 174.221553141276 : JumpStart); (11.5520845833333 : 174.221553141276 : JumpEnd); (11.75 : 174.221553141276)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientAdmission/PatientAdmission_tblAdmissionTreatment" />
+      <nodes>
+        <classShapeMoniker Id="1af7fbd1-7955-422c-92f8-f561631a799f" />
+        <classShapeMoniker Id="bdb408d6-1a13-438b-a970-295b9230cd13" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.84765921875 : 80.2128727213542); (4.84765921875 : 82.3574039713542); (5.00260747916667 : 82.3574039713542 : JumpStart); (5.16927414583333 : 82.3574039713542 : JumpEnd); (5.24088907291667 : 82.3574039713542 : JumpStart); (5.40755573958333 : 82.3574039713542 : JumpEnd); (5.79166666666667 : 82.3574039713542 : JumpStart); (5.95833333333333 : 82.3574039713542 : JumpEnd); (6.04166666666667 : 82.3574039713542 : JumpStart); (6.20833333333333 : 82.3574039713542 : JumpEnd); (8.625 : 82.3574039713542); (8.625 : 82.1258048502604); (8.79166666666667 : 82.1258048502604 : JumpStart); (9.17708333333333 : 82.1258048502604 : JumpEnd); (9.25 : 82.1258048502604)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_tblOperationInPutOutPut" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="185e42f8-cc09-4a9a-8418-5ecf9e06a10b" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 78.5721885491537); (6.04166666666667 : 78.5721885491537 : JumpStart); (6.20833333333333 : 78.5721885491537 : JumpEnd); (8.79166666666667 : 78.5721885491537 : JumpStart); (9.17708333333333 : 78.5721885491537 : JumpEnd); (9.25 : 78.5721885491537)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_tblOperationNote" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="ba6407e2-024e-4d07-a2f2-7aa8d1397e14" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.5 : 59.1738913527644); (11.7535744349011 : 59.4274657876655 : JumpStart); (11.9339255650989 : 59.6078169178633 : JumpEnd); (11.9375 : 59.6113913527644); (11.9375 : 78.1835034179688); (12.25 : 78.1835034179688)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_tblPatientDepositBalance" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="d2a99d87-be22-414e-ae72-6e5e1a1fd864" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.765626 : 68.25); (4.765626 : 67.75); (5.21354516666667 : 67.75 : JumpStart); (5.38021183333333 : 67.75 : JumpEnd); (5.625 : 67.75); (5.625 : 78.2708968098958); (6.04166666666667 : 78.2708968098958 : JumpStart); (6.20833333333333 : 78.2708968098958 : JumpEnd); (8.75 : 78.2708968098958); (8.75 : 76.625); (8.85416666666667 : 76.625 : JumpStart); (9.17708333333333 : 76.625 : JumpEnd); (11.2604154166667 : 76.625 : JumpStart); (11.6458333333333 : 76.625 : JumpEnd); (11.75 : 76.625); (11.75 : 77.3729997089844); (11.7916666666667 : 77.3729997089844 : JumpStart); (12.0208333333333 : 77.3729997089844 : JumpEnd); (12.25 : 77.3729997089844)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_tblPatientDepositBalance" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="d2a99d87-be22-414e-ae72-6e5e1a1fd864" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(16.531252 : 122.25); (16.531252 : 121.136212565104); (17.0729166666667 : 121.136212565104 : JumpStart); (17.2395833333333 : 121.136212565104 : JumpEnd); (17.625 : 121.136212565104); (17.625 : 96.9335034179688); (17.75 : 96.9335034179688)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/BillingPayment/BillingPayment_tblPatientDepositUsed" />
+      <nodes>
+        <classShapeMoniker Id="b2958bfd-d4ae-4a5d-a4e5-5d7e84aead3e" />
+        <classShapeMoniker Id="5244ac06-2994-4244-a1ca-6abd78a42238" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 72.2676530533854); (5.54166666666667 : 72.2676530533854 : JumpStart); (5.70833333333333 : 72.2676530533854 : JumpEnd); (5.91666666666667 : 72.2676530533854 : JumpStart); (6.20833333333333 : 72.2676530533854 : JumpEnd); (8.32291666666667 : 72.2676530533854 : JumpStart); (8.52083583333333 : 72.2676530533854 : JumpEnd); (8.54166666666667 : 72.2676530533854 : JumpStart); (8.70833333333333 : 72.2676530533854 : JumpEnd); (8.79166666666667 : 72.2676530533854 : JumpStart); (9.02083333333333 : 72.2676530533854 : JumpEnd); (11.2604154166667 : 72.2676530533854 : JumpStart); (11.6458333333333 : 72.2676530533854 : JumpEnd); (11.7291666666667 : 72.2676530533854 : JumpStart); (12.1458333333333 : 72.2676530533854 : JumpEnd); (12.6826775320513 : 72.2676530533854 : JumpStart); (12.8493441987179 : 72.2676530533854 : JumpEnd); (13.1986873974359 : 72.2676530533854 : JumpStart); (13.3653540641026 : 72.2676530533854 : JumpEnd); (14.3229166666667 : 72.2676530533854 : JumpStart); (14.4895833333333 : 72.2676530533854 : JumpEnd); (14.9166666666667 : 72.2676530533854 : JumpStart); (15.1458308333333 : 72.2676530533854 : JumpEnd); (17.9166666666667 : 72.2676530533854 : JumpStart); (18.0833333333333 : 72.2676530533854 : JumpEnd); (18.875 : 72.2676530533854); (18.875 : 95.375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_tblPatientDepositUsed" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="5244ac06-2994-4244-a1ca-6abd78a42238" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(14.25 : 78.1835034179688); (14.6666666666667 : 78.1835034179688 : JumpStart); (14.9583333333333 : 78.1835034179688 : JumpEnd); (14.9791641666667 : 78.1835034179688 : JumpStart); (15.1770833333333 : 78.1835034179688 : JumpEnd); (17.9166666666667 : 78.1835034179688 : JumpStart); (18.0833333333333 : 78.1835034179688 : JumpEnd); (18.4062475 : 78.1835034179688); (18.4062475 : 95.375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/tblPatientDepositBalance/tblPatientDepositBalance_tblPatientDepositUsed" />
+      <nodes>
+        <classShapeMoniker Id="d2a99d87-be22-414e-ae72-6e5e1a1fd864" />
+        <classShapeMoniker Id="5244ac06-2994-4244-a1ca-6abd78a42238" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 92.2027498372396); (9.01041666666667 : 92.2027498372396 : JumpStart); (9.17708333333333 : 92.2027498372396 : JumpEnd); (10.25 : 92.2027498372396); (10.25 : 83.8766097005208)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/tblProcedure/tblProcedure_tblOperationInPutOutPut" />
+      <nodes>
+        <classShapeMoniker Id="8152ce4b-b479-40e7-963b-0727df5e3186" />
+        <classShapeMoniker Id="185e42f8-cc09-4a9a-8418-5ecf9e06a10b" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.5 : 91.1265374615385); (8.875 : 90.7515374615385); (8.875 : 77.8225659770508); (9.01041666666667 : 77.8225659770508 : JumpStart); (9.17708333333333 : 77.8225659770508 : JumpEnd); (9.25 : 77.8225659770508)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/tblProcedure/tblProcedure_tblOperationNote" />
+      <nodes>
+        <classShapeMoniker Id="8152ce4b-b479-40e7-963b-0727df5e3186" />
+        <classShapeMoniker Id="ba6407e2-024e-4d07-a2f2-7aa8d1397e14" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 74.9062772623698); (5.54166666666667 : 74.9062772623698 : JumpStart); (5.83333333333333 : 74.9062772623698 : JumpEnd); (6.0625 : 74.9062772623698); (6.0625 : 76.1795068359375); (8.48852105904447 : 76.1795068359375 : JumpStart); (8.65518772571114 : 76.1795068359375 : JumpEnd); (8.85416666666667 : 76.1795068359375 : JumpStart); (9.17708333333333 : 76.1795068359375 : JumpEnd); (11.2604154166667 : 76.1795068359375 : JumpStart); (11.6458333333333 : 76.1795068359375 : JumpEnd); (11.7291666666667 : 76.1795068359375 : JumpStart); (12.0208333333333 : 76.1795068359375 : JumpEnd); (14.625 : 76.1795068359375); (14.625 : 76.5689111328125); (14.6666666666667 : 76.5689111328125 : JumpStart); (14.9583333333333 : 76.5689111328125 : JumpEnd); (14.9791641666667 : 76.5689111328125 : JumpStart); (15.1770833333333 : 76.5689111328125 : JumpEnd); (17.9166666666667 : 76.5689111328125 : JumpStart); (18.0833333333333 : 76.5689111328125 : JumpEnd); (18.7916666666667 : 76.5689111328125 : JumpStart); (18.9583333333333 : 76.5689111328125 : JumpEnd); (20.5 : 76.5689111328125); (20.5 : 123.125); (21.1354146666667 : 123.125 : JumpStart); (21.3020813333333 : 123.125 : JumpEnd); (21.75 : 123.125); (21.75 : 123.5)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_Treatment" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="9a4c3562-c8a6-414b-b799-026e41746826" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(17 : 128.971955566406); (18.9166666666667 : 128.971955566406 : JumpStart); (19.0833333333333 : 128.971955566406 : JumpEnd); (21.1354141666667 : 128.971955566406 : JumpStart); (21.3020808333333 : 128.971955566406 : JumpEnd); (21.75 : 128.971955566406); (21.75 : 126.617006835938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientComplain/PatientComplain_Treatment" />
+      <nodes>
+        <classShapeMoniker Id="bb05db1a-4141-4514-9bee-5dcd1561e137" />
+        <classShapeMoniker Id="9a4c3562-c8a6-414b-b799-026e41746826" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 177.132588645833); (18.9166666666667 : 177.132588645833 : JumpStart); (19.0833333333333 : 177.132588645833 : JumpEnd); (21.2187475 : 177.132588645833); (21.2187475 : 126.617006835938)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_Treatment" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="9a4c3562-c8a6-414b-b799-026e41746826" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.5 : 57.2362005908203); (11.7291666666667 : 57.2362005908203 : JumpStart); (11.9583333333333 : 57.2362005908203 : JumpEnd); (12.0416666666667 : 57.2362005908203 : JumpStart); (12.2708333333333 : 57.2362005908203 : JumpEnd); (14.7916666666667 : 57.2362005908203 : JumpStart); (14.9583333333333 : 57.2362005908203 : JumpEnd); (17.3229166666667 : 57.2362005908203 : JumpStart); (17.4895833333333 : 57.2362005908203 : JumpEnd); (17.75 : 57.2362005908203); (17.75 : 61.0881168619792); (17.9166666666667 : 61.0881168619792 : JumpStart); (18.0833333333333 : 61.0881168619792 : JumpEnd); (20.625 : 61.0881168619792); (20.625 : 122.875); (21.218748 : 122.875); (21.218748 : 123.5)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_Treatment" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="9a4c3562-c8a6-414b-b799-026e41746826" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.37109603125 : 80.2128727213542); (4.37109603125 : 83.125); (4.52604429166667 : 83.125 : JumpStart); (4.69271095833333 : 83.125 : JumpEnd); (5.79166666666667 : 83.125 : JumpStart); (5.95833333333333 : 83.125 : JumpEnd); (5.97916666666667 : 83.125 : JumpStart); (6.14583333333333 : 83.125 : JumpEnd); (6.1875 : 83.125); (6.1875 : 131.943106282552); (8.54166666666667 : 131.943106282552 : JumpStart); (8.86458333333333 : 131.943106282552 : JumpEnd); (9 : 131.943106282552)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Patient/Patient_VSObservationChart" />
+      <nodes>
+        <classShapeMoniker Id="30ffca0e-6cea-416c-bec9-621d4f051b8b" />
+        <classShapeMoniker Id="d82b829f-7854-40ba-bf3d-b5249afba4bd" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.25 : 172.007691307692); (8.84375 : 171.413941307692); (8.84375 : 132.945911423828); (9 : 132.945911423828)]" fixedFrom="NotFixed" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/PatientVisitRecord/PatientVisitRecord_VSObservationChart" />
+      <nodes>
+        <classShapeMoniker Id="1ea18ce8-f8b0-47fa-9f12-e28020aaae0d" />
+        <classShapeMoniker Id="d82b829f-7854-40ba-bf3d-b5249afba4bd" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(10.421874375 : 59.2708154296875); (10.421874375 : 64.125); (11.2604154166667 : 64.125 : JumpStart); (11.5520845833333 : 64.125 : JumpEnd); (11.5625 : 64.125); (11.5625 : 131.943106282552); (11.5520845833333 : 131.943106282552 : JumpStart); (11.3854179166667 : 131.943106282552 : JumpEnd); (11.2395833333333 : 131.943106282552 : JumpStart); (11.0729166666667 : 131.943106282552 : JumpEnd); (11 : 131.943106282552)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/Staff/Staff_VSObservationChart" />
+      <nodes>
+        <classShapeMoniker Id="e9728ff8-8663-4427-9c00-f09b011032a3" />
+        <classShapeMoniker Id="d82b829f-7854-40ba-bf3d-b5249afba4bd" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.5 : 49.4146996139323); (11.7291666666667 : 49.4146996139323 : JumpStart); (11.8958333333333 : 49.4146996139323 : JumpEnd); (11.9166666666667 : 49.4146996139323 : JumpStart); (12.0833333333333 : 49.4146996139323 : JumpEnd); (12.125 : 49.4146996139323); (12.125 : 72); (12.7660108653846 : 72); (12.7660108653846 : 72.625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/wardroom/wardroom_admission_form" />
+      <nodes>
+        <classShapeMoniker Id="a68389fa-ac13-443c-9051-117be8a5e7c5" />
+        <classShapeMoniker Id="c26581d7-67bb-4619-8793-839552232c56" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.5 : 49.8788516442057); (11.7291666666667 : 49.8788516442057 : JumpStart); (11.8958333333333 : 49.8788516442057 : JumpEnd); (11.9166666666667 : 49.8788516442057 : JumpStart); (12.0833333333333 : 49.8788516442057 : JumpEnd); (12.1875 : 49.8788516442057); (12.1875 : 68); (13.25 : 68); (13.25 : 68.625)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/wardroom/wardroom_discharge_form" />
+      <nodes>
+        <classShapeMoniker Id="a68389fa-ac13-443c-9051-117be8a5e7c5" />
+        <classShapeMoniker Id="6370ddd5-6c5f-4f3b-8ba4-8a734b30f268" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.5 : 48.9505475836588); (11.8125 : 48.9505475836588); (11.8125 : 121.875); (12.468748 : 121.875); (12.468748 : 122.5)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/wardroom/wardroom_PatientInWait" />
+      <nodes>
+        <classShapeMoniker Id="a68389fa-ac13-443c-9051-117be8a5e7c5" />
+        <classShapeMoniker Id="7a19800a-9458-4bac-960c-323d7174197b" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(8.75 : 49.2027498372396); (9.5 : 49.2027498372396)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/BCMSDataClassesDataContext/wardcategory/wardcategory_wardroom" />
+      <nodes>
+        <classShapeMoniker Id="978d37f7-2583-46b0-b4f4-4b28b84bcf4b" />
+        <classShapeMoniker Id="a68389fa-ac13-443c-9051-117be8a5e7c5" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

@@ -1,0 +1,178 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public partial class includeadm_PatientMedicalReport : System.Web.UI.UserControl
+{
+    BCMSDataClassesDataContext db = new BCMSDataClassesDataContext();
+    private string EmployeeNumber, sname, RoleDesc, RoleId;
+    private string id;
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            var n = from a in db.Patients
+                    select new
+                    {
+                        Name = a.FirstName + " " + a.LastName,
+                        a.PatientId
+                    };
+            if (n.Count() > 0)
+            {
+                ddlPN.DataSource = n;
+                ddlPN.DataValueField = "PatientId";
+                ddlPN.DataTextField = "Name";
+                ddlPN.DataBind();
+            }
+
+            var d = from c in db.Staffs
+                    
+                    select new
+                    {
+                        Name = c.FirstName+" "+c.LastName,
+                        c.StaffID
+                    };
+            if (d.Count() > 0)
+            {
+                ddlDN.DataSource = d;
+                ddlDN.DataValueField = "StaffID";
+                ddlDN.DataTextField = "Name";
+                ddlDN.DataBind();
+
+                getData();
+            }
+        }
+    }
+    protected void getData()
+    {
+        if (this.Page.Request["id"] != null)
+        {
+            id = this.Page.Request["id"];
+
+            var o = (from a in db.PatientMedicalReports
+                     where a.PatientMedicalReportID.ToString() == id
+                     select a).SingleOrDefault();
+            txtCT.Text = o.ComplaintOrTreatment;
+            txtDR.Text = o.DoctorRemark;
+            ddlDN.SelectedValue = Convert.ToString(o.DoctorID);
+            ddlPN.SelectedValue = Convert.ToString(o.PatientID);
+
+            SubmitButton.Text = "Edit";
+            txtCT.ReadOnly = true;
+            txtDR.ReadOnly = true;
+            ddlDN.Enabled = false;
+            ddlPN.Enabled = false;
+        }
+    }
+    protected void SubmitButton_Click(object sender, EventArgs e)
+    {
+        if (SubmitButton.Text == "Submit")
+        {
+            HttpCookie CookieValue = Request.Cookies["UserInfo"];
+            if (CookieValue != null)
+            {
+                EmployeeNumber = CookieValue.Values["EmployeeNumber"];
+                sname = CookieValue.Values["sname"];
+                RoleDesc = CookieValue.Values["Rolename"];
+                RoleId = CookieValue.Values["RoleId"];
+
+                PatientMedicalReport pmr = new PatientMedicalReport();
+                pmr.ComplaintOrTreatment = txtCT.Text;
+                pmr.DoctorRemark = txtDR.Text;
+                pmr.DoctorID = Convert.ToInt32(ddlDN);
+                pmr.PatientID = Convert.ToInt32(ddlPN);
+                pmr.Date = DateTime.Now.ToString("yyyy-MM-dd");
+
+                db.PatientMedicalReports.InsertOnSubmit(pmr);
+                db.SubmitChanges();
+
+                ////go and update audit trail 
+                //UserAuditClass u = new UserAuditClass();
+                //string fieldname, oldvalue, newvalue;
+                //fieldname = oldvalue = newvalue = "";
+                ////name & concatinate all the fields here
+                //fieldname = "ComplainId, PatientId, StaffId, TreatmentId, PatientVisitRecordId, ComplainDesc, ComplainDate, DiagnosisNote, TreatmentPlan";
+                //newvalue = nt.ComplainId.ToString() + ", " + nt.PatientId.ToString() + ", " + nt.StaffId.ToString() + ", " + nt.TreatmentId.ToString() + ", " + nt.PatientVisitRecordId.ToString() + ", " + nt.ComplainsDesc + ", " + nt.ComplainDate + ", " + nt.DiagnosisNote + ", " + nt.TreatmentPlan;
+                //u.insertAtrail("PatientComplain", "Insertion", EmployeeNumber, fieldname, " ", newvalue);
+                ////audit trail ends here
+
+                MessageLabel.Text = "Record is saved.";
+                string Message = MessageLabel.Text;
+                Response.Write("<script language='javascript'>window.alert('" + Message + "');window.location='PatientMedicalReportView.aspx';</script>");
+            }
+            
+        }
+        else if (SubmitButton.Text == "Edit")
+        {
+            SubmitButton.Text = "Save";
+            txtCT.ReadOnly = false;
+            txtDR.ReadOnly = false;
+            ddlDN.Enabled = true;
+            ddlPN.Enabled = true;
+
+        }
+        else if (SubmitButton.Text == "Save")
+        {
+
+            if (this.Page.Request["id"] != null)
+            {
+                HttpCookie CookieValue = Request.Cookies["UserInfo"];
+                if (CookieValue != null)
+                {
+                    EmployeeNumber = CookieValue.Values["EmployeeNumber"];
+                    sname = CookieValue.Values["sname"];
+                    RoleDesc = CookieValue.Values["Rolename"];
+                    RoleId = CookieValue.Values["RoleId"];
+
+                    id = (string)this.Page.Request["id"];
+                    var pmr = (from a in db.PatientMedicalReports
+                               where a.PatientMedicalReportID.ToString() == id
+                               select a).SingleOrDefault();
+
+                    pmr.ComplaintOrTreatment = txtCT.Text;
+                    pmr.DoctorRemark = txtDR.Text;
+                    pmr.DoctorID = Convert.ToInt32(ddlDN);
+                    pmr.PatientID = Convert.ToInt32(ddlPN);
+                    pmr.Date = DateTime.Now.ToString("yyyy-MM-dd");
+
+                    db.SubmitChanges();
+
+                    //var au = (from a in db.PatientComplains
+                    //          where a.ComplainId.ToString() == id
+                    //          select a).SingleOrDefault();
+
+                    //string ComplainId = au.ComplainId.ToString();
+                    //string PatientId = au.PatientId.ToString();
+                    //string StaffId = au.StaffId.ToString();
+                    //string TreatmentId = au.TreatmentId.ToString();
+                    //string PatientVisitRecordId = au.PatientVisitRecordId.ToString();
+                    //string ComplainDesc = au.ComplainsDesc;
+                    //string ComplainDate = au.ComplainDate;
+                    //string DiagnosisNote = au.DiagnosisNote;
+                    //string TreatmentPlan = au.TreatmentPlan;
+
+                    ////go and update audit trail 
+                    //UserAuditClass u = new UserAuditClass();
+                    //string fieldname, oldvalue, newvalue;
+                    //fieldname = oldvalue = newvalue = "";
+                    ////name & concatinate all the fields here
+                    //fieldname = "ComplainId, PatientId, StaffId, TreatmentId, PatientVisitRecordId, ComplainDesc, ComplainDate, DiagnosisNote, TreatmentPlan";
+                    //newvalue = nt.ComplainId.ToString() + ", " + nt.PatientId.ToString() + ", " + nt.StaffId.ToString() + ", " + nt.TreatmentId.ToString() + ", " + nt.PatientVisitRecordId.ToString() + ", " + nt.ComplainsDesc + ", " + nt.ComplainDate + ", " + nt.DiagnosisNote + ", " + nt.TreatmentPlan;
+                    //oldvalue = ComplainId + ", " + PatientId + ", " + StaffId + ", " + TreatmentId + ", " + PatientVisitRecordId + ", " + ComplainDesc + ", " + ComplainDate + ", " + DiagnosisNote + ", " + TreatmentPlan;
+                    //u.insertAtrail("PatientComplain", "Update", EmployeeNumber, fieldname, oldvalue, newvalue);
+                    ////audit trail ends here
+
+                    MessageLabel.Text = "Record is saved.";
+                    string Message = MessageLabel.Text;
+                    Response.Write("<script language='javascript'>window.alert('" + Message + "');window.location='PatientMedicalReportView.aspx';</script>");
+                }
+                
+            }
+
+        }
+    }
+    
+}

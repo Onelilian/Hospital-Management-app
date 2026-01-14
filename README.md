@@ -1,0 +1,1 @@
+A hospital management system it allows staff to register patients, schedule and track appointments, maintain detailed medical records, and handle billing processes. The system improves efficiency, reduces administrative errors, and enhances patient care through centralized data management.

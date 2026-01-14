@@ -1,0 +1,101 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public partial class includeadm_PatientMedicalReportView : System.Web.UI.UserControl
+{
+    BCMSDataClassesDataContext db = new BCMSDataClassesDataContext();
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+
+        if (!IsPostBack)
+        {
+            getData();
+        }
+
+    }
+
+    void getData()
+    {
+        var s = from a in db.PatientMedicalReports
+
+                select new
+                {
+                    a.PatientMedicalReportID,
+                    a.PatientID,
+                    a.DoctorRemark,
+                    a.DoctorID,
+                    a.Date,
+                    a.ComplaintOrTreatment
+                };
+        ListView1.DataSource = s;
+        ListView1.DataBind();
+    }
+
+    protected void ListView1_ItemCommand(object sender, ListViewCommandEventArgs e)
+    {
+        switch (e.CommandName)
+        {
+            //==== This case will fire when link button placed
+            //==== inside Listview having command name "Delte" is clicked.
+
+            case ("Del"):
+                //==== Getting id of the selelected record(We have passed on link button's command argument property).
+                int id = Convert.ToInt32(e.CommandArgument);
+                //==== Call delete method and pass id as argument.
+                deleteEmployee(id);
+                Label1.Text = "Record has been removed from the database.";
+                string Message = Label1.Text;
+                Response.Write("<script language='javascript'>window.alert('" + Message + "');window.location='PatientMedicalReport.aspx';</script>");
+                break;
+
+            //==== This case will fire when link button placed
+            //==== inside ListView having command name "Edt" is clicked.
+            case ("Edt"):
+                //==== Getting id of the selelected record(We have passed on link button's command argument property).
+                id = Convert.ToInt32(e.CommandArgument);
+                Response.Redirect("PatientMedicalReportAdd.aspx?id=" + id);
+                //=== we will store id into hiddenfield so that we can use it later during update process.
+                break;
+
+
+        }
+    }
+
+    void deleteEmployee(int id)
+    {
+        try
+        {
+            var deleteWard = from details in db.PatientMedicalReports
+                             where details.PatientMedicalReportID == (id)
+                             select details;
+            foreach (var detail in deleteWard)
+            {
+                db.PatientMedicalReports.DeleteOnSubmit(detail);
+            }
+            db.SubmitChanges();
+            getData();
+        }
+        catch (Exception ex)
+        {
+            Label1.Text = ex.Message.ToString();
+        }
+    }
+    protected void SubmitButton_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    protected void ListView1_PagePropertiesChanging(object sender, PagePropertiesChangingEventArgs e)
+    {
+        //set current page startindex, max rows and rebind to false
+        DataPager2.SetPageProperties(e.StartRowIndex, e.MaximumRows, false);
+        Div1.Visible = true;
+        //rebind List View
+        getData();
+    }
+}

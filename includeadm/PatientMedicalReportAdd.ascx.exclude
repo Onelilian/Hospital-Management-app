@@ -1,0 +1,65 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="PatientMedicalReportAdd.ascx.cs" Inherits="includeadm_PatientMedicalReport" %>
+
+<div class="content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">Add Patient's Medical Report</h4>
+                </div>
+                <p style="color: #FF0000; text-align: center">
+                    <asp:Label ID="MessageLabel" runat="server" Style="color: #FF0000"></asp:Label>
+                </p>
+
+                <div class="panel-body">
+                    <div class="col-sm-12">
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                       <label>Parent's Name</label>
+                                        <asp:DropDownList ID="ddlPN" runat="server" class="form-control"></asp:DropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Doctor's Name</label>
+                                        <asp:DropDownList ID="ddlDN" runat="server" class="form-control"></asp:DropDownList>
+                                    </div>
+                                </div>
+                                </div>
+                             <div class="row">
+                                <div class="col-sm-6">
+                                     <div class="form-group">
+                                        <label>Complaint/Treatment</label>
+                                        <asp:TextBox ID="txtCT" runat="server" class="form-control"></asp:TextBox>
+                                         <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Required" ControlToValidate="txtCT" SetFocusOnError="true" EnableClientScript="true" ForeColor="Red"></asp:RequiredFieldValidator>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator2" runat="server" ForeColor="Red" ControlToValidate="txtCT" ErrorMessage="Allowed special characters are . / , & - and () only" ValidationExpression="[A-Za-z 0-9 ./,&-()]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>
+                             
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Doctor's Remark</label>
+                                        <asp:TextBox ID="txtDR" runat="server" class="form-control"> </asp:TextBox>
+                                        <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Required" ControlToValidate="txtDR" SetFocusOnError="true" EnableClientScript="true" ForeColor="Red"></asp:RequiredFieldValidator> 
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ForeColor="Red" ControlToValidate="txtDR" ErrorMessage="Allowed special characters are . and , only" ValidationExpression="[A-Za-z 0-9 .,]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>                                
+                            </div>
+                              <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="clearfix"></div>
+                                    <asp:Button ID="SubmitButton" runat="server" CausesValidation="true" OnClick="SubmitButton_Click" class="btn btn-info" Text="Submit" />
+                                    &nbsp;<asp:Button ID="CancelButton" runat="server"
+                                        OnClientClick="return confirm('Are you sure you want to cancel this record?');" Class="btn btn-warning" Text="Cancel" />
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>

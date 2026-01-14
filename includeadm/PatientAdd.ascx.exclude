@@ -1,0 +1,547 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="PatientAdd.ascx.cs" Inherits="includeadm_PatientReg" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+
+<style type="text/css">
+    .Calendar .ajax__calendar_container {
+        background-color: #DEF1F4;
+        border: solid 1px #77D5F7;
+        width: 250px;
+    }
+
+    .Calendar .ajax__calendar_body {
+        width: 200px;
+        height: 180px; /* modified */
+        position: relative;
+        background-color: #DEF1F4;
+        border: solid 1px #77D5F7;
+    }
+
+    .Calendar .ajax__calendar_day {
+        font-family: Tahoma, Calibri, sans-serif;
+        font-size: 11px;
+        text-align: center;
+        font-weight: bold;
+        text-shadow: 0px 0px 2px #D3D3D3;
+        text-align: center !important;
+        border: solid 1px #E0E0E0;
+        text-transform: uppercase;
+        margin: 1px;
+        width: 25px !important;
+        color: #004080;
+        padding-top: 3px;
+        background-color: white;
+        height: 25px; /* added */
+    }
+
+    .Calendar .ajax__calendar_year {
+        border: solid 1px #E0E0E0;
+        font-family: Tahoma, Calibri, sans-serif;
+        font-size: 10px;
+        text-align: center;
+        font-weight: bold;
+        text-shadow: 0px 0px 2px #D3D3D3;
+        text-align: center !important;
+        vertical-align: middle;
+        margin: 1px;
+        color: #004080;
+        padding-top: 3px;
+        background-color: white;
+        height: 40px; /* added */
+    }
+
+    .Calendar .ajax__calendar_month {
+        border: solid 1px #E0E0E0;
+        font-family: Tahoma, Calibri, sans-serif;
+        font-size: 10px;
+        text-align: center;
+        font-weight: bold;
+        text-shadow: 0px 0px 2px #D3D3D3;
+        text-align: center !important;
+        vertical-align: middle;
+        margin: 1px;
+        color: #004080;
+        padding-top: 3px;
+        background-color: white;
+        height: 40px; /* added */
+    }
+    
+</style>
+
+<div class="content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">Add Patient Record</h4>
+                </div>
+                <p style="color: #FF0000; text-align: center">
+                    <asp:Label ID="MessageLabel" runat="server" Style="color: #FF0000"></asp:Label>
+                </p>
+
+                <div class="panel-body">
+                    <div class="col-sm-12">
+                        <div class="panel-body">                           
+                            <div class="row">
+                                  <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Title</label>
+                                        <asp:DropDownList ID="ddlTitle" runat="server" class="form-control">
+                                            <asp:ListItem>-- Select Title --</asp:ListItem>
+                                            <asp:ListItem>Mr</asp:ListItem>
+                                            <asp:ListItem>Mrs</asp:ListItem>
+                                            <asp:ListItem>Miss</asp:ListItem>
+                                            <asp:ListItem>Master</asp:ListItem>
+                                        </asp:DropDownList>
+                                    </div>
+                                </div>   
+                                  <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>First Name </label>
+                                        <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server"
+                                            ControlToValidate="txtFName" ForeColor="Red" SetFocusOnError="true" Text="Required"></asp:RequiredFieldValidator>
+                                        <asp:TextBox ID="txtFName" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ForeColor="Red" ControlToValidate="txtFName" ErrorMessage="Allowed special characters: - and '" ValidationExpression="[A-Za-z-' ]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>      
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Other Names </label>                                       
+                                        <asp:TextBox ID="txtOtherNames" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator12" runat="server" ForeColor="Red" ControlToValidate="txtOtherNames" ErrorMessage="Allowed special characters: - and '" ValidationExpression="[A-Za-z-' ]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>                               
+                            </div>
+
+                            <div class="row">
+                                 <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Surname</label>
+                                        <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server"
+                                            ControlToValidate="txtLName" ForeColor="Red" SetFocusOnError="true" Text="Required"></asp:RequiredFieldValidator>
+                                        <asp:TextBox ID="txtLName" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator2" runat="server" ForeColor="Red" ControlToValidate="txtLName" ErrorMessage="Allowed special characters: - and '" ValidationExpression="[A-Za-z-' ]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>
+                                  <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <asp:Label ID="log" runat="server">Staff or Student?</asp:Label>
+                                        <asp:RequiredFieldValidator ID="RequiredFieldValidator5" runat="server"
+                                            ControlToValidate="ddlques" ForeColor="Red" Text="Required" SetFocusOnError="true"></asp:RequiredFieldValidator>
+                                          <asp:RadioButtonList ID="ddlques" runat="server" AutoPostBack="true"
+                                            RepeatDirection="Horizontal" OnSelectedIndexChanged="ddlques_SelectedIndexChanged">
+                                            <asp:ListItem Value="Staff">Staff&nbsp;&nbsp;&nbsp;</asp:ListItem>
+                                            <asp:ListItem Value="Student">Student&nbsp;&nbsp;&nbsp;</asp:ListItem>
+                                              <asp:ListItem Value="Others">Others</asp:ListItem>
+                                        </asp:RadioButtonList>
+                                        </div>
+                                    </div>
+                                 <div class="col-sm-3" id="std" runat="server" visible="false">
+                                    <div class="form-group">
+                                        <label>Matric No.</label>
+                                        <asp:RequiredFieldValidator ID="RequiredFieldValidator6" runat="server"
+                                            ControlToValidate="txtMatric" SetFocusOnError="true" ForeColor="Red" Text="Required"></asp:RequiredFieldValidator>
+                                         <asp:TextBox ID="txtMatric" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator13" runat="server" ForeColor="Red" ControlToValidate="txtMatric" ErrorMessage="Enter numeric characters only" ValidationExpression="[0-9]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                        </div>
+                                     </div>
+                                 <div class="col-sm-3" id="staf" runat="server" visible="false">
+                                    <div class="form-group">
+                                        <label>Staff Number</label>
+                                         <asp:TextBox ID="txtStaffN" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+                                           <asp:RequiredFieldValidator ID="RequiredFieldValidator8" runat="server"
+                                            ControlToValidate="txtStaffN" ForeColor="Red" SetFocusOnError="true" Text="Staff Number is required"></asp:RequiredFieldValidator>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator3" runat="server" ForeColor="Red" ControlToValidate="txtStaffN" ErrorMessage="Enter alphanumeric characters and -/ only" ValidationExpression="[A-Za-z0-9 -/]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                        </div>
+                                     </div>                      
+                            </div>
+                            <div class="row" id="studCollege" runat="server" visible="false">
+                                    <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>College</label>
+                                       <asp:DropDownList ID="ddlCollege" runat="server" class="form-control">
+                                            
+                                        </asp:DropDownList>
+                                    </div>
+                                </div>
+                                 <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Department</label>
+                                        <asp:DropDownList ID="ddlDepartment" runat="server" class="form-control">                                          
+                                        </asp:DropDownList>
+                                    </div>
+                                </div>                               
+                            </div>
+
+                            <div class="row">                                                                                                                             
+                                 <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label>Gender </label>
+                                        <asp:RequiredFieldValidator ID="RequiredFieldValidator7" runat="server"
+                                            ControlToValidate="ddlGender" SetFocusOnError="true" ForeColor="Red" Text="Required"></asp:RequiredFieldValidator>
+                                        <asp:RadioButtonList ID="ddlGender" runat="server"
+                                            RepeatDirection="Horizontal">
+                                            <asp:ListItem Value="M">&nbsp;Male&nbsp;&nbsp;&nbsp;</asp:ListItem>
+                                            <asp:ListItem Value="F">&nbsp;Female</asp:ListItem>
+                                        </asp:RadioButtonList>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label>Marital Status</label>
+                                        <asp:RequiredFieldValidator ID="RequiredFieldValidator4" runat="server"
+                                            ControlToValidate="MaritalstatusRadioButtonList" SetFocusOnError="true" ForeColor="Red" Text="Required"></asp:RequiredFieldValidator>
+                                        <asp:RadioButtonList ID="MaritalstatusRadioButtonList" runat="server"
+                                            RepeatDirection="Horizontal">
+                                            <asp:ListItem Value="Single">&nbsp;Single&nbsp;&nbsp;&nbsp;</asp:ListItem>
+                                            <asp:ListItem Value="Married">&nbsp;Married</asp:ListItem>
+                                        </asp:RadioButtonList>
+                                    </div>
+                                </div>      
+                                 <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Reference Number</label>
+                                        <asp:RequiredFieldValidator ID="RequiredFieldValidator13" runat="server" ErrorMessage="Required" ForeColor="Red" ControlToValidate="txtRefCardNo"></asp:RequiredFieldValidator>
+                                        <asp:TextBox ID="txtRefCardNo" runat="server" class="form-control" AutoComplete="Off"></asp:TextBox>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator11" runat="server" ForeColor="Red" ControlToValidate="txtRefCardNo" ErrorMessage="Enter numeric characters only" ValidationExpression="[0-9]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>                                                      
+                            </div>
+
+                            <div class="row">
+                                  <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label>Date of Birth</label>
+                                        <asp:TextBox ID="txtDate" runat="server" class="form-control" PlaceHolder="yyyy-MM-dd" AutoComplete="off"></asp:TextBox>
+                                        <asp:TextBox ID="txtDate2" runat="server" class="form-control" Visible="false" AutoComplete="off"></asp:TextBox>
+                                          <ajaxToolkit:CalendarExtender ID="CalendarExtender2" runat="server"
+                                            Format="yyyy-MM-dd" PopupButtonID="txtDate" CssClass="Calendar"
+                                            TargetControlID="txtDate">
+                                        </ajaxToolkit:CalendarExtender>
+                                        &nbsp;<asp:RequiredFieldValidator ID="RequiredFieldValidator3" runat="server"
+                                            ControlToValidate="txtDate" SetFocusOnError="true" ForeColor="Red" Text="Required"></asp:RequiredFieldValidator>
+                                    </div>
+                                </div>
+                                 <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label>Mobile Number </label>
+                                        <asp:TextBox ID="txtPhone" placeholder="e.g:2348026786543" MaxLength="13" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+                                        &nbsp;<asp:RequiredFieldValidator ID="RequiredFieldValidator11" runat="server"
+                                            ControlToValidate="txtPhone" ForeColor="Red" Text="Required"></asp:RequiredFieldValidator>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator4" runat="server" ForeColor="Red" ControlToValidate="txtPhone" ErrorMessage="Enter numeric characters only" ValidationExpression="[0-9]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>
+                                 <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Religion</label>
+                                        <asp:DropDownList ID="ddlReligion" runat="server" class="form-control">
+                                            <asp:ListItem>- Select Religion -</asp:ListItem>
+                                            <asp:ListItem>Christianity</asp:ListItem>
+                                            <asp:ListItem>Islam</asp:ListItem>
+                                            <asp:ListItem>Others</asp:ListItem>
+                                        </asp:DropDownList>
+                                    </div>
+                                </div>                               
+                            </div>
+                            <div class="row">   
+                                 <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <label>Address </label>
+                                        <asp:RequiredFieldValidator ID="RequiredFieldValidator19" runat="server"
+                                            ControlToValidate="txtAddress" SetFocusOnError="true" ForeColor="Red" Text="Required"></asp:RequiredFieldValidator>
+                                        <asp:TextBox ID="txtAddress" runat="server" TextMode="MultiLine" class="form-control" AutoComplete="Off"></asp:TextBox>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator5" runat="server" ForeColor="Red" ControlToValidate="txtAddress" ErrorMessage="Allowed special characters: , . / and -" ValidationExpression="[A-Za-z 0-9 ,./-]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div> 
+                                </div> 
+                                <div class="row">                              
+                                <div class="col-sm-4" id="img" runat="server">
+                                     <div class="form-group">
+                                       <asp:Label ID="Label6" runat="server" Text="Passport Photograph:"></asp:Label>
+                                        <asp:FileUpload ID="Image5" runat="server"   />                                      
+                                    </div>
+                                     </div>
+                                    <div class="col-sm-2">
+                                        <asp:CheckBox ID="btnImage" runat="server" Text="Image Preview" AutoPostBack="true" oncheckedchanged="btnImage_Click" />
+                                        </div>
+                              
+                                 <div class="col-sm-6">
+                                    <div class="form-group" >
+                                        
+                                         <div class="image" id="female"  runat="server">
+                                 <asp:Image ID="StudentPix" runat="server"  Height="100px" 
+                    ImageUrl='<%#"~/UserImage/" + txtRefCardNo.Text + ".jpg"%>' 
+                    Width="100px" visible="false"/>  </div>
+                                       
+                                          <asp:CheckBox ID="CheckBox1" runat="server" 
+                    oncheckedchanged="CheckBox1_CheckedChanged" 
+                    Text="No Photo? Click to Upload" AutoPostBack="True" Visible="false"/>
+                                        </div>
+                                    </div>                                
+                        </div>                           
+                    </div>
+                </div>
+            </div>
+        </div>
+            </div>
+
+        <div class="col-sm-12">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h4 class="panel-title">Other Details</h4>
+                </div>
+                <div class="panel-body">
+                    <div class="col-sm-12">
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Occupation</label>
+                                        <asp:TextBox ID="txtOccupation" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator6" runat="server" ForeColor="Red" ControlToValidate="txtOccupation" ErrorMessage="Enter alphabetic characters only" ValidationExpression="[A-Za-z ]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label>Blood Group</label>
+                                        <asp:DropDownList ID="ddlBloodG" runat="server" class="form-control">
+                                            <asp:ListItem>Select Blood Group</asp:ListItem>
+                                            <asp:ListItem>O+</asp:ListItem>
+                                            <asp:ListItem>O-</asp:ListItem>
+                                            <asp:ListItem>A+</asp:ListItem>
+                                            <asp:ListItem>B+</asp:ListItem>
+                                            <asp:ListItem>A-</asp:ListItem>
+                                            <asp:ListItem>B-</asp:ListItem>
+                                            <asp:ListItem>AB+</asp:ListItem>
+                                            <asp:ListItem>AB-</asp:ListItem>
+                                        </asp:DropDownList>
+                                    </div>
+                                </div>
+                                  <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label>Genotype</label>
+                                        <asp:Textbox ID="ddlGenotype" runat="server" AutoComplete="Off" class="form-control">                                          
+                                        </asp:Textbox>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator7" runat="server" ForeColor="Red" ControlToValidate="ddlGenotype" ErrorMessage="Enter alphabetic characters only" ValidationExpression="[A-Za-z]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row" id="std2" runat="server" visible="false">                                
+                               <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Current Level</label>
+                                        <asp:DropDownList ID="txtCurrent" runat="server" class="form-control">
+                                             <asp:ListItem>100</asp:ListItem>
+                                            <asp:ListItem>200</asp:ListItem>
+                                            <asp:ListItem>300</asp:ListItem>
+                                            <asp:ListItem>400</asp:ListItem>
+                                            <asp:ListItem>500</asp:ListItem>
+                                            <asp:ListItem>600</asp:ListItem>
+                                        </asp:DropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Start Level</label>
+                                        <asp:DropDownList ID="txtStart" runat="server" class="form-control">
+                                            <asp:ListItem>100</asp:ListItem>
+                                            <asp:ListItem>200</asp:ListItem>
+                                            <asp:ListItem>300</asp:ListItem>
+                                            <asp:ListItem>400</asp:ListItem>
+                                            <asp:ListItem>500</asp:ListItem>
+                                            <asp:ListItem>600</asp:ListItem>
+                                        </asp:DropDownList>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row" id="Next" runat="server" visible="false">                                 
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Next of Kin</label>
+                                        <asp:TextBox ID="txtNextOfKin" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+                                         <asp:RequiredFieldValidator ID="RequiredFieldValidator9" runat="server"
+                                            ControlToValidate="txtNextOfKin" ForeColor="Red" SetFocusOnError="true" Text="Next of Kin Name is required"></asp:RequiredFieldValidator>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator8" runat="server" ForeColor="Red" ControlToValidate="txtNextOfKin" ErrorMessage="Enter alphabetic characters only" ValidationExpression="[A-Za-z ]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>    
+                                  <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Next of Kin Mobile No.</label>
+                                        <asp:TextBox ID="txtNextOfKinNo" runat="server" MaxLength="13" class="form-control" AutoComplete="off" placeholder="e.g 23470605615"></asp:TextBox>
+                                         <asp:RequiredFieldValidator ID="RequiredFieldValidator10" runat="server"
+                                            ControlToValidate="txtNextOfKinNo" ForeColor="Red" Text="Mobile No. is required"></asp:RequiredFieldValidator>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator9" runat="server" ForeColor="Red" ControlToValidate="txtNextOfKinNo" ErrorMessage="Enter numeric characters only" ValidationExpression="[0-9]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>                           
+                            </div>
+
+                            <div class="row" id="Next2" runat="server" visible="false">                               
+                                 <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>Next of Kin Address</label>
+                                        <asp:TextBox ID="txtNKAdd" runat="server" class="form-control" TextMode="MultiLine" AutoComplete="Off"></asp:TextBox>
+                                          <asp:RequiredFieldValidator ID="RequiredFieldValidator12" runat="server"
+                                            ControlToValidate="txtNKAdd" ForeColor="Red" Text="Address is required"></asp:RequiredFieldValidator>
+                                        <asp:RegularExpressionValidator ID="RegularExpressionValidator10" runat="server" ForeColor="Red" ControlToValidate="txtNKAdd" ErrorMessage="Special characters: ,./-" ValidationExpression="[A-Za-z 0-9 ,./-]*$" SetFocusOnError="true" EnableClientScript="true"></asp:RegularExpressionValidator>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <%-- Add GridView for Billing --%>
+
+                            <div class="row" id="gridBilling" runat="server" visible="true" style="overflow:scroll;">  
+                               <%--  <asp:UpdatePanel ID="UpdatePanel4" runat="server" UpdateMode="Always">                           
+                            <ContentTemplate>--%>
+           
+                                <div class="col-sm-12" style=" width:150%">
+                                    <asp:GridView ID="GridView1" HeaderStyle-BackColor="#9AD6ED" HeaderStyle-ForeColor="#636363"  style="width: 150%"
+                                        runat="server" ShowFooter="True" AutoGenerateColumns="False" BackColor="#FFFFFF" BorderColor="#999999" BorderStyle="Solid" BorderWidth="1px" CellPadding="3" ForeColor="Black" GridLines="Vertical" >
+                                        <AlternatingRowStyle BackColor="#EFEFEF" />
+                                        <Columns>
+                                            <asp:BoundField DataField="RowNumber" HeaderText="No." />
+                                            <asp:TemplateField HeaderText="Bill Date">
+                                                <ItemTemplate>
+                                                    <asp:TextBox ID="txtBillDate" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+                                                     <ajaxToolkit:CalendarExtender ID="CalendarExtenderb" runat="server"
+                                            Format="yyyy-MM-dd" PopupButtonID="txtBillDate" CssClass="Calendar"
+                                            TargetControlID="txtBillDate">
+                                        </ajaxToolkit:CalendarExtender>
+                                                </ItemTemplate>
+
+                                            </asp:TemplateField>
+
+                                            <asp:TemplateField HeaderText="Bill No.">
+
+                                                <ItemTemplate>
+
+                                                    <asp:TextBox  class="form-control" ID="txtBillNo" runat="server" AutoComplete="off"></asp:TextBox>
+
+                                                </ItemTemplate>
+
+                                            </asp:TemplateField>
+
+                                            <asp:TemplateField HeaderText="Bill Type">
+
+                                                <ItemTemplate>
+
+                                                    <asp:DropDownList ID="ddlBillType" Width="180px" runat="server" class="form-control" AutoComplete="off"
+                                                         AppendDataBoundItems="true">
+
+                <asp:ListItem Value="-1">Select BillType</asp:ListItem></asp:DropDownList>
+
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+
+
+                                            <asp:TemplateField HeaderText="Item Name">
+
+                                                <ItemTemplate>
+
+                                                    <asp:TextBox ID="txtItemName" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+
+                                                </ItemTemplate>
+
+                                            </asp:TemplateField>
+
+                                            <asp:TemplateField HeaderText="Item Code">
+
+                                                <ItemTemplate>
+
+                                                    <asp:TextBox ID="txtItemCode" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+
+                                                </ItemTemplate>
+
+                                            </asp:TemplateField>
+
+                                            <asp:TemplateField HeaderText="Quantity">
+
+                                                <ItemTemplate>
+
+                                                    <asp:TextBox ID="txtQuantity" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+
+                                                </ItemTemplate>
+
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Amount">
+
+                                                <ItemTemplate>
+
+                                                    <asp:TextBox ID="txtAmount" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Discount">
+                                                <ItemTemplate>
+                                                    <asp:TextBox ID="txtDiscount" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+
+                                            <asp:TemplateField HeaderText="Net Amount">
+                                                <ItemTemplate>
+                                                    <asp:TextBox ID="txtNetAmount" runat="server" class="form-control" AutoComplete="off"></asp:TextBox>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+
+                                            <asp:TemplateField HeaderText="Payment">
+                                                <ItemTemplate>
+                                                    <asp:DropDownList ID="ddlPayment" Width="180px" runat="server" class="form-control" AutoComplete="off" AppendDataBoundItems="true">
+
+                <asp:ListItem Value="-1">Select Payment</asp:ListItem></asp:DropDownList>
+                                                </ItemTemplate>
+                                            </asp:TemplateField>
+
+                                            <asp:TemplateField HeaderText="Exp. Date">
+                                                <ItemTemplate>
+                                                    <asp:TextBox ID="txtExpDate" AutoComplete="off" runat="server" class="form-control" ></asp:TextBox>
+                                                    <ajaxToolkit:CalendarExtender ID="CalendarExtendera" runat="server"
+                                            Format="yyyy-MM-dd" PopupButtonID="txtExpDate" CssClass="Calendar"
+                                            TargetControlID="txtExpDate">
+                                        </ajaxToolkit:CalendarExtender>
+                                                </ItemTemplate>
+                                                <FooterStyle HorizontalAlign="Right" />
+                                                <FooterTemplate>
+                                                    <asp:Button ID="ButtonAdd" CssClass="btn btn-success" OnClick="ButtonAdd_Click" CausesValidation="false" runat="server" Text="Add New Row" />
+                                                </FooterTemplate>
+                                            </asp:TemplateField>
+
+                                        </Columns>
+                                        <FooterStyle BackColor="#EFEFEF" />
+                                        <HeaderStyle BackColor="Black" Font-Bold="True" ForeColor="White" />
+                                        <PagerStyle BackColor="#999999" ForeColor="Black" HorizontalAlign="Center" />
+                                   
+                                    </asp:GridView>
+                                </div>
+                             
+                               <%-- </ContentTemplate>
+                         </asp:UpdatePanel>--%>
+                               
+                            </div>
+                            <%-- End of Billing Gridview --%>
+                            <br />
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="clearfix"></div>
+                                    <asp:Button ID="SubmitButton" runat="server" OnClick="SubmitButton_Click" class="btn btn-info" Text="Submit" />
+                                    &nbsp;<asp:Button ID="CancelButton" runat="server" OnClick="CancelButton_Click"
+                                        OnClientClick="return confirm('Are you sure you want to cancel this record?');" Class="btn btn-warning" Text="Cancel" />                                   
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+
+    var list = document.getElementsByTagName("li")
+    for (var i = 0; i < list.length; i++) {
+        if (list[i].classList.contains('active')) {
+            list[i].classList.remove("active");
+        }
+    }
+    document.getElementById("app2").classList.add("active");
+    document.getElementById("app2").nextElementSibling.style.display = "block";
+</script>

@@ -1,0 +1,217 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="userHMO.master.cs" Inherits="userHMO" %>
+
+<%@ Register Src="~/menu/userMenu.ascx" TagPrefix="uc1" TagName="userMenu" %>
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+	<meta charset="utf-8">
+	<title runat="server" id="txtTitle">FEMISH HOSPITAL APP</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="FEMISH IT HOSPITAL APP, EMR SYSTEM, EMR, HOSPITAL APP, HOSPITAL, HOSPITAL MANAGEMENT SYSTEM, FEMISH SYSTEM" />
+	<meta name="author" content="">
+	<link rel="icon" type="/image/png" sizes="16x16" href="/favicon.ico">
+	<link href="/assets/extra-libs/c3/c3.min.css" rel="stylesheet" />
+	<link href="/assets/libs/chartist/dist/chartist.min.css" rel="stylesheet" />
+	<link href="/assets/extra-libs/jvector/jquery-jvectormap-2.0.2.css" rel="stylesheet" />
+	<link href="/dist/css/style.min.css" rel="stylesheet" />
+</head>
+
+<body>
+	<form runat="server">
+		<asp:ScriptManager runat="server">
+		</asp:ScriptManager>
+
+		<asp:ContentPlaceHolder ID="head" runat="server">
+		</asp:ContentPlaceHolder>
+
+		<%--<div class="preloader">
+			<div class="lds-ripple">
+				<div class="lds-pos"></div>
+				<div class="lds-pos"></div>
+			</div>
+		</div>--%>
+
+		<div id="main-wrapper" data-theme="light" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed" data-boxed-layout="full">
+
+			<header class="topbar" data-navbarbg="skin6">
+				<nav class="navbar top-navbar navbar-expand-md">
+					<div class="navbar-header" data-logobg="skin6">
+						<a class="nav-toggler waves-effect waves-light d-block d-md-none" href="javascript:void(0)"><i
+							class="ti-menu ti-close"></i></a>
+						<div class="navbar-brand">
+							<a href="index.html">
+								<b class="logo-icon">
+									<img src="/assets/images/logo.png" alt="homepage" class="dark-logo" />
+									<img src="/assets/images/logo.png" alt="homepage" class="light-logo" />
+								</b>
+							</a>
+						</div>
+
+						<a class="topbartoggler d-block d-md-none waves-effect waves-light" href="javascript:void(0)"
+							data-toggle="collapse" data-target="#navbarSupportedContent"
+							aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><i
+								class="ti-more"></i></a>
+					</div>
+
+					<div class="navbar-collapse collapse" id="navbarSupportedContent">
+						<ul class="navbar-nav float-left mr-auto ml-3 pl-1">
+							<!-- Notification -->
+							<li class="nav-item dropdown">
+								<a class="nav-link dropdown-toggle pl-md-3 position-relative" href="javascript:void(0)"
+									id="bell" role="button" data-toggle="dropdown" aria-haspopup="true"
+									aria-expanded="false">
+									<span><i data-feather="bell" class="svg-icon"></i></span>
+									<span class="badge badge-primary notify-no rounded-circle">5</span>
+								</a>
+								<div class="dropdown-menu dropdown-menu-left mailbox animated bounceInDown">
+									<ul class="list-style-none">
+										<li>
+											<div class="message-center notifications position-relative">
+												<!-- Message -->
+												<a href="javascript:void(0)"
+													class="message-item d-flex align-items-center border-bottom px-3 py-2">
+													<div class="btn btn-danger rounded-circle btn-circle">
+														<i
+															data-feather="airplay" class="text-white"></i>
+													</div>
+													<div class="w-75 d-inline-block v-middle pl-2">
+														<h6 class="message-title mb-0 mt-1">Luanch Admin</h6>
+														<span class="font-12 text-nowrap d-block text-muted">Just see
+                                                        the my new
+                                                        admin!</span>
+														<span class="font-12 text-nowrap d-block text-muted">9:30 AM</span>
+													</div>
+												</a>
+												<!-- Message -->
+												<a href="javascript:void(0)"
+													class="message-item d-flex align-items-center border-bottom px-3 py-2">
+													<span class="btn btn-success text-white rounded-circle btn-circle"><i
+														data-feather="calendar" class="text-white"></i></span>
+													<div class="w-75 d-inline-block v-middle pl-2">
+														<h6 class="message-title mb-0 mt-1">Event today</h6>
+														<span
+															class="font-12 text-nowrap d-block text-muted text-truncate">Just
+                                                        a reminder that you have event</span>
+														<span class="font-12 text-nowrap d-block text-muted">9:10 AM</span>
+													</div>
+												</a>
+												<!-- Message -->
+												<a href="javascript:void(0)"
+													class="message-item d-flex align-items-center border-bottom px-3 py-2">
+													<span class="btn btn-info rounded-circle btn-circle"><i
+														data-feather="settings" class="text-white"></i></span>
+													<div class="w-75 d-inline-block v-middle pl-2">
+														<h6 class="message-title mb-0 mt-1">Settings</h6>
+														<span
+															class="font-12 text-nowrap d-block text-muted text-truncate">You
+                                                        can customize this template
+                                                        as you want</span>
+														<span class="font-12 text-nowrap d-block text-muted">9:08 AM</span>
+													</div>
+												</a>
+												<!-- Message -->
+												<a href="javascript:void(0)"
+													class="message-item d-flex align-items-center border-bottom px-3 py-2">
+													<span class="btn btn-primary rounded-circle btn-circle"><i
+														data-feather="box" class="text-white"></i></span>
+													<div class="w-75 d-inline-block v-middle pl-2">
+														<h6 class="message-title mb-0 mt-1">Pavan kumar</h6>
+														<span
+															class="font-12 text-nowrap d-block text-muted">Just
+                                                        see the my admin!</span>
+														<span class="font-12 text-nowrap d-block text-muted">9:02 AM</span>
+													</div>
+												</a>
+											</div>
+										</li>
+										<li>
+											<a class="nav-link pt-3 text-center text-dark" href="javascript:void(0);">
+												<strong>Check all notifications</strong>
+												<i class="fa fa-angle-right"></i>
+											</a>
+										</li>
+									</ul>
+								</div>
+							</li>
+
+							<li class="nav-item d-md-block">
+								<a class="nav-link" href="javascript:void(0)">
+									<div class="customize-input">
+										<asp:Label runat="server" ID="lblRoleName">You are logged in as: Administrator</asp:Label>
+									</div>
+								</a>
+							</li>
+						</ul>
+
+						<ul class="navbar-nav float-right">
+							<li class="nav-item dropdown">
+								<a class="nav-link dropdown-toggle" href="javascript:void(0)" data-toggle="dropdown"
+									aria-haspopup="true" aria-expanded="false">
+									<img src="/assets/images/users/profile-pic.jpg" alt="user" class="rounded-circle"
+										width="40">
+									<span class="ml-2 d-none d-lg-inline-block"><span class="text-dark" runat="server" id="lblFullName">FullName</span> <i data-feather="chevron-down"
+										class="svg-icon"></i></span>
+								</a>
+								<div class="dropdown-menu dropdown-menu-right user-dd animated flipInY">
+									<a class="dropdown-item" href="javascript:void(0)"><i data-feather="user"
+										class="svg-icon mr-2 ml-1"></i>
+										My Profile</a>
+									<div class="dropdown-divider"></div>
+									<a class="dropdown-item" href="javascript:void(0)"><i data-feather="lock"
+										class="svg-icon mr-2 ml-1"></i>
+										Change Password</a>
+									<div class="dropdown-divider"></div>
+									<a class="dropdown-item" href="javascript:void(0)"><i data-feather="power"
+										class="svg-icon mr-2 ml-1"></i>
+										Logout</a>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</nav>
+			</header>
+
+			<%-- Side Menu Starts Here --%>
+			<uc1:userMenu runat="server" ID="userMenu" />
+			<%-- Side Menu Ends Here --%>
+
+			<%-- Main Page Body Starts Here --%>
+			<div class="content-wrapper" style="height: auto">
+				<section class="content">
+					<asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+					</asp:ContentPlaceHolder>
+				</section>
+			</div>
+			<%-- Main Page Body Ends Here --%>
+
+			<%-- Footer Starts Here --%>
+			<footer class="footer text-center text-muted">
+				<div style="margin: 0 !important; text-align: center; width: 100% !important">
+					All Rights Reserved by <span runat="server" id="lblCompanyName"></span>. Designed and Developed by <a href="https://femish.com.ng" target="_blank">Femish IT Solutions</a>.
+           
+				</div>
+			</footer>
+			<%-- Footer Ends Here --%>
+		</div>
+
+		<script src="/assets/libs/popper.js/dist/umd/popper.min.js"></script>
+		<script src="/assets/libs/bootstrap/dist/js/bootstrap.min.js"></script>
+		<script src="/dist/js/app-style-switcher.js"></script>
+		<script src="/dist/js/feather.min.js"></script>
+		<script src="/assets/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js"></script>
+		<script src="/dist/js/sidebarmenu.js"></script>
+		<script src="/dist/js/custom.min.js"></script>
+		<script src="/assets/extra-libs/c3/d3.min.js"></script>
+		<script src="/assets/extra-libs/c3/c3.min.js"></script>
+		<script src="/assets/libs/chartist/dist/chartist.min.js"></script>
+		<script src="/assets/libs/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script>
+		<script src="/assets/extra-libs/jvector/jquery-jvectormap-2.0.2.min.js"></script>
+		<script src="/assets/extra-libs/jvector/jquery-jvectormap-world-mill-en.js"></script>
+		 <script src="/dist/js/pages/dashboards/dashboard1.min.js"></script>
+	</form>
+</body>
+</html>
